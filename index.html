@@ -2,9 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23112b20' stroke='%232f624d' stroke-width='3'/%3E%3Crect x='11' y='11' width='42' height='42' rx='6' fill='%23f3ede2'/%3E%3Crect x='26' y='26' width='12' height='12' rx='2.5' fill='%23f6dfa0' stroke='%23c8911e' stroke-width='1.5'/%3E%3Crect x='14' y='37' width='22' height='3.5' rx='1.5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%231e5ef3'/%3E%3C/svg%3E"
+    />
 
     <title>Desi Quoridor — Fair 2P–4P Corridor &amp; Center Crown Board Game</title>
     <meta
@@ -22,8 +25,14 @@
     <meta name="author" content="Sandeep Biswal G" />
     <meta name="creator" content="Sandeep Biswal G" />
     <meta name="publisher" content="Desi Games · Sandeep Biswal G" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <meta name="theme-color" content="#0d2118" />
 
     <link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/" />
@@ -34,19 +43,28 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Desi Quoridor • Desi Games" />
     <meta property="og:url" content="https://imsbg.github.io/Desi-Quoridor/" />
-    <meta property="og:title" content="Desi Quoridor — Fair 2P–4P Corridor &amp; Center Crown Board Game" />
+    <meta
+      property="og:title"
+      content="Desi Quoridor — Fair 2P–4P Corridor &amp; Center Crown Board Game"
+    />
     <meta
       property="og:description"
       content="Race to the opposite side or claim the Center Crown in fair 2P, 3P, or 4P Desi Quoridor matches across symmetric &amp; custom 10x10 boards with live SBXXXX rooms. Available in English and Odia."
     />
     <meta property="og:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
-    <meta property="og:image:alt" content="Desi Quoridor 4-player symmetric board with Center Crown and corridor sticks" />
+    <meta
+      property="og:image:alt"
+      content="Desi Quoridor 4-player symmetric board with Center Crown and corridor sticks"
+    />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="or_IN" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://imsbg.github.io/Desi-Quoridor/" />
-    <meta name="twitter:title" content="Desi Quoridor — Fair 2P–4P Corridor &amp; Center Crown Board Game" />
+    <meta
+      name="twitter:title"
+      content="Desi Quoridor — Fair 2P–4P Corridor &amp; Center Crown Board Game"
+    />
     <meta
       name="twitter:description"
       content="Play Desi Quoridor in English &amp; Odia — fair 2P to 4P corridor &amp; Center Crown strategy game with custom 10x10 boards and online SB rooms by Sandeep Biswal G."
@@ -59,9 +77,957 @@
       href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      (function () {
+        var host = (window.location.hostname || '').toLowerCase();
+        var search = window.location.search || '';
+        var isGh = host === 'imsbg.github.io' || host.slice(-10) === '.github.io';
+        var forceHome = search.indexOf('home=1') !== -1;
+        document.documentElement.dataset.appHost = isGh || forceHome ? 'gh' : 'game';
+      })();
+    </script>
+
+    <style id="gh-landing-styles">
+      html[data-app-host='game'] #gh-landing {
+        display: none;
+      }
+      body {
+        margin: 0;
+        background-color: #0e281d;
+        color: #f4efe6;
+        font-family: 'Google Sans', 'Noto Sans Oriya', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #gh-landing {
+        min-height: 100dvh;
+        background-color: #0f2d21;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(7, 22, 16, 0.52) 85%);
+        background-size: 32px 32px, 32px 32px, 100% 100%;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .gh-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .gh-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gh-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #f7f2e8;
+        min-width: 0;
+      }
+      .gh-brand-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .gh-nav-links {
+        display: none;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .gh-nav-links a {
+        color: #c4dbd0;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-nav-links a:hover {
+        color: #ffffff;
+      }
+      .gh-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .gh-lang-box {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 8px;
+        background: #0b1b14;
+        border: 1px solid #244536;
+      }
+      .gh-lang-btn {
+        border: 0;
+        background: transparent;
+        color: #b7cec0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .gh-lang-btn.is-active {
+        background: #f3ede2;
+        color: #11261c;
+      }
+      .gh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+      .gh-btn-nav {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+      .gh-btn-nav:hover,
+      .gh-btn-primary:hover {
+        background: #cc2b21;
+      }
+      .gh-hero {
+        background: rgba(11, 29, 21, 0.94);
+        border: 1px solid #244737;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+      .gh-kicker {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .gh-h1 {
+        margin: 10px 0 0;
+        font-size: 26px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-summary {
+        margin: 14px 0 0;
+        max-width: 760px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #c7ddd1;
+      }
+      .gh-hero-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .gh-btn-primary {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 15px;
+        padding: 12px 22px;
+        box-shadow: 0 6px 18px rgba(227, 52, 41, 0.35);
+      }
+      .gh-btn-secondary {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 14px;
+        padding: 12px 18px;
+      }
+      .gh-btn-secondary:hover {
+        background: #e5dccb;
+      }
+      .gh-btn-ghost {
+        background: #0a1912;
+        border: 1px solid #274b3a;
+        color: #cfe2d7;
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+      .gh-btn-ghost:hover {
+        background: #132d21;
+      }
+      .gh-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .gh-board-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gh-board-svg {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      }
+      .gh-caption {
+        margin: 10px 0 0;
+        max-width: 390px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #a8c4b4;
+      }
+      .gh-section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #fbbf24;
+      }
+      .gh-h2 {
+        margin: 6px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-sub {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #b8cfc2;
+        line-height: 1.55;
+      }
+      .gh-cards-2 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .gh-cards-3 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gh-card {
+        background: rgba(13, 33, 24, 0.95);
+        border: 1px solid #244636;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .gh-card-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fbbf24;
+        margin-right: 8px;
+      }
+      .gh-h3 {
+        margin: 0;
+        display: inline;
+        font-size: 16px;
+        font-weight: 700;
+        color: #f7f2e8;
+      }
+      .gh-card p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #bed5c8;
+      }
+      .gh-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fde68a;
+        text-decoration: none;
+      }
+      .gh-card-link:hover {
+        color: #ffffff;
+      }
+      .gh-crossbar {
+        background: rgba(11, 28, 20, 0.92);
+        border: 1px solid #224333;
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .gh-cross-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .gh-cross-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #133023;
+        border: 1px solid #2c5944;
+        color: #e7f1eb;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .gh-cross-links a:hover {
+        background: #1a402f;
+      }
+      .gh-sponsor {
+        position: sticky;
+        bottom: 8px;
+        z-index: 30;
+        background: rgba(11, 29, 21, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid #2c5442;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .gh-sponsor-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .gh-sponsor-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #2f5a46;
+        background: #163a2b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #f59e0b;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .gh-sponsor-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gh-sponsor-meta {
+        min-width: 0;
+      }
+      .gh-sponsor-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .gh-sponsor-desc {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #9cb8a8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .gh-sponsor-btn {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 8px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        #gh-landing {
+          padding: 24px 36px;
+        }
+        .gh-brand-title {
+          font-size: 20px;
+        }
+        .gh-hero {
+          padding: 34px 38px;
+        }
+        .gh-h1 {
+          font-size: 38px;
+        }
+        .gh-h2 {
+          font-size: 28px;
+        }
+        .gh-cards-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .gh-nav-links {
+          display: flex;
+        }
+        .gh-grid-2 {
+          grid-template-columns: 5fr 7fr;
+          gap: 36px;
+        }
+        .gh-cards-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gh-crossbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
   </head>
   <body data-state="title">
-    <div id="root"></div>
+    <div id="root">
+      <div id="gh-landing">
+        <div class="gh-wrap">
+          <header class="gh-header">
+            <a class="gh-brand" href="https://imsbg.github.io/Desi-Quoridor/">
+              <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="14" fill="#112b20" stroke="#2f624d" stroke-width="2.5" />
+                <rect x="10" y="10" width="44" height="44" rx="7" fill="#f3ede2" />
+                <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1" />
+                <rect x="14" y="37.2" width="23" height="3.2" rx="1.6" fill="#e33429" />
+                <circle cx="32" cy="19" r="4.5" fill="#e33429" />
+                <circle cx="32" cy="45" r="4.5" fill="#1e5ef3" />
+              </svg>
+              <span class="gh-brand-title" data-i18n="brandName">Desi Quoridor</span>
+            </a>
+
+            <nav class="gh-nav-links" aria-label="Page sections">
+              <a href="https://imsbg.github.io/desigames/" data-i18n="desiGames">Desi Games</a>
+              <a href="#rules" data-i18n="navRules">Rules</a>
+              <a href="#arenas" data-i18n="navArenas">Arenas</a>
+              <a href="#faq" data-i18n="navFaq">FAQ</a>
+            </nav>
+
+            <div class="gh-header-actions">
+              <div class="gh-lang-box" role="group" aria-label="Switch language">
+                <button type="button" class="gh-lang-btn is-active" data-gh-lang="en">EN</button>
+                <button type="button" class="gh-lang-btn" data-gh-lang="odia">ଓଡ଼ିଆ</button>
+              </div>
+              <a class="gh-btn gh-btn-nav" data-play-link href="https://desiquoridor.netlify.app/">
+                <span data-i18n="playNav">Play</span>
+              </a>
+            </div>
+          </header>
+
+          <article class="gh-hero">
+            <p class="gh-kicker" data-i18n="kicker">
+              2P – 4P CORRIDOR &amp; CENTER CROWN STRATEGY GAME • FREE IN BROWSER
+            </p>
+            <h1 class="gh-h1" data-i18n="h1Title">
+              Play Desi Quoridor Online — Corridor Strategy &amp; Center Crown
+            </h1>
+            <p class="gh-summary" data-i18n="heroSummary">
+              Outsmart rivals on symmetric 7×7, 9×9, and custom 10×10 boards. Place wooden barrier sticks, jump opponents, claim the Golden Center Crown, or battle friends live in SBXXXX rooms.
+            </p>
+            <div class="gh-hero-cta">
+              <a class="gh-btn gh-btn-primary" data-play-link href="https://desiquoridor.netlify.app/">
+                ▶ <span data-i18n="playNow">Play Now</span>
+              </a>
+              <a class="gh-btn gh-btn-secondary" data-play-link href="https://desiquoridor.netlify.app/">
+                <span data-i18n="onlineRoom">Online SB Room</span>
+              </a>
+              <a class="gh-btn gh-btn-ghost" href="https://imsbg.github.io/desigames/">
+                ← <span data-i18n="desiGames">Desi Games</span>
+              </a>
+            </div>
+          </article>
+
+          <section id="rules" class="gh-grid-2">
+            <div class="gh-board-col">
+              <svg
+                class="gh-board-svg"
+                viewBox="0 0 360 360"
+                role="img"
+                aria-label="Desi Quoridor 4-Player Crown and Escape symmetric 9x9 board"
+              >
+                <defs>
+                  <linearGradient id="c-tl" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="50%" stop-color="#dfe8f6" />
+                    <stop offset="50%" stop-color="#e8f3ea" />
+                  </linearGradient>
+                  <linearGradient id="c-tr" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="50%" stop-color="#dfe8f6" />
+                    <stop offset="50%" stop-color="#f7eadf" />
+                  </linearGradient>
+                  <linearGradient id="c-bl" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="50%" stop-color="#f6e3e1" />
+                    <stop offset="50%" stop-color="#e8f3ea" />
+                  </linearGradient>
+                  <linearGradient id="c-br" x1="1" y1="1" x2="0" y2="0">
+                    <stop offset="50%" stop-color="#f6e3e1" />
+                    <stop offset="50%" stop-color="#f7eadf" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="360" height="360" rx="18" fill="#f3ede2" stroke="#cbbfa9" stroke-width="2" />
+                <g transform="translate(20 20)">
+                  <!-- 9x9 grid (32px tiles, 4px grooves) -->
+                  <rect x="0" y="0" width="320" height="320" rx="8" fill="#d9ceb8" />
+                  <!-- Top row (Blue goal) + 2-color corners -->
+                  <rect x="2" y="2" width="31" height="31" rx="4" fill="url(#c-tl)" />
+                  <rect x="37" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="72" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="107" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="142" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="177" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="212" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="247" y="2" width="31" height="31" rx="4" fill="#dfe8f6" />
+                  <rect x="282" y="2" width="31" height="31" rx="4" fill="url(#c-tr)" />
+
+                  <!-- Middle rows interior + side goal strips -->
+                  <rect x="2" y="37" width="31" height="31" rx="4" fill="#e8f3ea" />
+                  <rect x="2" y="72" width="31" height="31" rx="4" fill="#e8f3ea" />
+                  <rect x="2" y="107" width="31" height="31" rx="4" fill="#e8f3ea" />
+                  <rect x="2" y="142" width="31" height="31" rx="4" fill="#e8f3ea" />
+                  <rect x="2" y="177" width="31" height="31" rx="4" fill="#e8f3ea" />
+                  <rect x="2" y="212" width="31" height="31" rx="4" fill="#e8f3ea" />
+                  <rect x="2" y="247" width="31" height="31" rx="4" fill="#e8f3ea" />
+
+                  <rect x="282" y="37" width="31" height="31" rx="4" fill="#f7eadf" />
+                  <rect x="282" y="72" width="31" height="31" rx="4" fill="#f7eadf" />
+                  <rect x="282" y="107" width="31" height="31" rx="4" fill="#f7eadf" />
+                  <rect x="282" y="142" width="31" height="31" rx="4" fill="#f7eadf" />
+                  <rect x="282" y="177" width="31" height="31" rx="4" fill="#f7eadf" />
+                  <rect x="282" y="212" width="31" height="31" rx="4" fill="#f7eadf" />
+                  <rect x="282" y="247" width="31" height="31" rx="4" fill="#f7eadf" />
+
+                  <!-- Bottom row (Red goal) + 2-color corners -->
+                  <rect x="2" y="282" width="31" height="31" rx="4" fill="url(#c-bl)" />
+                  <rect x="37" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="72" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="107" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="142" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="177" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="212" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="247" y="282" width="31" height="31" rx="4" fill="#f6e3e1" />
+                  <rect x="282" y="282" width="31" height="31" rx="4" fill="url(#c-br)" />
+
+                  <!-- Center inner sanctum grid (7x7 crisp rounded tiles) -->
+                  <defs>
+                    <pattern id="inner-tile-grid" x="35" y="35" width="35" height="35" patternUnits="userSpaceOnUse">
+                      <rect x="2" y="2" width="31" height="31" rx="4" fill="#ebe2d0" />
+                    </pattern>
+                  </defs>
+                  <rect x="35" y="35" width="245" height="245" fill="url(#inner-tile-grid)" />
+                  <rect x="142" y="142" width="31" height="31" rx="4" fill="#f6dfa0" stroke="#c8911e" stroke-width="1.5" />
+
+                  <!-- Symmetric C4 stone sticks -->
+                  <g fill="#475569" stroke="#1e293b" stroke-width="1">
+                    <rect x="107" y="68" width="66" height="4" rx="2" />
+                    <rect x="243" y="107" width="4" height="66" rx="2" />
+                    <rect x="142" y="243" width="66" height="4" rx="2" />
+                    <rect x="68" y="142" width="4" height="66" rx="2" />
+                  </g>
+
+                  <!-- Center Crown emblem -->
+                  <path
+                    d="M148 164 L146.5 153 L152.5 157 L157.5 149 L162.5 157 L168.5 153 L167 164 Z"
+                    fill="#f59e0b"
+                    stroke="#6b3406"
+                    stroke-width="1.4"
+                  />
+
+                  <!-- 4 Pawns (Red North, Blue South, Green West, Orange East) -->
+                  <circle cx="157.5" cy="52.5" r="11" fill="#e33429" stroke="#7f1d1d" stroke-width="2" />
+                  <circle cx="157.5" cy="262.5" r="11" fill="#1e5ef3" stroke="#1e3a8a" stroke-width="2" />
+                  <circle cx="52.5" cy="157.5" r="11" fill="#16a34a" stroke="#14532d" stroke-width="2" />
+                  <circle cx="262.5" cy="157.5" r="11" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+                </g>
+              </svg>
+              <p class="gh-caption" data-i18n="boardCaption">
+                4-Player Symmetric Crown &amp; Escape Court — 2-color corner tiles belong to both adjacent goal edges.
+              </p>
+            </div>
+
+            <div>
+              <div class="gh-section-label" data-i18n="navRules">Rules</div>
+              <h2 class="gh-h2" data-i18n="rulesHeading">How to Play Desi Quoridor</h2>
+              <p class="gh-sub" data-i18n="rulesSubtitle">
+                Master the rules in four simple steps before stepping onto the cutting-mat board.
+              </p>
+              <div class="gh-cards-2">
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="s1Num">01</span>
+                  <h3 class="gh-h3" data-i18n="s1Title">Choose Mode, First Move &amp; Stick Limit</h3>
+                  <p data-i18n="s1Body">
+                    Play 2P, 3P, or 4P matches against Easy, Smart, or Master bots, Pass &amp; Play, or live online rooms. Pick who moves 1st and set stick limits to Default, 5, 10, or Unlimited.
+                  </p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="s2Num">02</span>
+                  <h3 class="gh-h3" data-i18n="s2Title">Move Pawn or Jump Rivals</h3>
+                  <p data-i18n="s2Body">
+                    Slide one square orthogonally onto an open path. If a rival stands adjacent with no stick between you, jump straight over them — or hop diagonally if blocked behind.
+                  </p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="s3Num">03</span>
+                  <h3 class="gh-h3" data-i18n="s3Title">Place Sticks Without Sealing Paths</h3>
+                  <p data-i18n="s3Body">
+                    Place 2-cell wooden barrier sticks into grooves to slow rivals down. Sticks cannot cross, overlap, or completely lock any active pawn out of its goal path.
+                  </p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="s4Num">04</span>
+                  <h3 class="gh-h3" data-i18n="s4Title">Center Crown &amp; Podium Ranks</h3>
+                  <p data-i18n="s4Body">
+                    Reach your opposite color edge, capture the Center Crown, or claim the Crown first and cross! In 3P &amp; 4P matches, 1st place finishing continues the fight for 2nd &amp; 3rd.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="arenas">
+            <div class="gh-section-label" data-i18n="navArenas">Arenas</div>
+            <h2 class="gh-h2" data-i18n="arenasHeading">Arenas, 10×10 Builder &amp; Live Multiplayer</h2>
+            <p class="gh-sub" data-i18n="arenasSubtitle">
+              Every preset court is 4-way C4 symmetric so every side starts at an identical shortest-path distance.
+            </p>
+            <div class="gh-cards-3">
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl1Tag">6 Symmetric Courts</div>
+                <h3 class="gh-h3" data-i18n="hl1Title">Opposite Edge &amp; Crown Modes</h3>
+                <p data-i18n="hl1Body">
+                  Battle across Classic Bazaar, Royal Chowk, Crown &amp; Escape, Haveli Gates, Chakravyuh Crown, and 7×7 Grand Darbar Blitz.
+                </p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/">
+                  <span data-i18n="hl1Cta">Open Match Setup</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl2Tag">10×10 + JSON Export</div>
+                <h3 class="gh-h3" data-i18n="hl2Title">Custom Designed Boards</h3>
+                <p data-i18n="hl2Body">
+                  Build 7×7, 9×9, or 10×10 boards with undo/redo and 4-way symmetry. Save multiple boards locally or share verified imsbg.github.io JSON files.
+                </p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/">
+                  <span data-i18n="hl2Cta">Design Custom Board</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl3Tag">Live SB Rooms</div>
+                <h3 class="gh-h3" data-i18n="hl3Title">Play Online, Watch &amp; Vote Round 2</h3>
+                <p data-i18n="hl3Body">
+                  Host an SBXXXX room, share WhatsApp links, react with live emojis, continue seamlessly if host leaves, and vote on Round 2 boards.
+                </p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/">
+                  <span data-i18n="hl3Cta">Host or Join Online</span> →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq">
+            <h2 class="gh-h2" data-i18n="faqHeading">Frequently Asked Questions</h2>
+            <div class="gh-cards-2">
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="f1Q">What is Desi Quoridor and how is it free to play?</h3>
+                <p data-i18n="f1A">
+                  Desi Quoridor is a browser-based Indian edition of corridor strategy created by Sandeep Biswal G. It runs directly in English and Odia on mobile and desktop with zero downloads.
+                </p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="f2Q">Does the game end immediately when the 1st player finishes?</h3>
+                <p data-i18n="f2A">
+                  No! In 3P and 4P matches, once the 1st player finishes, remaining players keep playing for 2nd and 3rd podium ranks.
+                </p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="f3Q">Why do corner squares show two colors on the board?</h3>
+                <p data-i18n="f3A">
+                  Each corner square lies on the goal edge of two adjacent players, so a diagonal two-color split shows both sides can finish there.
+                </p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="f4Q">Can I share custom 10×10 boards with friends?</h3>
+                <p data-i18n="f4A">
+                  Yes! Export any custom board as a JSON file verified with https://imsbg.github.io/ and upload it on another device to play together.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div class="gh-crossbar">
+            <div>
+              <div class="gh-section-label" data-i18n="popularLabel">Other Popular Desi Games</div>
+              <div style="font-size: 12px; color: #9cb8a8; margin-top: 4px" data-i18n="footerNote">
+                Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection
+              </div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="https://imsbg.github.io/desigames/" target="_blank" rel="noopener noreferrer">Desi Games ↗</a>
+              <a href="https://imsbg.github.io/bagha-chheli/" target="_blank" rel="noopener noreferrer">Bagha Chheli ↗</a>
+              <a href="https://imsbg.github.io/Chhaki-Suna/" target="_blank" rel="noopener noreferrer">Chhaki Suna ↗</a>
+              <a href="https://desibingo.netlify.app/" target="_blank" rel="noopener noreferrer">DesiBingo ↗</a>
+            </div>
+          </div>
+
+          <aside class="gh-sponsor" aria-label="Sponsored Application">
+            <div class="gh-sponsor-left">
+              <div class="gh-sponsor-logo">
+                <img
+                  src="https://imsbg.github.io/odiabhasa/images/app.png"
+                  alt="Odia Bhasa App"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none';this.parentNode.textContent='ଓ';"
+                />
+              </div>
+              <div class="gh-sponsor-meta">
+                <div class="gh-sponsor-top">
+                  <span style="color: #fbbf24; font-weight: 700" data-i18n="spBadge">Sponsored</span>
+                  <span style="color: #4a6f5d">·</span>
+                  <strong style="color: #f7f2e8">Odia Bhasa App</strong>
+                </div>
+                <p class="gh-sponsor-desc" data-i18n="spDesc">
+                  Learn &amp; Read Odia effortlessly — Free Android App by Sandeep Biswal G
+                </p>
+              </div>
+            </div>
+            <a
+              class="gh-sponsor-btn"
+              href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="spCta"
+            >
+              Download Now
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        if (document.documentElement.dataset.appHost !== 'gh') return;
+        var COPY = {
+          en: {
+            title: 'Desi Quoridor — Fair 2P–4P Corridor & Center Crown Board Game',
+            brandName: 'Desi Quoridor',
+            desiGames: 'Desi Games',
+            navRules: 'Rules',
+            navArenas: 'Arenas',
+            navFaq: 'FAQ',
+            playNav: 'Play',
+            kicker: '2P – 4P CORRIDOR & CENTER CROWN STRATEGY GAME • FREE IN BROWSER',
+            h1Title: 'Play Desi Quoridor Online — Corridor Strategy & Center Crown',
+            heroSummary:
+              'Outsmart rivals on symmetric 7×7, 9×9, and custom 10×10 boards. Place wooden barrier sticks, jump opponents, claim the Golden Center Crown, or battle friends live in SBXXXX rooms.',
+            playNow: 'Play Now',
+            onlineRoom: 'Online SB Room',
+            boardCaption:
+              '4-Player Symmetric Crown & Escape Court — 2-color corner tiles belong to both adjacent goal edges.',
+            rulesHeading: 'How to Play Desi Quoridor',
+            rulesSubtitle:
+              'Master the rules in four simple steps before stepping onto the cutting-mat board.',
+            s1Num: '01',
+            s1Title: 'Choose Mode, First Move & Stick Limit',
+            s1Body:
+              'Play 2P, 3P, or 4P matches against Easy, Smart, or Master bots, Pass & Play, or live online rooms. Pick who moves 1st and set stick limits to Default, 5, 10, or Unlimited.',
+            s2Num: '02',
+            s2Title: 'Move Pawn or Jump Rivals',
+            s2Body:
+              'Slide one square orthogonally onto an open path. If a rival stands adjacent with no stick between you, jump straight over them — or hop diagonally if blocked behind.',
+            s3Num: '03',
+            s3Title: 'Place Sticks Without Sealing Paths',
+            s3Body:
+              'Place 2-cell wooden barrier sticks into grooves to slow rivals down. Sticks cannot cross, overlap, or completely lock any active pawn out of its goal path.',
+            s4Num: '04',
+            s4Title: 'Center Crown & Podium Ranks',
+            s4Body:
+              'Reach your opposite color edge, capture the Center Crown, or claim the Crown first and cross! In 3P & 4P matches, 1st place finishing continues the fight for 2nd & 3rd.',
+            arenasHeading: 'Arenas, 10×10 Builder & Live Multiplayer',
+            arenasSubtitle:
+              'Every preset court is 4-way C4 symmetric so every side starts at an identical shortest-path distance.',
+            hl1Tag: '6 Symmetric Courts',
+            hl1Title: 'Opposite Edge & Crown Modes',
+            hl1Body:
+              'Battle across Classic Bazaar, Royal Chowk, Crown & Escape, Haveli Gates, Chakravyuh Crown, and 7×7 Grand Darbar Blitz.',
+            hl1Cta: 'Open Match Setup',
+            hl2Tag: '10×10 + JSON Export',
+            hl2Title: 'Custom Designed Boards',
+            hl2Body:
+              'Build 7×7, 9×9, or 10×10 boards with undo/redo and 4-way symmetry. Save multiple boards locally or share verified imsbg.github.io JSON files.',
+            hl2Cta: 'Design Custom Board',
+            hl3Tag: 'Live SB Rooms',
+            hl3Title: 'Play Online, Watch & Vote Round 2',
+            hl3Body:
+              'Host an SBXXXX room, share WhatsApp links, react with live emojis, continue seamlessly if host leaves, and vote on Round 2 boards.',
+            hl3Cta: 'Host or Join Online',
+            faqHeading: 'Frequently Asked Questions',
+            f1Q: 'What is Desi Quoridor and how is it free to play?',
+            f1A: 'Desi Quoridor is a browser-based Indian edition of corridor strategy created by Sandeep Biswal G. It runs directly in English and Odia on mobile and desktop with zero downloads.',
+            f2Q: 'Does the game end immediately when the 1st player finishes?',
+            f2A: 'No! In 3P and 4P matches, once the 1st player finishes, remaining players keep playing for 2nd and 3rd podium ranks.',
+            f3Q: 'Why do corner squares show two colors on the board?',
+            f3A: 'Each corner square lies on the goal edge of two adjacent players, so a diagonal two-color split shows both sides can finish there.',
+            f4Q: 'Can I share custom 10×10 boards with friends?',
+            f4A: 'Yes! Export any custom board as a JSON file verified with https://imsbg.github.io/ and upload it on another device to play together.',
+            popularLabel: 'Other Popular Desi Games',
+            footerNote: 'Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection',
+            spBadge: 'Sponsored',
+            spDesc: 'Learn & Read Odia effortlessly — Free Android App by Sandeep Biswal G',
+            spCta: 'Download Now',
+          },
+          odia: {
+            title: 'ଦେଶୀ କ୍ୱୋରିଡୋର — ୨, ୩ ଓ ୪ ଖେଳାଳି ରଣନୀତି ଓ ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ',
+            brandName: 'ଦେଶୀ କ୍ୱୋରିଡୋର',
+            desiGames: 'ଦେଶୀ ଗେମ୍ସ',
+            navRules: 'ନିୟମ',
+            navArenas: 'ଅଖାଡ଼ା',
+            navFaq: 'ପ୍ରଶ୍ନୋତ୍ତର',
+            playNav: 'ଖେଳନ୍ତୁ',
+            kicker: '୨P – ୪P ଗଳି ରଣନୀତି ଓ ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ • ମାଗଣା ବ୍ରାଉଜର୍ ଗେମ୍',
+            h1Title: 'ଦେଶୀ କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ ଖେଳନ୍ତୁ — ରଣନୀତି ଓ ରାଜମୁକୁଟ',
+            heroSummary:
+              'ସମାନ ୭×୭, ୯×୯ ଓ ନିଜସ୍ୱ ୧୦×୧୦ ବୋର୍ଡରେ ବିପକ୍ଷକୁ ଚତୁରତାର ସହ ମାତ୍ ଦିଅନ୍ତୁ । କାଠି ରଖନ୍ତୁ, ଗୋଟି ଡିଆଁ ମାରନ୍ତୁ, ମଝି ସୁନା ରାଜମୁକୁଟ ଜିତନ୍ତୁ କିମ୍ବା SBXXXX ରୁମ୍‌ରେ ସାଙ୍ଗମାନଙ୍କ ସହ ଲାଇଭ୍ ଖେଳନ୍ତୁ ।',
+            playNow: 'ଏବେ ଖେଳନ୍ତୁ',
+            onlineRoom: 'ଅନଲାଇନ୍ SB ରୁମ୍',
+            boardCaption:
+              '୪-ଖେଳାଳି ସମାନ ମୁକୁଟ ଓ ପଳାୟନ ବୋର୍ଡ — କୋଣ ଘରର ଦୁଇ ରଙ୍ଗ ଉଭୟ ପାଖର ଲକ୍ଷ୍ୟ ଧାରକୁ ଦର୍ଶାଏ ।',
+            rulesHeading: 'ଦେଶୀ କ୍ୱୋରିଡୋର କିପରି ଖେଳିବେ',
+            rulesSubtitle: 'ବୋର୍ଡରେ ଖେଳ ଆରମ୍ଭ କରିବା ପୂର୍ବରୁ ଚାରୋଟି ସହଜ ନିୟମ ଜାଣିରଖନ୍ତୁ ।',
+            s1Num: '୦୧',
+            s1Title: 'ମୋଡ୍, ପ୍ରଥମ ଚାଲ୍ ଓ କାଠି ସୀମା ବାଛନ୍ତୁ',
+            s1Body:
+              '୨P, ୩P କିମ୍ବା ୪P ମ୍ୟାଚ୍ ସହଜ, ସ୍ମାର୍ଟ ବା ମାଷ୍ଟର ବଟ୍, ପାସ୍ ଓ ପ୍ଲେ କିମ୍ବା ଲାଇଭ୍ ଅନଲାଇନ୍ ରୁମ୍‌ରେ ଖେଳନ୍ତୁ । କିଏ ପ୍ରଥମ ଚାଲ୍ ନେବ ଓ କାଠି ସୀମା ବାଛନ୍ତୁ ।',
+            s2Num: '୦୨',
+            s2Title: 'ଗୋଟି ଚାଲନ୍ତୁ କିମ୍ବା ବିପକ୍ଷ ଉପର ଦେଇ ଡିଆଁ ମାରନ୍ତୁ',
+            s2Body:
+              'ପ୍ରତ୍ୟେକ ପାଳିରେ ଖୋଲା ରାସ୍ତାରେ ଗୋଟିଏ ଘର ଚାଲନ୍ତୁ । ଯଦି ସାମ୍ନାରେ ବିପକ୍ଷ ଗୋଟି ଅଛି ଓ ମଝିରେ କାଠି ନାହିଁ, ତେବେ ସିଧା କିମ୍ବା କୋଣାକୋଣି ଡିଆଁ ମାରନ୍ତୁ ।',
+            s3Num: '୦୩',
+            s3Title: 'ରାସ୍ତା ବନ୍ଦ ନ କରି ବାଧା କାଠି ରଖନ୍ତୁ',
+            s3Body:
+              'ବିପକ୍ଷଙ୍କ ରାସ୍ତା ଲମ୍ବା କରିବା ପାଇଁ ୨-ଘର ଲମ୍ବା କାଠି ଆଡ଼ କିମ୍ବା ସିଧା ରଖନ୍ତୁ । କାଠି ପରସ୍ପରକୁ କାଟି ପାରିବ ନାହିଁ କିମ୍ବା କୌଣସି ଖେଳାଳିଙ୍କ ରାସ୍ତା ବନ୍ଦ କରିପାରିବ ନାହିଁ ।',
+            s4Num: '୦୪',
+            s4Title: 'ରାଜମୁକୁଟ ଜିତନ୍ତୁ ଓ ପୋଡିୟମ୍ ସ୍ଥାନ ପାଆନ୍ତୁ',
+            s4Body:
+              'ବିପରୀତ ରଙ୍ଗ ଧାରରେ ପହଞ୍ଚନ୍ତୁ, ମଝି ରାଜମୁକୁଟ ଧରନ୍ତୁ କିମ୍ବା ମୁକୁଟ ନେଇ ପାର ହୁଅନ୍ତୁ । ୩P ଓ ୪P ରେ ୧ମ ଖେଳାଳି ଜିତିଲେ ମଧ୍ୟ ୨ୟ ଓ ୩ୟ ସ୍ଥାନ ପାଇଁ ଖେଳ ଜାରି ରହେ ।',
+            arenasHeading: 'ଅଖାଡ଼ା, ୧୦×୧୦ ବୋର୍ଡ ଡିଜାଇନର୍ ଓ ଲାଇଭ୍ ମଲ୍ଟିପ୍ଲେୟାର୍',
+            arenasSubtitle:
+              'ପ୍ରତ୍ୟେକ ମାନକ ବୋର୍ଡ ୪-ଦିଗ C4 ସମାନ ଅଟେ ଯାହାଫଳରେ ସମସ୍ତେ ସମାନ ଦୂରତାରୁ ଖେଳ ଆରମ୍ଭ କରନ୍ତି ।',
+            hl1Tag: '୬ ସମାନ ଅଖାଡ଼ା',
+            hl1Title: 'ବିପରୀତ ଧାର ଓ ମୁକୁଟ ମୋଡ୍',
+            hl1Body:
+              'କ୍ଲାସିକ୍ ବଜାର, ରାଜକୀୟ ଛକ, ମୁକୁଟ ଓ ପଳାୟନ, ହବେଲି ଫାଟକ, ଚକ୍ରବ୍ୟୁହ ମୁକୁଟ ଓ ଦ୍ରୁତ ୭×୭ ମହା ଦରବାର ବୋର୍ଡରେ ଖେଳନ୍ତୁ ।',
+            hl1Cta: 'ମ୍ୟାଚ୍ ସେଟଅପ୍ ଖୋଲନ୍ତୁ',
+            hl2Tag: '୧୦×୧୦ + JSON ସେଭ୍',
+            hl2Title: 'ନିଜସ୍ୱ ବୋର୍ଡ ଡିଜାଇନ୍',
+            hl2Body:
+              'Undo/Redo ଓ ୪-ଦିଗ ମିରର୍ ସହିତ ୭×୭, ୯×୯ କିମ୍ବା ୧୦×୧୦ ବୋର୍ଡ ଗଢ଼ନ୍ତୁ । ଏକାଧିକ ବୋର୍ଡ ସେଭ୍ କରନ୍ତୁ ଓ imsbg.github.io ଯାଞ୍ଚିତ JSON ଫାଇଲ୍ ସେୟାର୍ କରନ୍ତୁ ।',
+            hl2Cta: 'ନିଜସ୍ୱ ବୋର୍ଡ ଗଢ଼ନ୍ତୁ',
+            hl3Tag: 'ଲାଇଭ୍ SB ରୁମ୍',
+            hl3Title: 'ଅନଲାଇନ୍ ଖେଳ, ଦର୍ଶକ ଓ ୨ୟ ରାଉଣ୍ଡ ଭୋଟ୍',
+            hl3Body:
+              'SBXXXX ରୁମ୍ ବନାନ୍ତୁ, ଲିଙ୍କ୍ ପଠାନ୍ତୁ, ଇମୋଜି ଦିଅନ୍ତୁ, ନିର୍ମାତା ଗଲେ ବଟ୍ ଖେଳ ଜାରି ରଖିବ ଓ ୨ୟ ରାଉଣ୍ଡ ବୋର୍ଡ ପାଇଁ ଭୋଟ୍ ଦିଅନ୍ତୁ ।',
+            hl3Cta: 'ଅନଲାଇନ୍ ରୁମ୍ ଖୋଲନ୍ତୁ',
+            faqHeading: 'ସାଧାରଣ ପ୍ରଶ୍ନ ଓ ଉତ୍ତର',
+            f1Q: 'ଦେଶୀ କ୍ୱୋରିଡୋର କ’ଣ ଏବଂ ଏହା କିପରି ମାଗଣାରେ ଖେଳିହେବ?',
+            f1A: 'ଦେଶୀ କ୍ୱୋରିଡୋର ହେଉଛି Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ ଏକ ଓଡ଼ିଆ ଓ ଇଂରାଜୀ ଗଳି ରଣନୀତି ବୋର୍ଡ ଖେଳ । ଏହା ବିନା ଡାଉନଲୋଡ୍‌ରେ ସିଧା ବ୍ରାଉଜର୍‌ରେ ଚାଲେ ।',
+            f2Q: '୩P କିମ୍ବା ୪P ମ୍ୟାଚ୍‌ରେ ପ୍ରଥମ ଖେଳାଳି ଜିତିଲେ ଖେଳ ବନ୍ଦ ହୁଏ କି?',
+            f2A: 'ନାହିଁ । ୧ମ ଖେଳାଳି ଜିତିବା ପରେ ମଧ୍ୟ ବାକି ଖେଳାଳିମାନେ ୨ୟ ଓ ୩ୟ ସ୍ଥାନ ପାଇଁ ଖେଳ ଜାରି ରଖନ୍ତି ।',
+            f3Q: 'କୋଣ ଘରଗୁଡ଼ିକରେ ଦୁଇଟି ରଙ୍ଗ କାହିଁକି ଦେଖାଯାଏ?',
+            f3A: 'ପ୍ରତ୍ୟେକ କୋଣ ଘର ଦୁଇ ପାଖର ଲକ୍ଷ୍ୟ ଧାରରେ ପଡ଼ିଥାଏ, ତେଣୁ ଦୁଇ ରଙ୍ଗର କୋଣାକୋଣି ବିଭାଜନ ଉଭୟ ଖେଳାଳିଙ୍କ ଜିତିବା ଘରକୁ ଦର୍ଶାଏ ।',
+            f4Q: 'ମୁଁ ମୋ ନିଜସ୍ୱ ୧୦×୧୦ ବୋର୍ଡ ସାଙ୍ଗମାନଙ୍କୁ ପଠାଇ ପାରିବି କି?',
+            f4A: 'ହଁ । ଯେକୌଣସି ନିଜସ୍ୱ ବୋର୍ଡକୁ https://imsbg.github.io/ ଯାଞ୍ଚିତ JSON ଫାଇଲ୍ ଭାବେ ଡାଉନଲୋଡ୍ କରି ଅନ୍ୟ ଡିଭାଇସ୍‌ରେ ଅପଲୋଡ୍ କରି ଖେଳିପାରିବେ ।',
+            popularLabel: 'ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ',
+            footerNote: 'ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ',
+            spBadge: 'ପ୍ରାୟୋଜିତ',
+            spDesc: 'ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ — Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍',
+            spCta: 'ଡାଉନଲୋଡ୍ କରନ୍ତୁ',
+          },
+        };
+
+        function detectLang() {
+          var params = new URLSearchParams(window.location.search);
+          var ql = (params.get('lang') || '').toLowerCase();
+          var p = (params.get('p') || '').toLowerCase();
+          var path = (window.location.pathname || '').toLowerCase();
+          if (
+            ql === 'or' ||
+            ql === 'od' ||
+            ql === 'odia' ||
+            p.indexOf('/odia') === 0 ||
+            p.indexOf('/or') === 0 ||
+            p.indexOf('/od') === 0 ||
+            path.indexOf('/odia') !== -1 ||
+            path.indexOf('/or') !== -1 ||
+            path.indexOf('/od') !== -1
+          ) {
+            return 'odia';
+          }
+          return 'en';
+        }
+
+        function applyStaticLang(lang) {
+          var dict = COPY[lang] || COPY.en;
+          document.documentElement.lang = lang === 'odia' ? 'or' : 'en';
+          document.title = dict.title;
+          var nodes = document.querySelectorAll('#gh-landing [data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-i18n');
+            if (dict[key]) nodes[i].textContent = dict[key];
+          }
+          var playUrl =
+            lang === 'odia'
+              ? 'https://desiquoridor.netlify.app/odia'
+              : 'https://desiquoridor.netlify.app/';
+          var playLinks = document.querySelectorAll('#gh-landing [data-play-link]');
+          for (var j = 0; j < playLinks.length; j++) {
+            playLinks[j].setAttribute('href', playUrl);
+          }
+          var btns = document.querySelectorAll('#gh-landing [data-gh-lang]');
+          for (var k = 0; k < btns.length; k++) {
+            var isMatch = btns[k].getAttribute('data-gh-lang') === lang;
+            btns[k].classList.toggle('is-active', isMatch);
+          }
+        }
+
+        var initialLang = detectLang();
+        applyStaticLang(initialLang);
+
+        var btns = document.querySelectorAll('#gh-landing [data-gh-lang]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var next = this.getAttribute('data-gh-lang');
+            applyStaticLang(next);
+            try {
+              var url = new URL(window.location.href);
+              if (next === 'odia') url.searchParams.set('lang', 'or');
+              else url.searchParams.delete('lang');
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
