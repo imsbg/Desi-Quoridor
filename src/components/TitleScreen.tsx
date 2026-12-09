@@ -65,6 +65,7 @@ export interface TitleScreenProps {
   onOpenOnline: (tab?: 'host' | 'join' | 'live') => void;
   onQuickJoinLive: (roomCode: string, role: 'guest' | 'spectator') => void;
   onOpenRules: () => void;
+  onBackToHome?: () => void;
 }
 
 const TITLE_STICK_PRESETS: Array<{ value: StickLimitSetting; key: string }> = [
@@ -100,6 +101,7 @@ export function TitleScreen({
   onOpenOnline,
   onQuickJoinLive,
   onOpenRules,
+  onBackToHome,
 }: TitleScreenProps) {
   const { lang, t, setLanguage } = useI18n();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -195,17 +197,32 @@ export function TitleScreen({
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
     >
-      {/* Top Global Navigation Strip: Back to Desi Games + EN/Odia Language Switcher */}
-      <header className="w-full max-w-[1220px] mx-auto flex items-center justify-between gap-2.5">
-        <a
-          href={DESI_GAMES_HOME_URL}
-          data-testid="desi-games-home-btn"
-          aria-label={t.brand.homeAria}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b1b14]/95 border border-[#284f3d] hover:border-[#4b856a] hover:bg-[#132f22] text-xs sm:text-sm font-semibold text-[#e6f0ea] transition-colors whitespace-nowrap shrink-0"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#fbbf24]" aria-hidden="true" />
-          <span>{t.brand.homeBtn}</span>
-        </a>
+      {/* Top Global Navigation Strip: Rules & Home + Back to Desi Games + EN/Odia Language Switcher */}
+      <header className="w-full max-w-[1220px] mx-auto flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBackToHome && (
+            <button
+              type="button"
+              data-testid="back-to-rules-home-btn"
+              onClick={onBackToHome}
+              aria-label={t.home.backToRulesHomeAria}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b1b14]/95 border border-[#284f3d] hover:border-[#4b856a] hover:bg-[#132f22] text-xs sm:text-sm font-semibold text-[#fde68a] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#fbbf24]" aria-hidden="true" />
+              <span>{t.home.backToRulesHome}</span>
+            </button>
+          )}
+
+          <a
+            href={DESI_GAMES_HOME_URL}
+            data-testid="desi-games-home-btn"
+            aria-label={t.brand.homeAria}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b1b14]/95 border border-[#284f3d] hover:border-[#4b856a] hover:bg-[#132f22] text-xs sm:text-sm font-semibold text-[#e6f0ea] transition-colors whitespace-nowrap shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#fbbf24]" aria-hidden="true" />
+            <span>{t.brand.homeBtn}</span>
+          </a>
+        </div>
 
         <div
           className="inline-flex items-center gap-0.5 p-1 rounded-lg bg-[#0b1b14] border border-[#244536] shrink-0"

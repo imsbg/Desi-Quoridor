@@ -741,3 +741,108 @@ test('Live Round 2 voting, 2-min inactivity constant, and creator departure hand
   assert.equal(handoff.nextMatch?.players[0].control, 'bot');
   assert.equal(handoff.nextMatch?.players[1].control, 'human');
 });
+
+test('GitHub Pages /Desi-Quoridor/ subpath, 404 ?p= restoration, ?lang= query, and canonical URLs resolve cleanly', async () => {
+  const {
+    CANONICAL_BASE_URL,
+    buildCanonicalUrl,
+    buildLocalizedPath,
+    resolveLanguageFromPath,
+  } = await import('../i18n/router');
+  const { buildRoomInviteUrl } = await import('./shareRoom');
+
+  assert.equal(CANONICAL_BASE_URL, 'https://imsbg.github.io/Desi-Quoridor');
+  assert.equal(buildCanonicalUrl('en'), 'https://imsbg.github.io/Desi-Quoridor/');
+  assert.equal(buildCanonicalUrl('odia'), 'https://imsbg.github.io/Desi-Quoridor/odia');
+
+  assert.deepEqual(resolveLanguageFromPath('/Desi-Quoridor/or'), {
+    lang: 'odia',
+    redirectPath: '/Desi-Quoridor/odia',
+  });
+  assert.deepEqual(resolveLanguageFromPath('/Desi-Quoridor/english'), {
+    lang: 'en',
+    redirectPath: '/Desi-Quoridor/en',
+  });
+  assert.deepEqual(resolveLanguageFromPath('/Desi-Quoridor/', '?p=/odia&room=SB1234'), {
+    lang: 'odia',
+    redirectPath: '/Desi-Quoridor/odia',
+    cleanSearch: '?room=SB1234',
+  });
+  assert.deepEqual(resolveLanguageFromPath('/Desi-Quoridor/', '?lang=or'), {
+    lang: 'odia',
+    redirectPath: '/Desi-Quoridor/odia',
+    cleanSearch: '?lang=or',
+  });
+
+  assert.equal(buildLocalizedPath('/Desi-Quoridor/en', 'odia'), '/Desi-Quoridor/odia');
+  assert.equal(buildLocalizedPath('/en', 'odia'), '/odia');
+  assert.equal(
+    buildRoomInviteUrl('SB1A2B', 'https://imsbg.github.io', '/Desi-Quoridor/'),
+    'https://imsbg.github.io/Desi-Quoridor/en?room=SB1A2B'
+  );
+});
+
+test('Netlify defaults directly to main game screen while GitHub Pages defaults to homescreen', async () => {
+  const { isGitHubPagesEnvironment, shouldStartOnLandingHome } = await import('../i18n/router');
+
+  // Netlify https://desiquoridor.netlify.app/ opens main game screen by default
+  assert.equal(
+    isGitHubPagesEnvironment({ hostname: 'desiquoridor.netlify.app', pathname: '/', baseUrl: '/' }),
+    false
+  );
+  assert.equal(
+    shouldStartOnLandingHome({ hostname: 'desiquoridor.netlify.app', pathname: '/en', baseUrl: '/' }),
+    false
+  );
+  assert.equal(
+    shouldStartOnLandingHome({ hostname: 'desiquoridor.netlify.app', pathname: '/odia', baseUrl: '/' }),
+    false
+  );
+
+  // GitHub Pages https://imsbg.github.io/Desi-Quoridor/ opens homescreen with rules & Play button
+  assert.equal(
+    isGitHubPagesEnvironment({
+      hostname: 'imsbg.github.io',
+      pathname: '/Desi-Quoridor/',
+      baseUrl: '/Desi-Quoridor/',
+    }),
+    true
+  );
+  assert.equal(
+    shouldStartOnLandingHome({
+      hostname: 'imsbg.github.io',
+      pathname: '/Desi-Quoridor/',
+      baseUrl: '/Desi-Quoridor/',
+    }),
+    true
+  );
+  assert.equal(
+    shouldStartOnLandingHome({
+      hostname: 'imsbg.github.io',
+      pathname: '/Desi-Quoridor/odia',
+      baseUrl: '/Desi-Quoridor/',
+    }),
+    true
+  );
+  // ?play=1 or ?room= bypasses homescreen even on GitHub Pages
+  assert.equal(
+    shouldStartOnLandingHome({
+      hostname: 'imsbg.github.io',
+      pathname: '/Desi-Quoridor/',
+      search: '?play=1',
+      baseUrl: '/Desi-Quoridor/',
+    }),
+    false
+  );
+  assert.equal(
+    shouldStartOnLandingHome({
+      hostname: 'imsbg.github.io',
+      pathname: '/Desi-Quoridor/',
+      search: '?room=SB1234',
+      baseUrl: '/Desi-Quoridor/',
+    }),
+    false
+  );
+});
+
+

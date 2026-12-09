@@ -1,7 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { enTranslations } from './en';
 import { odiaTranslations } from './odia';
-import { resolveLanguageFromPath } from './router';
+import {
+  CANONICAL_BASE_URL,
+  buildCanonicalUrl,
+  buildLocalizedPath,
+  resolveLanguageFromPath,
+} from './router';
 import { LanguageCode, TranslationDictionary } from './types';
 
 const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
@@ -32,33 +37,35 @@ function setLinkHref(selector: string, href: string): void {
 }
 
 function syncSeoForLanguage(lang: LanguageCode, dict: TranslationDictionary): void {
-  const origin = window.location.origin;
-  const canonicalPath = lang === 'odia' ? '/odia' : '/en';
-  const canonicalUrl = `${origin}${canonicalPath}`;
+  const canonicalUrl = buildCanonicalUrl(lang);
 
   document.documentElement.lang = lang === 'odia' ? 'or' : 'en';
   document.title = dict.meta.title;
 
+  setMetaContent('meta[name="title"]', dict.meta.title);
   setMetaContent('meta[name="description"]', dict.meta.description);
   setMetaContent('meta[property="og:title"]', dict.meta.ogTitle);
   setMetaContent('meta[property="og:description"]', dict.meta.ogDescription);
   setMetaContent('meta[property="og:url"]', canonicalUrl);
   setMetaContent('meta[property="og:locale"]', lang === 'odia' ? 'or_IN' : 'en_US');
+  setMetaContent('meta[name="twitter:url"]', canonicalUrl);
   setMetaContent('meta[name="twitter:title"]', dict.meta.ogTitle);
   setMetaContent('meta[name="twitter:description"]', dict.meta.ogDescription);
 
   setLinkHref('link[rel="canonical"]', canonicalUrl);
-  setLinkHref('link[rel="alternate"][hreflang="en"]', `${origin}/en`);
-  setLinkHref('link[rel="alternate"][hreflang="or"]', `${origin}/odia`);
-  setLinkHref('link[rel="alternate"][hreflang="x-default"]', `${origin}/en`);
+  setLinkHref('link[rel="alternate"][hreflang="en"]', `${CANONICAL_BASE_URL}/`);
+  setLinkHref('link[rel="alternate"][hreflang="or"]', `${CANONICAL_BASE_URL}/odia`);
+  setLinkHref('link[rel="alternate"][hreflang="x-default"]', `${CANONICAL_BASE_URL}/`);
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<LanguageCode>(() => {
     if (typeof window === 'undefined') return 'en';
-    const resolved = resolveLanguageFromPath(window.location.pathname);
-    if (resolved.redirectPath) {
-      const target = `${resolved.redirectPath}${window.location.search}${window.location.hash}`;
+    const resolved = resolveLanguageFromPath(window.location.pathname, window.location.search);
+    const nextSearch = resolved.cleanSearch ?? window.location.search;
+    if (resolved.redirectPath || nextSearch !== window.location.search) {
+      const targetPath = resolved.redirectPath ?? window.location.pathname;
+      const target = `${targetPath}${nextSearch}${window.location.hash}`;
       window.history.replaceState(null, '', target);
     }
     return resolved.lang;
@@ -67,9 +74,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   // Listen to browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      const resolved = resolveLanguageFromPath(window.location.pathname);
-      if (resolved.redirectPath) {
-        const target = `${resolved.redirectPath}${window.location.search}${window.location.hash}`;
+      const resolved = resolveLanguageFromPath(window.location.pathname, window.location.search);
+      const nextSearch = resolved.cleanSearch ?? window.location.search;
+      if (resolved.redirectPath || nextSearch !== window.location.search) {
+        const targetPath = resolved.redirectPath ?? window.location.pathname;
+        const target = `${targetPath}${nextSearch}${window.location.hash}`;
         window.history.replaceState(null, '', target);
       }
       setLangState(resolved.lang);
@@ -84,7 +93,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, [lang]);
 
   const setLanguage = useCallback((nextLang: LanguageCode) => {
-    const targetPath = nextLang === 'odia' ? '/odia' : '/en';
+    const targetPath = buildLocalizedPath(window.location.pathname, nextLang);
     const targetUrl = `${targetPath}${window.location.search}${window.location.hash}`;
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetUrl);

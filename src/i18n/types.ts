@@ -252,4 +252,29 @@ export interface TranslationDictionary {
     verifiedTitle: string;
   };
   sides: Record<'south' | 'north' | 'west' | 'east', { label: string; shortName: string }>;
+  home: {
+    navRules: string;
+    navArenas: string;
+    navFaq: string;
+    playNavBtn: string;
+    kicker: string;
+    h1Title: string;
+    heroSummary: string;
+    playNowBtn: string;
+    quickPlayBtn: string;
+    onlineRoomBtn: string;
+    boardPreviewCaption: string;
+    rulesHeading: string;
+    rulesSubtitle: string;
+    steps: Array<{ num: string; title: string; body: string }>;
+    arenasHeading: string;
+    arenasSubtitle: string;
+    highlights: Array<{ tag: string; title: string; body: string; cta: string }>;
+    faqHeading: string;
+    faqs: Array<{ q: string; a: string }>;
+    popularGamesLabel: string;
+    backToRulesHome: string;
+    backToRulesHomeAria: string;
+    footerNote: string;
+  };
 }

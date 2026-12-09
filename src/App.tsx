@@ -63,14 +63,16 @@ import {
 } from './game/webrtc';
 import { useI18n } from './i18n';
 import { formatNum } from './i18n/digits';
+import { isGitHubPagesEnvironment, shouldStartOnLandingHome } from './i18n/router';
 import { GameBoard } from './components/GameBoard';
 import { CrownIcon, DesiGaliLogo, PawnToken } from './components/Icons';
+import { HomeScreen } from './components/HomeScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { WebRTCLobbyModal } from './components/WebRTCLobbyModal';
 import { CustomBoardModal } from './components/CustomBoardModal';
 import { PauseModal, RulesModal, VictoryModal } from './components/GameModals';
 
-type ScreenState = 'title' | 'playing' | 'paused' | 'gameover';
+type ScreenState = 'home' | 'title' | 'playing' | 'paused' | 'gameover';
 
 const ONLINE_EMOJIS = ['👏', '🔥', '😂', '😮', '🧠', '👑', '🧱', '🙏'] as const;
 
@@ -78,7 +80,28 @@ export default function App() {
   const { lang, t, setLanguage } = useI18n();
   const initialProgress = useMemo(() => loadProgress(), []);
 
-  const [screen, setScreen] = useState<ScreenState>('title');
+  const hasLandingHome = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('home') === '1') return true;
+    return isGitHubPagesEnvironment({
+      hostname: window.location.hostname,
+      pathname: window.location.pathname,
+      baseUrl: import.meta.env.BASE_URL,
+    });
+  }, []);
+
+  const [screen, setScreen] = useState<ScreenState>(() => {
+    if (typeof window === 'undefined') return 'title';
+    return shouldStartOnLandingHome({
+      hostname: window.location.hostname,
+      pathname: window.location.pathname,
+      search: window.location.search,
+      baseUrl: import.meta.env.BASE_URL,
+    })
+      ? 'home'
+      : 'title';
+  });
   const [selectedLevelId, setSelectedLevelId] = useState<string>(LEVELS[0].id);
   const [savedCustomBoards, setSavedCustomBoards] = useState<SavedCustomBoard[]>(() =>
     loadSavedCustomBoards()
@@ -174,7 +197,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.dataset.state = screen;
+    document.body.dataset.state = screen === 'home' ? 'title' : screen;
+    window.scrollTo({ top: 0 });
   }, [screen]);
 
   const recordMatchWinIfNeeded = useCallback((next: MatchState) => {
@@ -374,6 +398,7 @@ export default function App() {
     if (roomParam) {
       const clean = normalizeRoomCode(roomParam);
       if (isValidRoomCode(clean)) {
+        setScreen('title');
         setInitialJoinCode(clean);
         setOnlineModalTab('join');
         setOnlineModalOpen(true);
@@ -423,7 +448,7 @@ export default function App() {
         return;
       }
 
-      if (screen === 'title' && !onlineModalOpen && !rulesOpen && !customDesignerOpen) {
+      if ((screen === 'home' || screen === 'title') && !onlineModalOpen && !rulesOpen && !customDesignerOpen) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           startLocalMatch();
@@ -734,7 +759,17 @@ export default function App() {
 
   return (
     <>
-      {screen === 'title' ? (
+      {screen === 'home' ? (
+        <HomeScreen
+          onOpenSetup={() => setScreen('title')}
+          onQuickPlay={() => startLocalMatch()}
+          onOpenOnline={(tab) => {
+            setScreen('title');
+            handleOpenOnline(tab);
+          }}
+          onOpenCustomDesigner={() => setCustomDesignerOpen(true)}
+        />
+      ) : screen === 'title' ? (
         <TitleScreen
           selectedLevelId={selectedLevelId}
           savedBoards={savedCustomBoards}
@@ -832,6 +867,7 @@ export default function App() {
           onOpenOnline={handleOpenOnline}
           onQuickJoinLive={handleQuickJoinLive}
           onOpenRules={() => setRulesOpen(true)}
+          onBackToHome={hasLandingHome ? () => setScreen('home') : undefined}
         />
       ) : (
         <div className="cutting-mat-surface min-h-[100dvh] w-full flex flex-col">
@@ -1444,10 +1480,12 @@ export default function App() {
         onSaveForLocal={(board) => {
           persistCustomBoard(board);
           setCustomDesignerOpen(false);
+          setScreen('title');
         }}
         onSaveAndHostOnline={(board) => {
           persistCustomBoard(board);
           setCustomDesignerOpen(false);
+          setScreen('title');
           setOnlineModalTab('host');
           setOnlineModalOpen(true);
         }}

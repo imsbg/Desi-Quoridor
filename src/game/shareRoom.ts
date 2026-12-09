@@ -7,7 +7,9 @@ export function buildRoomInviteUrl(roomCode: string, origin?: string, pathname?:
     origin ?? (typeof window !== 'undefined' ? window.location.origin : '');
   const basePath =
     pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/en');
-  const normalizedPath = basePath === '/' ? '/en' : basePath;
+  const trimmed = basePath.replace(/\/+$/, '') || '/';
+  const normalizedPath =
+    trimmed === '/' ? '/en' : trimmed.toLowerCase() === '/desi-quoridor' ? `${trimmed}/en` : trimmed;
   return `${baseOrigin}${normalizedPath}?room=${encodeURIComponent(roomCode)}`;
 }
 

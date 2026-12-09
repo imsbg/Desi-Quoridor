@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0d2118"/>
+  <rect x="28" y="28" width="1144" height="574" rx="28" fill="#112a1f" stroke="#28523f" stroke-width="3"/>
+  <!-- Craft Board Preview on Right -->
+  <g transform="translate(710, 95)">
+    <rect width="440" height="440" rx="22" fill="#e9e0d0" stroke="#7c5636" stroke-width="10"/>
+    <rect x="24" y="24" width="392" height="392" rx="10" fill="#faf6ef" stroke="#c8baa4" stroke-width="2"/>
+    <!-- 4 corner 2-color goal indicators -->
+    <polygon points="24,24 104,24 24,104" fill="#ecd7ba"/>
+    <polygon points="104,24 104,104 24,104" fill="#cdd9e7"/>
+    <polygon points="336,24 416,24 416,104" fill="#d1e2d3"/>
+    <polygon points="336,24 416,104 336,104" fill="#cdd9e7"/>
+    <polygon points="24,336 104,336 24,416" fill="#ecd7ba"/>
+    <polygon points="104,336 104,416 24,416" fill="#edd1d4"/>
+    <polygon points="336,336 416,336 416,416" fill="#edd1d4"/>
+    <polygon points="336,336 416,416 336,416" fill="#d1e2d3"/>
+    <!-- Center Crown Tile -->
+    <rect x="180" y="180" width="80" height="80" rx="8" fill="#f6e4b4" stroke="#ca8a04" stroke-width="3"/>
+    <path d="M198 232 L203 206 L213 216 L220 202 L227 216 L237 206 L242 232 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+    <!-- 4 Pawns -->
+    <circle cx="220" cy="382" r="22" fill="#2563eb" stroke="#1e3a8a" stroke-width="4"/>
+    <circle cx="220" cy="58" r="22" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+    <circle cx="58" cy="220" r="22" fill="#16a34a" stroke="#14532d" stroke-width="4"/>
+    <circle cx="382" cy="220" r="22" fill="#ea580c" stroke="#7c2d12" stroke-width="4"/>
+    <!-- Sample Bamboo Sticks -->
+    <rect x="145" y="132" width="150" height="14" rx="7" fill="#c08448" stroke="#6d4320" stroke-width="2.5"/>
+    <rect x="285" y="150" width="14" height="145" rx="7" fill="#c08448" stroke="#6d4320" stroke-width="2.5"/>
+  </g>
+  <!-- Title Typography on Left -->
+  <text x="80" y="145" font-family="sans-serif" font-size="22" font-weight="700" fill="#fbbf24">DESI GAMES · SANDIP BISWAL G</text>
+  <text x="80" y="230" font-family="sans-serif" font-size="68" font-weight="800" fill="#f7f2e8">Desi Quoridor</text>
+  <text x="80" y="295" font-family="sans-serif" font-size="30" font-weight="600" fill="#b8cfc2">Fair 2P–4P Corridor &amp; Center Crown</text>
+  <text x="80" y="345" font-family="sans-serif" font-size="24" fill="#95b3a2">English &amp; ଓଡ଼ିଆ · Custom 10×10 Boards · SBXXXX Live Rooms</text>
+  <rect x="80" y="410" width="230" height="62" rx="14" fill="#e33429"/>
+  <text x="195" y="450" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">Play Free Now</text>
+  <text x="80" y="545" font-family="monospace" font-size="22" fill="#89a796">https://imsbg.github.io/Desi-Quoridor/</text>
+</svg>

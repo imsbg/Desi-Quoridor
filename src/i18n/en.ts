@@ -296,4 +296,90 @@ export const enTranslations: TranslationDictionary = {
     west: { label: 'Green (Left)', shortName: 'Green' },
     east: { label: 'Orange (Right)', shortName: 'Orange' },
   },
+  home: {
+    navRules: 'Rules',
+    navArenas: 'Arenas',
+    navFaq: 'FAQ',
+    playNavBtn: 'Play',
+    kicker: '2P – 4P CORRIDOR & CENTER CROWN STRATEGY GAME • FREE IN BROWSER',
+    h1Title: 'Play Desi Quoridor Online — Corridor Strategy & Center Crown',
+    heroSummary:
+      'Outsmart rivals on symmetric 7×7, 9×9, and custom 10×10 boards. Place wooden barrier sticks, jump opponents, claim the Golden Center Crown, or battle friends live in SBXXXX rooms.',
+    playNowBtn: 'Play Now',
+    quickPlayBtn: 'Quick 2P Match',
+    onlineRoomBtn: 'Online SB Room',
+    boardPreviewCaption:
+      '4-Player Symmetric Crown & Escape Court — 2-color corner tiles belong to both adjacent goal edges.',
+    rulesHeading: 'How to Play Desi Quoridor',
+    rulesSubtitle:
+      'Master the rules in four simple steps before stepping onto the cutting-mat board.',
+    steps: [
+      {
+        num: '01',
+        title: 'Choose Mode, First Move & Stick Limit',
+        body: 'Play 2P, 3P, or 4P matches against Easy, Smart, or Master bots, local Pass & Play, or live online rooms. Pick who takes the 1st move (Random or any color) and set per-player sticks to Default, 5, 10, or Unlimited.',
+      },
+      {
+        num: '02',
+        title: 'Move Your Pawn or Jump Rivals',
+        body: 'Each turn, slide one square orthogonally onto an open path. When a rival stands directly adjacent with no stick between you, jump straight over them — or hop diagonally if a barrier or board edge blocks behind them.',
+      },
+      {
+        num: '03',
+        title: 'Place Sticks Without Sealing Paths',
+        body: 'Place 2-cell wooden sticks horizontally or vertically into board grooves to lengthen opponent routes. Sticks may never cross, overlap, or completely lock any active player away from their objective.',
+      },
+      {
+        num: '04',
+        title: 'Claim the Center Crown & Podium Ranks',
+        body: 'Depending on the arena, reach your opposite color edge, capture the Golden Center Crown, or claim the Crown first and escape across! In 3P and 4P matches, finishing 1st continues the race for 2nd and 3rd podium ranks.',
+      },
+    ],
+    arenasHeading: 'Arenas, 10×10 Builder & Live Multiplayer',
+    arenasSubtitle:
+      'Every preset court is 4-way C4 symmetric so every side starts at an identical shortest-path distance.',
+    highlights: [
+      {
+        tag: '6 Symmetric Courts',
+        title: 'Opposite Edge & Crown Modes',
+        body: 'Battle across Classic Bazaar, Royal Chowk, Crown & Escape, Haveli Gates, Chakravyuh Crown, and rapid 7×7 Grand Darbar Blitz.',
+        cta: 'Open Match Setup',
+      },
+      {
+        tag: '10×10 + JSON Export',
+        title: 'Custom Designed Boards',
+        body: 'Craft 7×7, 9×9, or 10×10 arenas with undo/redo and 4-way mirror symmetry. Save multiple boards locally or share verified imsbg.github.io JSON files.',
+        cta: 'Design Custom Board',
+      },
+      {
+        tag: 'Live SB Rooms',
+        title: 'Play Online, Watch & Vote Round 2',
+        body: 'Host an SBXXXX room, share instant WhatsApp or invite links, react with live emojis, hand off cleanly to bots if the host leaves, and vote on the Round 2 board.',
+        cta: 'Host or Join Online',
+      },
+    ],
+    faqHeading: 'Frequently Asked Questions',
+    faqs: [
+      {
+        q: 'What is Desi Quoridor and how is it free to play?',
+        a: 'Desi Quoridor is a browser-based Indian edition of corridor barrier strategy created by Sandeep Biswal G. It runs directly in English and Odia on mobile or desktop with zero downloads or sign-up required.',
+      },
+      {
+        q: 'Does the game end immediately when the 1st player finishes in 3P or 4P?',
+        a: 'No! Once the 1st pawn finishes, the match continues seamlessly so remaining players keep fighting for 2nd and 3rd place on the final podium.',
+      },
+      {
+        q: 'Why do corner squares show two colors on the board?',
+        a: 'Each corner tile sits on the goal edge of two adjacent players (such as North’s top goal row and West’s left goal column), so a diagonal split cleanly shows both sides can finish there.',
+      },
+      {
+        q: 'Can I share custom 10×10 boards with friends?',
+        a: 'Yes! Export any custom board as a JSON file verified with https://imsbg.github.io/ and upload it on another device to play the exact same court locally or in an SB online room.',
+      },
+    ],
+    popularGamesLabel: 'Other Popular Desi Games',
+    backToRulesHome: 'Rules & Home',
+    backToRulesHomeAria: 'Return to Desi Quoridor Rules & Homescreen',
+    footerNote: 'Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection',
+  },
 };
