@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23112b20' stroke='%232f624d' stroke-width='3'/%3E%3Crect x='11' y='11' width='42' height='42' rx='6' fill='%23f3ede2'/%3E%3Crect x='26' y='26' width='12' height='12' rx='2.5' fill='%23f6dfa0' stroke='%23c8911e' stroke-width='1.5'/%3E%3Crect x='14' y='37' width='22' height='3.5' rx='1.5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%231e5ef3'/%3E%3C/svg%3E"
+    />
+
+    <title>Center Crown Board Game - Capture the Crown &amp; Escape 9×13 Arena</title>
+    <meta name="title" content="Center Crown Board Game - Capture the Crown &amp; Escape 9×13 Arena" />
+    <meta name="description" content="Play Center Crown &amp; Crown-and-Escape Quoridor! Fight inward to seize the Golden Center Crown on 9×9, 10×10, or 9×13 courts - and steal the Crown back by jumping the carrier." />
+    <meta name="keywords" content="Center Crown game, Crown and Escape, Mahanadi Crown 9x13, Desi Quoridor Center Crown, steal crown board game" />
+    <meta name="author" content="Sandeep Biswal G" />
+    <meta name="publisher" content="Desi Games · Sandeep Biswal G" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0d2118" />
+
+    <link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/center-crown/" />
+    <link rel="alternate" hreflang="en" href="https://imsbg.github.io/Desi-Quoridor/center-crown/" />
+    <link rel="alternate" hreflang="x-default" href="https://imsbg.github.io/Desi-Quoridor/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Desi Quoridor • Desi Games" />
+    <meta property="og:url" content="https://imsbg.github.io/Desi-Quoridor/center-crown/" />
+    <meta property="og:title" content="Center Crown Board Game - Capture the Crown &amp; Escape 9×13 Arena" />
+    <meta property="og:description" content="Play Center Crown &amp; Crown-and-Escape Quoridor! Fight inward to seize the Golden Center Crown on 9×9, 10×10, or 9×13 courts - and steal the Crown back by jumping the carrier." />
+    <meta property="og:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+    <meta
+      property="og:image:alt"
+      content="Mahanadi Crown 9×13 - all 4 pawns start at the corners, 10 steps from the Golden Center Crown."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://imsbg.github.io/Desi-Quoridor/center-crown/" />
+    <meta name="twitter:title" content="Center Crown Board Game - Capture the Crown &amp; Escape 9×13 Arena" />
+    <meta name="twitter:description" content="Play Center Crown &amp; Crown-and-Escape Quoridor! Fight inward to seize the Golden Center Crown on 9×9, 10×10, or 9×13 courts - and steal the Crown back by jumping the carrier." />
+    <meta name="twitter:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        background-color: #0e281d;
+        color: #f4efe6;
+        font-family: 'Google Sans', 'Noto Sans Oriya', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #gh-landing {
+        min-height: 100dvh;
+        background-color: #0f2d21;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(7, 22, 16, 0.52) 85%);
+        background-size: 32px 32px, 32px 32px, 100% 100%;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .gh-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .gh-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gh-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #f7f2e8;
+        min-width: 0;
+      }
+      .gh-brand-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .gh-nav-links {
+        display: none;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .gh-nav-links a {
+        color: #c4dbd0;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-nav-links a:hover {
+        color: #ffffff;
+      }
+      .gh-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .gh-lang-box {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 8px;
+        background: #0b1b14;
+        border: 1px solid #244536;
+      }
+      .gh-lang-btn {
+        border: 0;
+        background: transparent;
+        color: #b7cec0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .gh-lang-btn.is-active {
+        background: #f3ede2;
+        color: #11261c;
+      }
+      .gh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+      .gh-btn-nav {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+      .gh-btn-nav:hover,
+      .gh-btn-primary:hover {
+        background: #cc2b21;
+      }
+      .gh-hero {
+        background: rgba(11, 29, 21, 0.94);
+        border: 1px solid #244737;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+      .gh-kicker {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .gh-h1 {
+        margin: 10px 0 0;
+        font-size: 26px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-summary {
+        margin: 14px 0 0;
+        max-width: 760px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #c7ddd1;
+      }
+      .gh-hero-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .gh-btn-primary {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 15px;
+        padding: 12px 22px;
+        box-shadow: 0 6px 18px rgba(227, 52, 41, 0.35);
+      }
+      .gh-btn-secondary {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 14px;
+        padding: 12px 18px;
+      }
+      .gh-btn-secondary:hover {
+        background: #e5dccb;
+      }
+      .gh-btn-ghost {
+        background: #0a1912;
+        border: 1px solid #274b3a;
+        color: #cfe2d7;
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+      .gh-btn-ghost:hover {
+        background: #132d21;
+      }
+      .gh-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .gh-board-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gh-board-svg {
+        width: 100%;
+        max-width: 390px;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      }
+      .gh-caption {
+        margin: 10px 0 0;
+        max-width: 390px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #a8c4b4;
+      }
+      .gh-section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #fbbf24;
+      }
+      .gh-h2 {
+        margin: 6px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-sub {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #b8cfc2;
+        line-height: 1.55;
+      }
+      .gh-cards-2 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .gh-cards-3 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gh-card {
+        background: rgba(13, 33, 24, 0.95);
+        border: 1px solid #244636;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .gh-card-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fbbf24;
+        margin-right: 8px;
+      }
+      .gh-h3 {
+        margin: 0;
+        display: inline;
+        font-size: 16px;
+        font-weight: 700;
+        color: #f7f2e8;
+      }
+      .gh-card p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #bed5c8;
+      }
+      .gh-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fde68a;
+        text-decoration: none;
+      }
+      .gh-card-link:hover {
+        color: #ffffff;
+      }
+      .gh-crossbar {
+        background: rgba(11, 28, 20, 0.92);
+        border: 1px solid #224333;
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .gh-cross-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .gh-cross-links a,
+      .gh-mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #133023;
+        border: 1px solid #2c5944;
+        color: #e7f1eb;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-cross-links a:hover,
+      .gh-mode-pill:hover {
+        background: #1a402f;
+      }
+      .gh-mode-pill.is-current {
+        background: #f3ede2;
+        border-color: #f3ede2;
+        color: #11261c;
+        font-weight: 700;
+      }
+      .gh-sponsor {
+        position: sticky;
+        bottom: 8px;
+        z-index: 30;
+        background: rgba(11, 29, 21, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid #2c5442;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .gh-sponsor-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .gh-sponsor-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #2f5a46;
+        background: #163a2b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #f59e0b;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .gh-sponsor-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gh-sponsor-meta {
+        min-width: 0;
+      }
+      .gh-sponsor-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .gh-sponsor-desc {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #9cb8a8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .gh-sponsor-btn {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 8px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        #gh-landing {
+          padding: 24px 36px;
+        }
+        .gh-brand-title {
+          font-size: 20px;
+        }
+        .gh-hero {
+          padding: 34px 38px;
+        }
+        .gh-h1 {
+          font-size: 38px;
+        }
+        .gh-h2 {
+          font-size: 28px;
+        }
+        .gh-cards-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .gh-nav-links {
+          display: flex;
+        }
+        .gh-grid-2 {
+          grid-template-columns: 5fr 7fr;
+          gap: 36px;
+        }
+        .gh-cards-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gh-crossbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gh-landing">
+      <div class="gh-wrap">
+        <header class="gh-header">
+          <a class="gh-brand" href="../">
+            <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#112b20" stroke="#2f624d" stroke-width="2.5" />
+              <rect x="10" y="10" width="44" height="44" rx="7" fill="#f3ede2" />
+              <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1" />
+              <rect x="14" y="37.2" width="23" height="3.2" rx="1.6" fill="#e33429" />
+              <circle cx="32" cy="19" r="4.5" fill="#e33429" />
+              <circle cx="32" cy="45" r="4.5" fill="#1e5ef3" />
+            </svg>
+            <span class="gh-brand-title" data-i18n="brandName">Desi Quoridor</span>
+          </a>
+
+          <nav class="gh-nav-links" aria-label="Page sections">
+            <a href="https://imsbg.github.io/desigames/" data-i18n="desiGames">Desi Games</a>
+            <a href="#rules" data-i18n="navRules">Rules</a>
+            <a href="#arenas" data-i18n="navArenas">Modes</a>
+            <a href="#faq" data-i18n="navFaq">FAQ</a>
+          </nav>
+
+          <div class="gh-header-actions">
+            <div class="gh-lang-box" role="group" aria-label="Switch language">
+              <button type="button" class="gh-lang-btn is-active" data-gh-lang="en">EN</button>
+              <button type="button" class="gh-lang-btn" data-gh-lang="odia">ଓଡ଼ିଆ</button>
+            </div>
+            <a class="gh-btn gh-btn-nav" data-play-link href="https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4">
+              <span data-i18n="playNav">Play</span>
+            </a>
+          </div>
+        </header>
+
+        <main style="display:flex;flex-direction:column;gap:30px;">
+          <article class="gh-hero">
+            <p class="gh-kicker" data-i18n="kicker">GOLDEN CENTER CROWN &amp; STEAL MECHANIC • DESI ORIGINAL</p>
+            <h1 class="gh-h1" data-i18n="h1">Center Crown Board Game - Seize the Crown &amp; Escape</h1>
+            <p class="gh-summary" data-i18n="summary">A signature Desi Quoridor twist! Instead of racing straight past each other, all pawns clash inward at the Golden Center Crown - capture it for instant victory or snatch it by leaping over the Crown carrier.</p>
+            <div class="gh-hero-cta">
+              <a class="gh-btn gh-btn-primary" data-play-link href="https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4">
+                ▶ <span data-i18n="playBtn">Play Center Crown</span>
+              </a>
+              <a class="gh-btn gh-btn-secondary" data-play-link href="https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4">
+                <span data-i18n="secondaryBtn">Enter Mahanadi Crown 9×13</span>
+              </a>
+              <a class="gh-btn gh-btn-ghost" href="../">
+                ← <span data-i18n="allHomeLabel">All 22 Boards Home</span>
+              </a>
+            </div>
+          </article>
+
+          <section id="rules" class="gh-grid-2">
+            <div class="gh-board-col">
+              <svg class="gh-board-svg" style="max-width:340px" viewBox="0 0 284 374" role="img" aria-label="Mahanadi Crown 9x13 4-corner board">
+      <rect x="0" y="0" width="284" height="374" rx="16" fill="#f3ede2" stroke="#cbbfa9" stroke-width="2" />
+      <rect x="14" y="14" width="256" height="346" rx="8" fill="#d9ceb8" />
+      <rect x="18" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="174" width="24" height="22" rx="3.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1.4" />
+      <rect x="158" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <g fill="#475569" stroke="#1e293b" stroke-width="1">
+        <rect x="74" y="121" width="52" height="4" rx="2" />
+        <rect x="158" y="121" width="52" height="4" rx="2" />
+        <rect x="74" y="251" width="52" height="4" rx="2" />
+        <rect x="158" y="251" width="52" height="4" rx="2" />
+        <rect x="69" y="148" width="4" height="48" rx="2" />
+        <rect x="210" y="148" width="4" height="48" rx="2" />
+      </g>
+      <path d="M134 191 L132.5 182 L137.5 185.5 L142 178.5 L146.5 185.5 L151.5 182 L150 191 Z" fill="#f59e0b" stroke="#6b3406" stroke-width="1.2" />
+      <!-- 4 corner pawns -->
+      <circle cx="30" cy="341" r="8.5" fill="#1e5ef3" stroke="#1e3a8a" stroke-width="2" />
+      <circle cx="30" cy="29" r="8.5" fill="#16a34a" stroke="#14532d" stroke-width="2" />
+      <circle cx="254" cy="29" r="8.5" fill="#e33429" stroke="#7f1d1d" stroke-width="2" />
+      <circle cx="254" cy="341" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+    </svg>
+              <p class="gh-caption" data-i18n="boardCaption">Mahanadi Crown 9×13 - all 4 pawns start at the corners, 10 steps from the Golden Center Crown.</p>
+            </div>
+
+            <div>
+              <div class="gh-section-label" data-i18n="navRules">Rules</div>
+              <h2 class="gh-h2" data-i18n="rulesHeading">Center Crown &amp; Steal Rules</h2>
+              <p class="gh-sub" data-i18n="rulesSubtitle">Two thrilling Crown modes built on classic corridor tactics.</p>
+              <div class="gh-cards-2">
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step0Num">01</span>
+                  <h3 class="gh-h3" data-i18n="step0Title">Mode A: Pure Center Crown</h3>
+                  <p data-i18n="step0Body">Play Royal Chowk, Chakravyuh Crown, Grand Darbar 7×7, or Mahanadi Crown 9×13 - first pawn to step on the center wins!</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step1Num">02</span>
+                  <h3 class="gh-h3" data-i18n="step1Title">Mode B: Crown &amp; Escape</h3>
+                  <p data-i18n="step1Body">Play Crown &amp; Escape, Diamond Vault 9×13, or Navaratna Cross - first grab the Center Crown, then carry it out to your opposite edge!</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step2Num">03</span>
+                  <h3 class="gh-h3" data-i18n="step2Title">Leap Over the Carrier to Steal!</h3>
+                  <p data-i18n="step2Body">In Crown &amp; Escape, jumping straight or diagonally over the Crown holder steals the Crown mid-flight!</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step3Num">04</span>
+                  <h3 class="gh-h3" data-i18n="step3Title">Seal the Sanctum Gates</h3>
+                  <p data-i18n="step3Body">Use barrier sticks around the center gates to delay rivals by 4+ turns right before they step onto the Golden Crown.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="arenas">
+            <div class="gh-section-label" data-i18n="navArenas">Modes</div>
+            <h2 class="gh-h2" data-i18n="highlightsHeading">Crown Arenas to Conquer</h2>
+            <p class="gh-sub" data-i18n="highlightsSubtitle">Fast 7×7 blitzes to deep 9×13 river plazas.</p>
+            <div class="gh-cards-3">
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl0Tag">L12 &amp; L19</div>
+                <h3 class="gh-h3" data-i18n="hl0Title">Mahanadi &amp; Charminar Crown 9×13</h3>
+                <p data-i18n="hl0Body">Symmetric stone chambers guard the middle plaza - break through first and lock the doors behind you.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4">
+                  <span data-i18n="hl0Cta">Play Mahanadi Crown</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl1Tag">L3 &amp; L13</div>
+                <h3 class="gh-h3" data-i18n="hl1Title">Crown &amp; Escape / Diamond Vault</h3>
+                <p data-i18n="hl1Body">Grab the Crown in the center vault, dodge stick ambushes, and escape to your opposite target before rivals jump you.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4">
+                  <span data-i18n="hl1Cta">Try Crown &amp; Escape</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl2Tag">L6 · 7×7</div>
+                <h3 class="gh-h3" data-i18n="hl2Title">Grand Darbar Blitz</h3>
+                <p data-i18n="hl2Body">Compact 7×7 rapid Center Crown brawl - finishes in under 3 minutes with razor-sharp stick duels.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4">
+                  <span data-i18n="hl2Cta">Start 7×7 Blitz</span> →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq">
+            <h2 class="gh-h2" data-i18n="faqHeading">Center Crown FAQ</h2>
+            <div class="gh-cards-2">
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq0Q">How do you steal the Crown in Crown &amp; Escape?</h3>
+                <p data-i18n="faq0A">Move adjacent to the player holding the Crown and perform a legal straight or diagonal pawn jump over them - the Crown instantly transfers to you!</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq1Q">Can you block off the Center Crown with sticks?</h3>
+                <p data-i18n="faq1A">Never completely! Every stick must leave at least one reachable path to the Center Crown for every active player.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq2Q">Which boards feature the Center Crown?</h3>
+                <p data-i18n="faq2A">L2, L3, L5, L6, L12, L13, L19, L21 (10×10 2×2 crown sanctum), and L22 - plus you can enable it on any custom board.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq3Q">Do bots understand Crown stealing?</h3>
+                <p data-i18n="faq3A">Yes! Smart and Master bots chase unclaimed Crowns immediately, guard against steals, and try to jump Crown carriers.</p>
+              </div>
+            </div>
+          </section>
+
+          <nav class="gh-crossbar" aria-label="Game Editions Directory">
+            <div>
+              <div class="gh-section-label" data-i18n="moreModesLabel">More Ways to Play &amp; Game Editions</div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="../" class="gh-mode-pill" data-i18n="allHomeLabel">All 22 Boards Home</a>
+              <a href="../wall-rush/" class="gh-mode-pill" data-mode-slug="wall-rush">Wall Rush</a>
+              <a href="../quoridor-online/" class="gh-mode-pill" data-mode-slug="quoridor-online">Quoridor Online</a>
+              <a href="../quoridor-game/" class="gh-mode-pill" data-mode-slug="quoridor-game">Quoridor Game</a>
+              <a href="../corridor-game/" class="gh-mode-pill" data-mode-slug="corridor-game">Corridor Game</a>
+              <a href="../wall-chess/" class="gh-mode-pill" data-mode-slug="wall-chess">Wall Chess</a>
+              <a href="../4-player-quoridor/" class="gh-mode-pill" data-mode-slug="4-player-quoridor">4-Player Quoridor</a>
+              <a href="../center-crown/" class="gh-mode-pill is-current" data-mode-slug="center-crown">Center Crown</a>
+              <a href="../odia-quoridor/" class="gh-mode-pill" data-mode-slug="odia-quoridor">Odia Quoridor</a>
+            </div>
+          </nav>
+
+          <div class="gh-crossbar">
+            <div>
+              <div class="gh-section-label" data-i18n="popularLabel">Other Popular Desi Games</div>
+              <div style="font-size: 12px; color: #9cb8a8; margin-top: 4px" data-i18n="footerNote">
+                Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection
+              </div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="https://imsbg.github.io/desigames/" target="_blank" rel="noopener noreferrer">Desi Games ↗</a>
+              <a href="https://imsbg.github.io/bagha-chheli/" target="_blank" rel="noopener noreferrer">Bagha Chheli ↗</a>
+              <a href="https://imsbg.github.io/Chhaki-Suna/" target="_blank" rel="noopener noreferrer">Chhaki Suna ↗</a>
+              <a href="https://desibingo.netlify.app/" target="_blank" rel="noopener noreferrer">DesiBingo ↗</a>
+            </div>
+          </div>
+        </main>
+
+        <aside class="gh-sponsor" aria-label="Sponsored Application">
+          <div class="gh-sponsor-left">
+            <div class="gh-sponsor-logo">
+              <img
+                src="https://imsbg.github.io/odiabhasa/images/app.png"
+                alt="Odia Bhasa App"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentNode.textContent='ଓ';"
+              />
+            </div>
+            <div class="gh-sponsor-meta">
+              <div class="gh-sponsor-top">
+                <span style="color: #fbbf24; font-weight: 700" data-i18n="spBadge">Sponsored</span>
+                <span style="color: #4a6f5d">·</span>
+                <strong style="color: #f7f2e8">Odia Bhasa App</strong>
+              </div>
+              <p class="gh-sponsor-desc" data-i18n="spDesc">
+                Learn &amp; Read Odia effortlessly - Free Android App by Sandeep Biswal G
+              </p>
+            </div>
+          </div>
+          <a
+            class="gh-sponsor-btn"
+            href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="spCta"
+          >
+            Download Now
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var COPY = {"en":{"navLabel":"Center Crown","title":"Center Crown Board Game - Capture the Crown & Escape 9×13 Arena","description":"Play Center Crown & Crown-and-Escape Quoridor! Fight inward to seize the Golden Center Crown on 9×9, 10×10, or 9×13 courts - and steal the Crown back by jumping the carrier.","keywords":"Center Crown game, Crown and Escape, Mahanadi Crown 9x13, Desi Quoridor Center Crown, steal crown board game","kicker":"GOLDEN CENTER CROWN & STEAL MECHANIC • DESI ORIGINAL","h1":"Center Crown Board Game - Seize the Crown & Escape","summary":"A signature Desi Quoridor twist! Instead of racing straight past each other, all pawns clash inward at the Golden Center Crown - capture it for instant victory or snatch it by leaping over the Crown carrier.","playBtn":"Play Center Crown","secondaryBtn":"Enter Mahanadi Crown 9×13","boardCaption":"Mahanadi Crown 9×13 - all 4 pawns start at the corners, 10 steps from the Golden Center Crown.","rulesHeading":"Center Crown & Steal Rules","rulesSubtitle":"Two thrilling Crown modes built on classic corridor tactics.","steps":[{"num":"01","title":"Mode A: Pure Center Crown","body":"Play Royal Chowk, Chakravyuh Crown, Grand Darbar 7×7, or Mahanadi Crown 9×13 - first pawn to step on the center wins!"},{"num":"02","title":"Mode B: Crown & Escape","body":"Play Crown & Escape, Diamond Vault 9×13, or Navaratna Cross - first grab the Center Crown, then carry it out to your opposite edge!"},{"num":"03","title":"Leap Over the Carrier to Steal!","body":"In Crown & Escape, jumping straight or diagonally over the Crown holder steals the Crown mid-flight!"},{"num":"04","title":"Seal the Sanctum Gates","body":"Use barrier sticks around the center gates to delay rivals by 4+ turns right before they step onto the Golden Crown."}],"highlightsHeading":"Crown Arenas to Conquer","highlightsSubtitle":"Fast 7×7 blitzes to deep 9×13 river plazas.","highlights":[{"tag":"L12 & L19","title":"Mahanadi & Charminar Crown 9×13","body":"Symmetric stone chambers guard the middle plaza - break through first and lock the doors behind you.","cta":"Play Mahanadi Crown"},{"tag":"L3 & L13","title":"Crown & Escape / Diamond Vault","body":"Grab the Crown in the center vault, dodge stick ambushes, and escape to your opposite target before rivals jump you.","cta":"Try Crown & Escape"},{"tag":"L6 · 7×7","title":"Grand Darbar Blitz","body":"Compact 7×7 rapid Center Crown brawl - finishes in under 3 minutes with razor-sharp stick duels.","cta":"Start 7×7 Blitz"}],"faqHeading":"Center Crown FAQ","faqs":[{"q":"How do you steal the Crown in Crown & Escape?","a":"Move adjacent to the player holding the Crown and perform a legal straight or diagonal pawn jump over them - the Crown instantly transfers to you!"},{"q":"Can you block off the Center Crown with sticks?","a":"Never completely! Every stick must leave at least one reachable path to the Center Crown for every active player."},{"q":"Which boards feature the Center Crown?","a":"L2, L3, L5, L6, L12, L13, L19, L21 (10×10 2×2 crown sanctum), and L22 - plus you can enable it on any custom board."},{"q":"Do bots understand Crown stealing?","a":"Yes! Smart and Master bots chase unclaimed Crowns immediately, guard against steals, and try to jump Crown carriers."}],"brandName":"Desi Quoridor","desiGames":"Desi Games","navRules":"Rules","navArenas":"Modes","navFaq":"FAQ","playNav":"Play","onlineRoom":"Enter Mahanadi Crown 9×13","moreModesLabel":"More Ways to Play & Game Editions","popularLabel":"Other Popular Desi Games","footerNote":"Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection","spBadge":"Sponsored","spDesc":"Learn & Read Odia effortlessly - Free Android App by Sandeep Biswal G","spCta":"Download Now","allHomeLabel":"All 22 Boards Home"},"odia":{"navLabel":"ମଝି ରାଜମୁକୁଟ","title":"ମଝି ରାଜମୁକୁଟ (Center Crown) ଗେମ୍ - ସୁନା ମୁକୁଟ ଜିତନ୍ତୁ ଓ ପାର ହୁଅନ୍ତୁ","description":"ମହାନଦୀ ମୁକୁଟ ୯×୧୩ ଓ ମୁକୁଟ-ଓ-ପଳାୟନ ଖେଳନ୍ତୁ । ମଝି ସୁନା ରାଜମୁକୁଟ ହାସଲ କରନ୍ତୁ କିମ୍ବା ମୁକୁଟଧାରୀ ଉପର ଦେଇ ଡିଆଁ ମାରି ମୁକୁଟ ଛଡ଼ାନ୍ତୁ ।","keywords":"Center Crown Odia, ମଝି ରାଜମୁକୁଟ ଖେଳ, ମହାନଦୀ ମୁକୁଟ ୯×୧୩, ମୁକୁଟ ଓ ପଳାୟନ","kicker":"ସୁନା ରାଜମୁକୁଟ ଓ ଡିଆଁ-ଚୋରି ନିୟମ • ଦେଶୀ ବିଶେଷତ୍ୱ","h1":"ମଝି ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ - ମୁକୁଟ ଜିତନ୍ତୁ ଓ ପାର ହୁଅନ୍ତୁ","summary":"ଦେଶୀ କ୍ୱୋରିଡୋରର ସବୁଠୁ ରୋମାଞ୍ଚକର ମୋଡ୍! ବୋର୍ଡର ମଝିରେ ଥିବା ସୁନା ରାଜମୁକୁଟକୁ ପ୍ରଥମେ ଧରନ୍ତୁ, କିମ୍ବା ମୁକୁଟ ନେଇ ପଳାଉଥିବା ଖେଳାଳିଙ୍କ ଉପର ଦେଇ ଡିଆଁ ମାରି ମୁକୁଟ ଛଡ଼ାଇ ନିଅନ୍ତୁ ।","playBtn":"ରାଜମୁକୁଟ ଖେଳନ୍ତୁ","secondaryBtn":"ମହାନଦୀ ମୁକୁଟ ୯×୧୩","boardCaption":"ମହାନଦୀ ମୁକୁଟ ୯×୧୩ - ଚାରୋଟି କୋଣରୁ ମଝି ସୁନା ରାଜମୁକୁଟ ସମାନ ୧୦ ପାଦ ଦୂର ।","rulesHeading":"ରାଜମୁକୁଟ ଓ ଛଡ଼ାଇବା ନିୟମ","rulesSubtitle":"ଦୁଇଟି ରୋମାଞ୍ଚକର ରାଜମୁକୁଟ ମୋଡ୍ ।","steps":[{"num":"୦୧","title":"ମୋଡ୍ ୧: ମଝି ରାଜମୁକୁଟ","body":"ରାଜକୀୟ ଛକ, ଚକ୍ରବ୍ୟୁହ ମୁକୁଟ ଓ ମହାନଦୀ ମୁକୁଟ ୯×୧୩ ରେ ମଝି ଘରେ ପ୍ରଥମେ ପହଞ୍ଚିଲେ ବିଜୟ ।"},{"num":"୦୨","title":"ମୋଡ୍ ୨: ମୁକୁଟ ଓ ପଳାୟନ","body":"ପ୍ରଥମେ ମଝିରୁ ମୁକୁଟ ଧରନ୍ତୁ ଓ ତା’ପରେ ନିଜ ବିପରୀତ ଧାର କିମ୍ବା କୋଣକୁ ନେଇଯାଆନ୍ତୁ ।"},{"num":"୦୩","title":"ଡିଆଁ ମାରି ମୁକୁଟ ଛଡ଼ାନ୍ତୁ","body":"ମୁକୁଟଧାରୀଙ୍କ ପାଖରେ ଠିଆ ହୋଇ ତାଙ୍କ ଉପର ଦେଇ ଡିଆଁ ମାରିଲେ ମୁକୁଟ ଆପଣଙ୍କର ହେବ ।"},{"num":"୦୪","title":"ଫାଟକରେ କାଠି ଲଗାନ୍ତୁ","body":"ମଝି ପଡ଼ିଆର ଫାଟକରେ କାଠି ରଖି ବିପକ୍ଷଙ୍କୁ ମଝିରୁ ଦୂରରେ ରଖନ୍ତୁ ।"}],"highlightsHeading":"ଲୋକପ୍ରିୟ ରାଜମୁକୁଟ ବୋର୍ଡ","highlightsSubtitle":"୭×୭ ଦ୍ରୁତ ବୋର୍ଡରୁ ୯×୧୩ ବଡ଼ ଅଖାଡ଼ା ।","highlights":[{"tag":"L୧୨ ଓ L୧୯","title":"ମହାନଦୀ ଓ ଚାରମିନାର ମୁକୁଟ ୯×୧୩","body":"ସମାନ ଦୂରତାରୁ ୪-କୋଣ ଆରମ୍ଭ କରି ମଝି ସୁନା ରାଜମୁକୁଟ ଦଖଲ କରନ୍ତୁ ।","cta":"ମହାନଦୀ ମୁକୁଟ ଖେଳନ୍ତୁ"},{"tag":"L୩ ଓ L୧୩","title":"ମୁକୁଟ ଓ ପଳାୟନ / ହୀରା ଭଲ୍ଟ","body":"ମୁକୁଟ ଧରି ବିପରୀତ କୋଣକୁ ଦୌଡ଼ନ୍ତୁ ଓ ବିପକ୍ଷଙ୍କ ଡିଆଁରୁ ବଞ୍ଚନ୍ତୁ ।","cta":"ମୁକୁଟ ଓ ପାର ଖେଳନ୍ତୁ"},{"tag":"L୬ · ୭×୭","title":"ମହା ଦରବାର ବ୍ଲିଟ୍ଜ","body":"ଛୋଟ ୭×୭ ବୋର୍ଡରେ ୩ ମିନିଟ୍‌ର ଦ୍ରୁତ ରାଜମୁକୁଟ ଯୁଦ୍ଧ ।","cta":"୭×୭ ଖେଳନ୍ତୁ"}],"faqHeading":"ରାଜମୁକୁଟ ପ୍ରଶ୍ନୋତ୍ତର","faqs":[{"q":"ମୁକୁଟ ଓ ପଳାୟନରେ ମୁକୁଟ କିପରି ଛଡ଼ାଯାଏ?","a":"ମୁକୁଟ ଧରିଥିବା ଖେଳାଳିଙ୍କ ଉପର ଦେଇ ସିଧା କିମ୍ବା କୋଣାକୋଣି ଡିଆଁ ମାରିଲେ ମୁକୁଟ ମିଳିଯାଏ ।"},{"q":"ରାଜମୁକୁଟ ଘରକୁ କାଠିରେ ବନ୍ଦ କରିହେବ କି?","a":"ନାହିଁ, ସବୁ ଖେଳାଳିଙ୍କ ପାଇଁ ରାଜମୁକୁଟ ପର୍ଯ୍ୟନ୍ତ ରାସ୍ତା ଖୋଲା ରହିବା ଜରୁରୀ ।"},{"q":"କେଉଁ ବୋର୍ଡଗୁଡ଼ିକରେ ରାଜମୁକୁଟ ଅଛି?","a":"L୨, L୩, L୫, L୬, L୧୨, L୧୩, L୧୯, L୨୧ ଓ L୨୨ ବୋର୍ଡରେ ରାଜମୁକୁଟ ଅଛି ।"},{"q":"ବଟ୍‌ମାନେ ମୁକୁଟ ଖେଳ ବୁଝନ୍ତି କି?","a":"ହଁ, ସ୍ମାର୍ଟ ଓ ମାଷ୍ଟର ବଟ୍ ରାଜମୁକୁଟ ନେବା ଓ ଡିଆଁ ମାରି ଛଡ଼ାଇବା ଜାଣନ୍ତି ।"}],"brandName":"ଦେଶୀ କ୍ୱୋରିଡୋର","desiGames":"ଦେଶୀ ଗେମ୍ସ","navRules":"ନିୟମ","navArenas":"ମୋଡ୍","navFaq":"ପ୍ରଶ୍ନୋତ୍ତର","playNav":"ଖେଳନ୍ତୁ","onlineRoom":"ମହାନଦୀ ମୁକୁଟ ୯×୧୩","moreModesLabel":"ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା","popularLabel":"ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ","footerNote":"ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ","spBadge":"ପ୍ରାୟୋଜିତ","spDesc":"ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ - Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍","spCta":"ଡାଉନଲୋଡ୍ କରନ୍ତୁ","allHomeLabel":"ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍"}};
+        var MODE_LABELS = {"en":{"wall-rush":"Wall Rush","quoridor-online":"Quoridor Online","quoridor-game":"Quoridor Game","corridor-game":"Corridor Game","wall-chess":"Wall Chess","4-player-quoridor":"4-Player Quoridor","center-crown":"Center Crown","odia-quoridor":"Odia Quoridor"},"odia":{"wall-rush":"ୱାଲ୍‌ରସ୍","quoridor-online":"କ୍ୱୋରିଡୋର ଅନଲାଇନ୍","quoridor-game":"କ୍ୱୋରିଡୋର ଗେମ୍","corridor-game":"ଗଳି ରଣନୀତି","wall-chess":"ୱାଲ୍ ଚେସ୍","4-player-quoridor":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର","center-crown":"ମଝି ରାଜମୁକୁଟ","odia-quoridor":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର"}};
+        var PLAY_URLS = {
+          en: "https://desiquoridor.netlify.app/?level=mahanadi-crown-13&players=4",
+          odia: "https://desiquoridor.netlify.app/odia?level=mahanadi-crown-13&players=4"
+        };
+
+        function flattenDict(lang) {
+          var src = COPY[lang] || COPY.en;
+          var flat = {
+            brandName: src.brandName,
+            desiGames: src.desiGames,
+            navRules: src.navRules,
+            navArenas: src.navArenas,
+            navFaq: src.navFaq,
+            playNav: src.playNav,
+            kicker: src.kicker,
+            h1: src.h1,
+            summary: src.summary,
+            playBtn: src.playBtn,
+            secondaryBtn: src.secondaryBtn,
+            boardCaption: src.boardCaption,
+            rulesHeading: src.rulesHeading,
+            rulesSubtitle: src.rulesSubtitle,
+            highlightsHeading: src.highlightsHeading,
+            highlightsSubtitle: src.highlightsSubtitle,
+            faqHeading: src.faqHeading,
+            moreModesLabel: src.moreModesLabel,
+            popularLabel: src.popularLabel,
+            footerNote: src.footerNote,
+            spBadge: src.spBadge,
+            spDesc: src.spDesc,
+            spCta: src.spCta,
+            allHomeLabel: src.allHomeLabel
+          };
+          src.steps.forEach(function (st, idx) {
+            flat['step' + idx + 'Num'] = st.num;
+            flat['step' + idx + 'Title'] = st.title;
+            flat['step' + idx + 'Body'] = st.body;
+          });
+          src.highlights.forEach(function (hl, idx) {
+            flat['hl' + idx + 'Tag'] = hl.tag;
+            flat['hl' + idx + 'Title'] = hl.title;
+            flat['hl' + idx + 'Body'] = hl.body;
+            flat['hl' + idx + 'Cta'] = hl.cta;
+          });
+          src.faqs.forEach(function (fq, idx) {
+            flat['faq' + idx + 'Q'] = fq.q;
+            flat['faq' + idx + 'A'] = fq.a;
+          });
+          return { title: src.title, flat: flat };
+        }
+
+        function applyLang(lang) {
+          var res = flattenDict(lang);
+          document.documentElement.lang = lang === 'odia' ? 'or' : 'en';
+          document.title = res.title;
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-i18n');
+            if (res.flat[key]) nodes[i].textContent = res.flat[key];
+          }
+          var modeLabels = MODE_LABELS[lang] || MODE_LABELS.en;
+          var pills = document.querySelectorAll('[data-mode-slug]');
+          for (var m = 0; m < pills.length; m++) {
+            var slug = pills[m].getAttribute('data-mode-slug');
+            if (modeLabels[slug]) pills[m].textContent = modeLabels[slug];
+          }
+          var playHref = PLAY_URLS[lang] || PLAY_URLS.en;
+          var links = document.querySelectorAll('[data-play-link]');
+          for (var l = 0; l < links.length; l++) {
+            links[l].setAttribute('href', playHref);
+          }
+          var btns = document.querySelectorAll('[data-gh-lang]');
+          for (var b = 0; b < btns.length; b++) {
+            btns[b].classList.toggle('is-active', btns[b].getAttribute('data-gh-lang') === lang);
+          }
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').toLowerCase();
+        if (qLang === 'or' || qLang === 'od' || qLang === 'odia') {
+          applyLang('odia');
+        } else if (qLang === 'en' || qLang === 'english') {
+          applyLang('en');
+        }
+
+        var btns = document.querySelectorAll('[data-gh-lang]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var next = this.getAttribute('data-gh-lang');
+            applyLang(next);
+            try {
+              var url = new URL(window.location.href);
+              if (next === 'odia') url.searchParams.set('lang', 'or');
+              else url.searchParams.delete('lang');
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -6,10 +6,10 @@ import { TranslationDictionary } from './types';
  */
 export const enTranslations: TranslationDictionary = {
   meta: {
-    title: 'Desi Quoridor — 2P–4P Corridor & Center Crown Board Game',
+    title: 'Desi Quoridor - 2P–4P Corridor & Center Crown Board Game',
     description:
       'Play Desi Quoridor in English and Odia: 2, 3, and 4 player corridor and Center Crown strategy board game with custom boards, Easy/Smart/Master bots, stick limits, online emojis, and live SB rooms.',
-    ogTitle: 'Desi Quoridor — 2P–4P Corridor & Center Crown Board Game',
+    ogTitle: 'Desi Quoridor - 2P–4P Corridor & Center Crown Board Game',
     ogDescription:
       'Race to the opposite side or claim the Center Crown in 2P, 3P, or 4P Desi Quoridor matches across symmetric and custom boards with live SB online rooms.',
   },
@@ -50,7 +50,7 @@ export const enTranslations: TranslationDictionary = {
     },
     'chakravyuh-crown': {
       name: 'Chakravyuh Crown',
-      subtitle: 'Four-way spiral stone pinwheel around the Center Crown — equal path for every side.',
+      subtitle: 'Four-way spiral stone pinwheel around the Center Crown - equal path for every side.',
     },
     'grand-darbar': {
       name: 'Grand Darbar Blitz',
@@ -58,7 +58,7 @@ export const enTranslations: TranslationDictionary = {
     },
     'konark-corner': {
       name: 'Konark Corners',
-      subtitle: 'Open 9x9 Corner Only race — reach either opposite corner square to win.',
+      subtitle: 'Open 9x9 Corner Only race - reach either opposite corner square to win.',
     },
     'chauk-corner-fort': {
       name: 'Corner Bastion',
@@ -66,7 +66,7 @@ export const enTranslations: TranslationDictionary = {
     },
     'wallrush-court': {
       name: 'WallRush 9x13',
-      subtitle: 'Tall 9x13 rectangular tournament court — long tactical sprint to the finish.',
+      subtitle: 'Tall 9x13 rectangular tournament court - long tactical sprint to the finish.',
     },
     'twin-bridges-13': {
       name: 'Twin Bridges 9x13',
@@ -78,19 +78,19 @@ export const enTranslations: TranslationDictionary = {
     },
     'mahanadi-crown-13': {
       name: 'Mahanadi Crown 9x13',
-      subtitle: '4-corner 9x13 plaza — all 4 corners race equally to the Golden Center Crown.',
+      subtitle: '4-corner 9x13 plaza - all 4 corners race equally to the Golden Center Crown.',
     },
     'diamond-vault-13': {
       name: 'Diamond Vault 9x13',
-      subtitle: '4-corner 9x13 Crown & Cross — claim the Center Crown and break to the opposite corner.',
+      subtitle: '4-corner 9x13 Crown & Cross - claim the Center Crown and break to the opposite corner.',
     },
     'corner-rush-13': {
       name: 'Corner Rush 9x13',
-      subtitle: '4-corner 9x13 diagonal sprint — every side races equally to its opposite corner.',
+      subtitle: '4-corner 9x13 diagonal sprint - every side races equally to its opposite corner.',
     },
     'wallrush-sprint-13': {
       name: 'WallRush Sprint 9x13',
-      subtitle: 'Same-side 9x13 race — everyone starts at the bottom and sprints to the top Finish!',
+      subtitle: 'Same-side 9x13 race - everyone starts at the bottom and sprints to the top Finish!',
     },
     'wallrush-barriers-13': {
       name: 'WallRush Gali 9x13',
@@ -98,11 +98,11 @@ export const enTranslations: TranslationDictionary = {
     },
     'wallrush-climb-9': {
       name: 'Shikhar Climb 9x9',
-      subtitle: 'Fast 9x9 bottom-to-top ascent — weave past central twin pillars to reach the top.',
+      subtitle: 'Fast 9x9 bottom-to-top ascent - weave past central twin pillars to reach the top.',
     },
     'gali-gauntlet-13': {
       name: 'Gali Gauntlet 9x13',
-      subtitle: 'Balanced 9x13 central fortress — break past twin outer walls in Opposite Side mode.',
+      subtitle: 'Balanced 9x13 central fortress - break past twin outer walls in Opposite Side mode.',
     },
     'charminar-corners-13': {
       name: 'Charminar Crown 9x13',
@@ -110,15 +110,15 @@ export const enTranslations: TranslationDictionary = {
     },
     'kalinga-diagonal-13': {
       name: 'Kalinga Diagonal 9x13',
-      subtitle: '4-corner 9x13 race — symmetrical pillars guard every diagonal escape route.',
+      subtitle: '4-corner 9x13 race - symmetrical pillars guard every diagonal escape route.',
     },
     'samrat-sanctum-10': {
       name: 'Samrat Sanctum 10x10',
-      subtitle: 'Grand 4-corner 10x10 square arena — equal path to the 4-tile Center Crown.',
+      subtitle: 'Grand 4-corner 10x10 square arena - equal path to the 4-tile Center Crown.',
     },
     'navaratna-corners-9': {
       name: 'Navaratna Cross 9x9',
-      subtitle: '4-corner 9x9 Crown & Cross — grab the Center Crown and escape diagonally.',
+      subtitle: '4-corner 9x9 Crown & Cross - grab the Center Crown and escape diagonally.',
     },
   },
   title: {
@@ -180,11 +180,11 @@ export const enTranslations: TranslationDictionary = {
     returnToTitle: 'Return to Desi Quoridor Title',
     activeTurn: 'Active Turn',
     turnLabel: 'Turn',
-    yourTurnHint: 'Your turn — move or place stick',
+    yourTurnHint: 'Your turn - move or place stick',
     botThinking: 'Thinking...',
     waitingOnline: 'Waiting for online player...',
     watchingLive: 'Watching live match...',
-    spectatorBanner: 'Live Spectator View — moves update automatically.',
+    spectatorBanner: 'Live Spectator View - moves update automatically.',
     actionTool: 'Action Tool',
     sticksLeft: 'sticks left',
     unlimitedSticks: '∞ unlimited sticks',
@@ -209,13 +209,13 @@ export const enTranslations: TranslationDictionary = {
     rank3: '3rd',
     rank4: '4th',
     objectiveOpposite: 'Reach your opposite tinted side',
-    objectiveBottomToTop: 'Everyone starts at the bottom — sprint to the top Finish row!',
+    objectiveBottomToTop: 'Everyone starts at the bottom - sprint to the top Finish row!',
     objectiveCorner: 'Reach either opposite corner square to win',
     objectiveCornerDiagonal: 'Race from your corner to the diagonally opposite corner to win',
     objectiveCrown: 'Step on the Center Crown to finish and claim your podium rank',
     objectiveCrownEscape: 'Claim the Center Crown, then cross to your opposite edge',
     objectiveCrownCornerEscape: 'Claim the Center Crown, then escape to your diagonally opposite corner',
-    objectiveCarrierAlert: 'holds the Crown — jump them to steal or block their edge!',
+    objectiveCarrierAlert: 'holds the Crown - jump them to steal or block their edge!',
     finishedContinueNotice: 'finished {rank}! Match continues for remaining players.',
     claimedCrownNotice: '{name} claimed the Golden Crown!',
     stoleCrownNotice: '{name} stole the Golden Crown!',
@@ -278,7 +278,7 @@ export const enTranslations: TranslationDictionary = {
     watchLive: 'Watch Live',
     spectatingRoom: 'Spectating Room',
     connectedToRoom: 'Connected to Room',
-    spectatorWaiting: 'Live spectator mode — waiting for Host to start match...',
+    spectatorWaiting: 'Live spectator mode - waiting for Host to start match...',
     yourSeatWaiting: 'Your Seat: {seat} · Waiting for Host to start...',
     leaveRoom: 'Leave Room',
     liveDirectoryTitle: 'Live Matches',
@@ -292,7 +292,7 @@ export const enTranslations: TranslationDictionary = {
     statusOpen: 'Open',
     statusEnded: 'Ended',
     inactivityNotice: 'Auto-closes after 2m inactivity',
-    hostLeftContinued: 'Room creator left — seat switched to Bot & match continues live!',
+    hostLeftContinued: 'Room creator left - seat switched to Bot & match continues live!',
     roomClosedInactivity: 'Room {code} closed automatically after 2 minutes of inactivity.',
   },
   customBoard: {
@@ -316,7 +316,7 @@ export const enTranslations: TranslationDictionary = {
     cornerStarts: '4 Corners',
     fairSymmetryLabel: '4-Way Mirror Symmetry',
     fairSymmetryHint: 'Mirrors every stick on all 4 sides automatically for symmetric 2P/3P/4P balance',
-    freeDrawHint: 'Free placement — place stone sticks on any open groove',
+    freeDrawHint: 'Free placement - place stone sticks on any open groove',
     stickDirectionLabel: 'Stick Direction',
     horizontal: 'Horizontal',
     vertical: 'Vertical',
@@ -326,7 +326,7 @@ export const enTranslations: TranslationDictionary = {
     stoneSticksCount: 'Stone Sticks',
     tapGrooveHint:
       'Tap any horizontal or vertical groove directly to place or remove a stone barrier stick.',
-    blockedPathError: 'Cannot place stick there — all 4 sides must keep an open path.',
+    blockedPathError: 'Cannot place stick there - all 4 sides must keep an open path.',
     useForLocalBtn: 'Save & Select Board',
     hostCustomRoomBtn: 'Host Custom SB Room',
     defaultBoardName: 'My Desi Arena',
@@ -342,10 +342,10 @@ export const enTranslations: TranslationDictionary = {
       'If a rival stands directly next to you with no stick between you, jump straight over them! If a stick, board edge, or third pawn blocks the space behind them, jump diagonally to either open side.',
     rule3Title: '3. The Open Path Rule',
     rule3Body:
-      'Sticks cannot overlap or cross, and you may never completely trap any player — every active pawn must always keep at least one legal path to its goal.',
+      'Sticks cannot overlap or cross, and you may never completely trap any player - every active pawn must always keep at least one legal path to its goal.',
     rule4Title: '4. Opposite Side & Center Crown',
     rule4Body:
-      'Opposite Side: reach your matching tinted edge across the board. Center Crown: reach the Golden Crown at center. Crown & Cross: claim the Center Crown first, then cross to your opposite edge — jumping the carrier steals the Crown!',
+      'Opposite Side: reach your matching tinted edge across the board. Center Crown: reach the Golden Crown at center. Crown & Cross: claim the Center Crown first, then cross to your opposite edge - jumping the carrier steals the Crown!',
     rule5Title: '5. Continuous Podium in 3P & 4P',
     rule5Body:
       'In 3-player and 4-player matches, when the 1st player finishes, the match continues! Remaining players battle on for 2nd and 3rd place until the full podium is decided.',
@@ -378,7 +378,7 @@ export const enTranslations: TranslationDictionary = {
     ariaLabel: 'Sponsored Application',
     sponsoredBadge: 'Sponsored',
     appName: 'Odia Bhasa App',
-    description: 'Learn & Read Odia effortlessly — Free Android App by Sandeep Biswal G',
+    description: 'Learn & Read Odia effortlessly - Free Android App by Sandeep Biswal G',
     downloadNow: 'Download Now',
     verifiedTitle: 'Verified App',
   },
@@ -394,14 +394,14 @@ export const enTranslations: TranslationDictionary = {
     navFaq: 'FAQ',
     playNavBtn: 'Play',
     kicker: '2P – 4P CORRIDOR & CENTER CROWN STRATEGY GAME • FREE IN BROWSER',
-    h1Title: 'Play Desi Quoridor Online — Corridor Strategy & Center Crown',
+    h1Title: 'Play Desi Quoridor Online - Corridor Strategy & Center Crown',
     heroSummary:
       'Outsmart rivals on symmetric 7×7, 9×9, and custom 10×10 boards. Place wooden barrier sticks, jump opponents, claim the Golden Center Crown, or battle friends live in SBXXXX rooms.',
     playNowBtn: 'Play Now',
     quickPlayBtn: 'Quick 2P Match',
     onlineRoomBtn: 'Online SB Room',
     boardPreviewCaption:
-      '4-Player Symmetric Crown & Escape Court — 2-color corner tiles belong to both adjacent goal edges.',
+      '4-Player Symmetric Crown & Escape Court - 2-color corner tiles belong to both adjacent goal edges.',
     rulesHeading: 'How to Play Desi Quoridor',
     rulesSubtitle:
       'Master the rules in four simple steps before stepping onto the cutting-mat board.',
@@ -414,7 +414,7 @@ export const enTranslations: TranslationDictionary = {
       {
         num: '02',
         title: 'Move Your Pawn or Jump Rivals',
-        body: 'Each turn, slide one square orthogonally onto an open path. When a rival stands directly adjacent with no stick between you, jump straight over them — or hop diagonally if a barrier or board edge blocks behind them.',
+        body: 'Each turn, slide one square orthogonally onto an open path. When a rival stands directly adjacent with no stick between you, jump straight over them - or hop diagonally if a barrier or board edge blocks behind them.',
       },
       {
         num: '03',

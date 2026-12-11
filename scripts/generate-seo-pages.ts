@@ -61,19 +61,19 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'wallrush',
     en: {
       navLabel: 'Wall Rush',
-      title: 'Wall Rush Game Online — Play 9×13 Bottom-to-Top WallRush Free',
+      title: 'Wall Rush Game Online - Play 9×13 Bottom-to-Top WallRush Free',
       description:
         'Play Wall Rush online free in your browser: sprint from bottom row to top FINISH line on a 9×13 grid, drop horizontal & vertical barrier sticks, and block rivals.',
       keywords:
         'Wall Rush, Wall Rush game, WallRush online, Wall Rush 9x13, WallRush sprint, wall blocking race game, Desi Quoridor WallRush',
       kicker: '9×13 BOTTOM-TO-TOP WALL RUSH RACE • FREE BROWSER STRATEGY',
-      h1: 'Play Wall Rush Game Online — 9×13 Vertical Wall Sprint',
+      h1: 'Play Wall Rush Game Online - 9×13 Vertical Wall Sprint',
       summary:
         'Start side-by-side at the bottom row on a tall 9×13 court and sprint to the green FINISH line at the top! Drop strategic barrier sticks to force long zigzags around rivals without sealing the exit.',
       playBtn: 'Play Wall Rush Now',
       secondaryBtn: '2P–4P WallRush Room',
       boardCaption:
-        'WallRush 9×13 Sprint Court — every player starts on the bottom row and races toward the top FINISH line.',
+        'WallRush 9×13 Sprint Court - every player starts on the bottom row and races toward the top FINISH line.',
       rulesHeading: 'How to Play Wall Rush (9×13)',
       rulesSubtitle: 'Fast vertical barrier racing in four intuitive steps.',
       steps: [
@@ -85,7 +85,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         {
           num: '02',
           title: 'Step Up or Leap Over Rivals',
-          body: 'Move one tile forward, left, right, or back on open tiles — or jump straight over an adjacent rival blocking your lane.',
+          body: 'Move one tile forward, left, right, or back on open tiles - or jump straight over an adjacent rival blocking your lane.',
         },
         {
           num: '03',
@@ -133,7 +133,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'Can 3 or 4 players race in Wall Rush together?',
-          a: 'Yes — select 2P, 3P, or 4P on WallRush Sprint 9×13, WallRush Gali 9×13, or Shikhar Climb 9×9 locally or online via SBXXXX rooms.',
+          a: 'Yes - select 2P, 3P, or 4P on WallRush Sprint 9×13, WallRush Gali 9×13, or Shikhar Climb 9×9 locally or online via SBXXXX rooms.',
         },
         {
           q: 'Do I need to download an app to play Wall Rush?',
@@ -143,18 +143,18 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: 'ୱାଲ୍‌ରସ୍',
-      title: 'ୱାଲ୍‌ରସ୍ (Wall Rush) ଗେମ୍ ଅନଲାଇନ୍ — ୯×୧୩ ତଳୁ ଉପର ରେସ୍ ଖେଳନ୍ତୁ',
+      title: 'ୱାଲ୍‌ରସ୍ (Wall Rush) ଗେମ୍ ଅନଲାଇନ୍ - ୯×୧୩ ତଳୁ ଉପର ରେସ୍ ଖେଳନ୍ତୁ',
       description:
         'ମାଗଣାରେ ୱାଲ୍‌ରସ୍ (Wall Rush) ୯×୧୩ ବୋର୍ଡ ଗେମ୍ ଅନଲାଇନ୍ ଖେଳନ୍ତୁ । ତଳ ଧାଡ଼ିରୁ ଉପର FINISH ଲାଇନ୍‌କୁ ଦୌଡ଼ନ୍ତୁ ଓ କାଠି ରଖି ବିପକ୍ଷଙ୍କ ରାସ୍ତା ଅଟକାନ୍ତୁ ।',
       keywords:
         'Wall Rush Odia, ୱାଲ୍‌ରସ୍ ଖେଳ, WallRush 9x13, ଓଡ଼ିଆ ରଣନୀତି ଗେମ୍, Desi Quoridor WallRush',
       kicker: '୯×୧୩ ତଳୁ ଉପର ୱାଲ୍‌ରସ୍ ରେସ୍ • ମାଗଣା ବ୍ରାଉଜର୍ ଖେଳ',
-      h1: 'ୱାଲ୍‌ରସ୍ (Wall Rush) ଅନଲାଇନ୍ ଖେଳନ୍ତୁ — ୯×୧୩ ବୋର୍ଡ ରେସ୍',
+      h1: 'ୱାଲ୍‌ରସ୍ (Wall Rush) ଅନଲାଇନ୍ ଖେଳନ୍ତୁ - ୯×୧୩ ବୋର୍ଡ ରେସ୍',
       summary:
         'ଲମ୍ବା ୯×୧୩ ବୋର୍ଡର ତଳ ଧାଡ଼ିରୁ ଏକାସାଙ୍ଗେ ଆରମ୍ଭ କରି ଉପର ସବୁଜ FINISH ଧାରରେ ପହଞ୍ଚନ୍ତୁ । ରାସ୍ତା ବନ୍ଦ ନ କରି କାଠି ରଖନ୍ତୁ ଓ ବିପକ୍ଷଙ୍କୁ ମାତ୍ ଦିଅନ୍ତୁ ।',
       playBtn: 'ଏବେ ୱାଲ୍‌ରସ୍ ଖେଳନ୍ତୁ',
       secondaryBtn: '୨P–୪P ଅନଲାଇନ୍ ରୁମ୍',
-      boardCaption: 'ୱାଲ୍‌ରସ୍ ୯×୧୩ ପଡ଼ିଆ — ସମସ୍ତ ଖେଳାଳି ତଳ ଧାଡ଼ିରୁ ଉପର FINISH ଧାର ଆଡ଼କୁ ଦୌଡ଼ନ୍ତି ।',
+      boardCaption: 'ୱାଲ୍‌ରସ୍ ୯×୧୩ ପଡ଼ିଆ - ସମସ୍ତ ଖେଳାଳି ତଳ ଧାଡ଼ିରୁ ଉପର FINISH ଧାର ଆଡ଼କୁ ଦୌଡ଼ନ୍ତି ।',
       rulesHeading: 'ୱାଲ୍‌ରସ୍ (୯×୧୩) କିପରି ଖେଳିବେ',
       rulesSubtitle: 'ଚାରୋଟି ସହଜ ନିୟମରେ ତଳୁ ଉପର ୱାଲ୍‌ରସ୍ ଶିଖନ୍ତୁ ।',
       steps: [
@@ -230,26 +230,26 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'classic',
     en: {
       navLabel: 'Quoridor Online',
-      title: 'Quoridor Online Free — Play 2P–4P Multiplayer & AI Bot Matches',
+      title: 'Quoridor Online Free - Play 2P–4P Multiplayer & AI Bot Matches',
       description:
         'Play Quoridor online free with friends or Master AI bots! Enjoy 2P, 3P & 4P matches, live SBXXXX rooms, custom 10×10 boards, 9×13 arenas, and instant browser play.',
       keywords:
         'Quoridor online, play Quoridor online, Quoridor free, Quoridor multiplayer, Quoridor bots, online board game, Desi Quoridor',
       kicker: 'FREE ONLINE MULTIPLAYER & AI BOT ARENA • NO SIGN-UP REQUIRED',
-      h1: 'Play Quoridor Online Free — 2P, 3P & 4P Live Multiplayer',
+      h1: 'Play Quoridor Online Free - 2P, 3P & 4P Live Multiplayer',
       summary:
         'Challenge players worldwide in live SBXXXX peer-to-peer rooms, duel Smart and Master AI bots, or customize stick limits on 7×7, 9×9, 10×10, and 9×13 boards right in your browser.',
       playBtn: 'Play Quoridor Online',
       secondaryBtn: 'Host Live SB Room',
       boardCaption:
-        'Classic Quoridor Online 9×9 board — place barrier sticks to lengthen your opponent’s path while racing to the opposite edge.',
+        'Classic Quoridor Online 9×9 board - place barrier sticks to lengthen your opponent’s path while racing to the opposite edge.',
       rulesHeading: 'Quoridor Online Quick Guide',
       rulesSubtitle: 'Jump straight into multiplayer rooms or bot duels in seconds.',
       steps: [
         {
           num: '01',
           title: 'Instant Room Code & WhatsApp Share',
-          body: 'Generate a short SBXXXX room link and share it to invite friends or live spectators in one tap — zero registration.',
+          body: 'Generate a short SBXXXX room link and share it to invite friends or live spectators in one tap - zero registration.',
         },
         {
           num: '02',
@@ -259,7 +259,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         {
           num: '03',
           title: 'Easy, Smart & Master Bots',
-          body: 'Practice solo or auto-fill empty multiplayer seats with intelligent bots — and if a host leaves, bots seamlessly continue.',
+          body: 'Practice solo or auto-fill empty multiplayer seats with intelligent bots - and if a host leaves, bots seamlessly continue.',
         },
         {
           num: '04',
@@ -311,17 +311,17 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: 'କ୍ୱୋରିଡୋର ଅନଲାଇନ୍',
-      title: 'କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ — ୨P–୪P ମଲ୍ଟିପ୍ଲେୟାର୍ ଓ ମାଷ୍ଟର ବଟ୍ ଖେଳ',
+      title: 'କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ - ୨P–୪P ମଲ୍ଟିପ୍ଲେୟାର୍ ଓ ମାଷ୍ଟର ବଟ୍ ଖେଳ',
       description:
         'ସାଙ୍ଗମାନଙ୍କ ସହ ଲାଇଭ୍ SBXXXX ରୁମ୍‌ରେ କିମ୍ବା ମାଷ୍ଟର ବଟ୍ ବିପକ୍ଷରେ ମାଗଣାରେ କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ ଖେଳନ୍ତୁ ।',
       keywords: 'Quoridor online Odia, କ୍ୱୋରିଡୋର ଅନଲାଇନ୍, ଓଡ଼ିଆ ମଲ୍ଟିପ୍ଲେୟାର୍ ଗେମ୍, SBXXXX ରୁମ୍',
       kicker: 'ମାଗଣା ଅନଲାଇନ୍ ମଲ୍ଟିପ୍ଲେୟାର୍ ଓ ବଟ୍ ଅଖାଡ଼ା • ବିନା ଲଗଇନ୍',
-      h1: 'କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ ମାଗଣାରେ ଖେଳନ୍ତୁ — ୨P, ୩P ଓ ୪P',
+      h1: 'କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ ମାଗଣାରେ ଖେଳନ୍ତୁ - ୨P, ୩P ଓ ୪P',
       summary:
         'ଲାଇଭ୍ SBXXXX ରୁମ୍ ବନାଇ ସାଙ୍ଗମାନଙ୍କୁ ଡାକନ୍ତୁ, ସ୍ମାର୍ଟ ଓ ମାଷ୍ଟର ବଟ୍‌କୁ ଚ୍ୟାଲେଞ୍ଜ କରନ୍ତୁ କିମ୍ବା ୭×୭, ୯×୯, ୧୦×୧୦ ଓ ୯×୧୩ ବୋର୍ଡରେ ଖେଳନ୍ତୁ ।',
       playBtn: 'ଅନଲାଇନ୍ ଖେଳନ୍ତୁ',
       secondaryBtn: 'SB ରୁମ୍ ବନାନ୍ତୁ',
-      boardCaption: 'କ୍ଲାସିକ୍ କ୍ୱୋରିଡୋର ୯×୯ ବୋର୍ଡ — କାଠି ରଖି ବିପକ୍ଷଙ୍କ ବାଟ ଲମ୍ବା କରନ୍ତୁ ।',
+      boardCaption: 'କ୍ଲାସିକ୍ କ୍ୱୋରିଡୋର ୯×୯ ବୋର୍ଡ - କାଠି ରଖି ବିପକ୍ଷଙ୍କ ବାଟ ଲମ୍ବା କରନ୍ତୁ ।',
       rulesHeading: 'ଅନଲାଇନ୍ ଖେଳର ମୁଖ୍ୟ ସୁବିଧା',
       rulesSubtitle: 'କିଛି ସେକେଣ୍ଡରେ ରୁମ୍ ବନାନ୍ତୁ କିମ୍ବା ବଟ୍ ସହ ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ ।',
       steps: [
@@ -397,19 +397,19 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'classic',
     en: {
       navLabel: 'Quoridor Game',
-      title: 'Quoridor Game — Play Free & Learn Official Rules, Jumps & Walls',
+      title: 'Quoridor Game - Play Free & Learn Official Rules, Jumps & Walls',
       description:
         'Play Quoridor board game free online and learn official Quoridor rules, pawn jumps, diagonal hops, barrier wall strategy, and 2P–4P variations.',
       keywords:
         'Quoridor game, Quoridor board game, how to play Quoridor, Quoridor rules, Quoridor strategy, play Quoridor free',
       kicker: 'OFFICIAL CORRIDOR RULES & STRATEGY EDITION • 2P TO 4P',
-      h1: 'Quoridor Board Game — Official Rules, Tactics & Free Play',
+      h1: 'Quoridor Board Game - Official Rules, Tactics & Free Play',
       summary:
-        'Master the timeless abstract strategy classic! Race your pawn across a 9×9 grid using 10 wooden walls — block opponents, execute straight or diagonal pawn jumps, and win the shortest-path race.',
+        'Master the timeless abstract strategy classic! Race your pawn across a 9×9 grid using 10 wooden walls - block opponents, execute straight or diagonal pawn jumps, and win the shortest-path race.',
       playBtn: 'Play Quoridor Game',
       secondaryBtn: 'Start 9×9 Classic',
       boardCaption:
-        'Classic 9×9 Quoridor Board — Blue starts at bottom, Red at top, each holding 10 barrier walls.',
+        'Classic 9×9 Quoridor Board - Blue starts at bottom, Red at top, each holding 10 barrier walls.',
       rulesHeading: 'Official Quoridor Rules Explained',
       rulesSubtitle: 'Everything you need to play Quoridor like a grandmaster.',
       steps: [
@@ -440,7 +440,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         {
           tag: 'Pro Opening',
           title: 'Advance First, Save Crucial Sticks',
-          body: 'Sprint toward midfield before dropping walls early — saving 3–4 sticks lets you force devastating late-game detours.',
+          body: 'Sprint toward midfield before dropping walls early - saving 3–4 sticks lets you force devastating late-game detours.',
           cta: 'Test vs Master Bot',
         },
         {
@@ -468,7 +468,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'How many walls do players get in Quoridor?',
-          a: 'Standard rules give 10 walls per player in 2P and 5 walls per player in 4P — or adjust the Stick Limit selector to 5, 10, or Unlimited.',
+          a: 'Standard rules give 10 walls per player in 2P and 5 walls per player in 4P - or adjust the Stick Limit selector to 5, 10, or Unlimited.',
         },
         {
           q: 'Can I play Quoridor with 3 players?',
@@ -478,17 +478,17 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: 'କ୍ୱୋରିଡୋର ଗେମ୍',
-      title: 'କ୍ୱୋରିଡୋର ବୋର୍ଡ ଗେମ୍ — ନିୟମ, ଡିଆଁ ଓ ମାଗଣା ଅନଲାଇନ୍ ଖେଳ',
+      title: 'କ୍ୱୋରିଡୋର ବୋର୍ଡ ଗେମ୍ - ନିୟମ, ଡିଆଁ ଓ ମାଗଣା ଅନଲାଇନ୍ ଖେଳ',
       description:
-        'କ୍ୱୋରିଡୋର ବୋର୍ଡ ଗେମ୍‌ର ସମ୍ପୂର୍ଣ୍ଣ ନିୟମ ଶିଖନ୍ତୁ ଓ ମାଗଣାରେ ଖେଳନ୍ତୁ — ଗୋଟି ଚାଲ୍, କୋଣାକୋଣି ଡିଆଁ ଓ କାଠି ରଣନୀତି ।',
+        'କ୍ୱୋରିଡୋର ବୋର୍ଡ ଗେମ୍‌ର ସମ୍ପୂର୍ଣ୍ଣ ନିୟମ ଶିଖନ୍ତୁ ଓ ମାଗଣାରେ ଖେଳନ୍ତୁ - ଗୋଟି ଚାଲ୍, କୋଣାକୋଣି ଡିଆଁ ଓ କାଠି ରଣନୀତି ।',
       keywords: 'Quoridor game Odia, କ୍ୱୋରିଡୋର ଖେଳ ନିୟମ, Quoridor rules Odia, ବୋର୍ଡ ଗେମ୍',
       kicker: 'ମାନକ ଗଳି ରଣନୀତି ନିୟମ • ୨P ରୁ ୪P',
-      h1: 'କ୍ୱୋରିଡୋର ବୋର୍ଡ ଗେମ୍ — ନିୟମ, ରଣନୀତି ଓ ମାଗଣା ଖେଳ',
+      h1: 'କ୍ୱୋରିଡୋର ବୋର୍ଡ ଗେମ୍ - ନିୟମ, ରଣନୀତି ଓ ମାଗଣା ଖେଳ',
       summary:
         '୯×୯ ବୋର୍ଡରେ ୧୦ଟି କାଠି ସାହାଯ୍ୟରେ ବିପକ୍ଷଙ୍କ ରାସ୍ତା ଲମ୍ବା କରନ୍ତୁ ଓ ପ୍ରଥମେ ବିପରୀତ ପାର୍ଶ୍ୱରେ ପହଞ୍ଚନ୍ତୁ ।',
       playBtn: 'କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ',
       secondaryBtn: '୯×୯ କ୍ଲାସିକ୍ ଖେଳ',
-      boardCaption: 'ମାନକ ୯×୯ କ୍ୱୋରିଡୋର ବୋର୍ଡ — ନୀଳ ଓ ଲାଲ୍ ଗୋଟି ୧୦ଟି ଲେଖାଏଁ କାଠି ସହିତ ।',
+      boardCaption: 'ମାନକ ୯×୯ କ୍ୱୋରିଡୋର ବୋର୍ଡ - ନୀଳ ଓ ଲାଲ୍ ଗୋଟି ୧୦ଟି ଲେଖାଏଁ କାଠି ସହିତ ।',
       rulesHeading: 'କ୍ୱୋରିଡୋର ମୁଖ୍ୟ ନିୟମ',
       rulesSubtitle: '୪ଟି ସହଜ ନିୟମରେ ସମ୍ପୂର୍ଣ୍ଣ ଖେଳ ବୁଝନ୍ତୁ ।',
       steps: [
@@ -564,19 +564,19 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'corridor',
     en: {
       navLabel: 'Corridor Game',
-      title: 'Corridor Game Online — Tactical Wall Maze & Blockade Board Game',
+      title: 'Corridor Game Online - Tactical Wall Maze & Blockade Board Game',
       description:
         'Play the Corridor strategy board game online! Carve winding labyrinths with wooden sticks across pre-walled Haveli Gates & 9×13 corridors against Master AI or friends.',
       keywords:
         'Corridor game, corridor board game, corridor strategy game, wall maze game, blockade strategy game, Haveli Gates',
       kicker: 'PRE-WALLED CORRIDOR LABYRINTHS • TACTICAL MAZE STRATEGY',
-      h1: 'Corridor Strategy Board Game — Build Mazes & Outrun Rivals',
+      h1: 'Corridor Strategy Board Game - Build Mazes & Outrun Rivals',
       summary:
         'Step into pre-walled courtyards like Haveli Gates, Twin Bridges, and Gali Gauntlet 9×13! Turn open alleys into clever back-tracking corridors while keeping your own shortcut clear.',
       playBtn: 'Play Corridor Game',
       secondaryBtn: 'Try Haveli Gates',
       boardCaption:
-        'Haveli Gates Corridor Court — stone starter walls already narrow the center, turning every stick into a major detour.',
+        'Haveli Gates Corridor Court - stone starter walls already narrow the center, turning every stick into a major detour.',
       rulesHeading: 'Corridor Tactics & Flow',
       rulesSubtitle: 'Master alley control and maze extensions in four steps.',
       steps: [
@@ -635,7 +635,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'Do bots get stuck repeating moves in tight corridors?',
-          a: 'No — Smart and Master bots include anti-oscillation penalties so they break loops cleanly and keep matches moving.',
+          a: 'No - Smart and Master bots include anti-oscillation penalties so they break loops cleanly and keep matches moving.',
         },
         {
           q: 'Is Corridor Game playable on mobile phones?',
@@ -645,17 +645,17 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: 'ଗଳି ରଣନୀତି',
-      title: 'ଗଳି ରଣନୀତି (Corridor Game) — କାଠି ମେଜ୍ ଓ ଅବରୋଧ ବୋର୍ଡ ଖେଳ',
+      title: 'ଗଳି ରଣନୀତି (Corridor Game) - କାଠି ମେଜ୍ ଓ ଅବରୋଧ ବୋର୍ଡ ଖେଳ',
       description:
         'ହବେଲି ଫାଟକ, ଯମଜ ସେତୁ ଓ ଗଳି ଦୁର୍ଗ ୯×୧୩ ଭଳି ଗଳି ମେଜ୍‌ରେ କାଠି ରଖି ବିପକ୍ଷଙ୍କୁ ମାତ୍ ଦିଅନ୍ତୁ ।',
       keywords: 'Corridor game Odia, ଗଳି ରଣନୀତି ଖେଳ, ହବେଲି ଫାଟକ, ବୋର୍ଡ ଗେମ୍',
       kicker: 'ପୂର୍ବ-ନିର୍ମିତ ପଥର ଗଳି ଓ କାଠି ମେଜ୍ • ରଣନୀତି ବୋର୍ଡ ଗେମ୍',
-      h1: 'ଗଳି ରଣନୀତି ବୋର୍ଡ ଖେଳ — ପଥର ଗଳି ଓ କାଠି ଅବରୋଧ',
+      h1: 'ଗଳି ରଣନୀତି ବୋର୍ଡ ଖେଳ - ପଥର ଗଳି ଓ କାଠି ଅବରୋଧ',
       summary:
         'ହବେଲି ଫାଟକ, ଯମଜ ସେତୁ ଓ ବାଙ୍କ ଗଳି ୯×୧୩ ଭଳି ବୋର୍ଡରେ ପଥର ଗଳିକୁ ବଢ଼ାଇ ବିପକ୍ଷଙ୍କ ବାଟ ଲମ୍ବା କରନ୍ତୁ ।',
       playBtn: 'ଗଳି ଖେଳ ଖେଳନ୍ତୁ',
       secondaryBtn: 'ହବେଲି ଫାଟକ ଖୋଲନ୍ତୁ',
-      boardCaption: 'ହବେଲି ଫାଟକ ବୋର୍ଡ — ପ୍ରାରମ୍ଭରୁ ଥିବା ପଥର କାଠି ଖେଳକୁ ଅଧିକ ରୋମାଞ୍ଚକର କରେ ।',
+      boardCaption: 'ହବେଲି ଫାଟକ ବୋର୍ଡ - ପ୍ରାରମ୍ଭରୁ ଥିବା ପଥର କାଠି ଖେଳକୁ ଅଧିକ ରୋମାଞ୍ଚକର କରେ ।',
       rulesHeading: 'ଗଳି ରଣନୀତି ଖେଳିବା ଉପାୟ',
       rulesSubtitle: '୪ଟି ସହଜ କୌଶଳରେ ଗଳି ମେଜ୍ ଜିତନ୍ତୁ ।',
       steps: [
@@ -731,21 +731,21 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'chess10',
     en: {
       navLabel: 'Wall Chess',
-      title: 'Wall Chess Online — Play 2P–4P Wall Barrier & Path Chess Free',
+      title: 'Wall Chess Online - Play 2P–4P Wall Barrier & Path Chess Free',
       description:
-        'Love abstract chess and wall blockade puzzles? Play Wall Chess online free on 9×9 and 10×10 grids — calculate shortest paths, anticipate opponent replies, and checkmate the race.',
+        'Love abstract chess and wall blockade puzzles? Play Wall Chess online free on 9×9 and 10×10 grids - calculate shortest paths, anticipate opponent replies, and checkmate the race.',
       keywords:
         'Wall Chess, wall chess online, maze chess, barrier chess, abstract strategy game, 10x10 strategy board game',
       kicker: 'ABSTRACT PATH & BARRIER CHESS • 10×10 & MASTER AI',
-      h1: 'Wall Chess Online — Pure Logic, Barriers & 10×10 Strategy',
+      h1: 'Wall Chess Online - Pure Logic, Barriers & 10×10 Strategy',
       summary:
-        'No dice, no hidden cards — just pure calculation like chess! Move one pawn per turn or deploy wooden barrier walls across 9×9 and 10×10 boards to trap rivals in longer routes.',
+        'No dice, no hidden cards - just pure calculation like chess! Move one pawn per turn or deploy wooden barrier walls across 9×9 and 10×10 boards to trap rivals in longer routes.',
       playBtn: 'Play Wall Chess Free',
       secondaryBtn: 'Try 10×10 Grand Grid',
       boardCaption:
-        'Samrat Sanctum 10×10 Court — 4-Corner symmetrical grid with 2×2 central Crown tiles for deep calculation.',
+        'Samrat Sanctum 10×10 Court - 4-Corner symmetrical grid with 2×2 central Crown tiles for deep calculation.',
       rulesHeading: 'Wall Chess vs Classic Chess',
-      rulesSubtitle: 'Zero randomness — every move is open information tactics.',
+      rulesSubtitle: 'Zero randomness - every move is open information tactics.',
       steps: [
         {
           num: '01',
@@ -806,23 +806,23 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'Can I play Wall Chess on the same screen with a friend?',
-          a: 'Yes — select Pass & Play for local tabletop play on one phone, tablet, or laptop.',
+          a: 'Yes - select Pass & Play for local tabletop play on one phone, tablet, or laptop.',
         },
       ],
     },
     odia: {
       navLabel: 'ୱାଲ୍ ଚେସ୍',
-      title: 'ୱାଲ୍ ଚେସ୍ ଅନଲାଇନ୍ — ୧୦×୧୦ ତର୍କ ଓ ଅବରୋଧ ଚେସ୍ ଖେଳ',
+      title: 'ୱାଲ୍ ଚେସ୍ ଅନଲାଇନ୍ - ୧୦×୧୦ ତର୍କ ଓ ଅବରୋଧ ଚେସ୍ ଖେଳ',
       description:
         'ବିନା ଲୁଡୁ ଗୋଟି ବା ଭାଗ୍ୟରେ କେବଳ ବୁଦ୍ଧି ଓ ତର୍କରେ ଖେଳାଯାଉଥିବା ୱାଲ୍ ଚେସ୍ (Wall Chess) ୯×୯ ଓ ୧୦×୧୦ ବୋର୍ଡରେ ଖେଳନ୍ତୁ ।',
       keywords: 'Wall Chess Odia, ୱାଲ୍ ଚେସ୍, ୧୦×୧୦ ବୋର୍ଡ ଗେମ୍, ଓଡ଼ିଆ ବୁଦ୍ଧି ଖେଳ',
       kicker: 'ଶୁଦ୍ଧ ତର୍କ ଓ କାଠି ଚେସ୍ • ୧୦×୧୦ ଓ ମାଷ୍ଟର AI',
-      h1: 'ୱାଲ୍ ଚେସ୍ ଅନଲାଇନ୍ — ଶୁଦ୍ଧ ରଣନୀତି ଓ ୧୦×୧୦ ବୋର୍ଡ',
+      h1: 'ୱାଲ୍ ଚେସ୍ ଅନଲାଇନ୍ - ଶୁଦ୍ଧ ରଣନୀତି ଓ ୧୦×୧୦ ବୋର୍ଡ',
       summary:
-        'କୌଣସି ପାଶା ବା ଭାଗ୍ୟ ନାହିଁ — ଚେସ୍ ଭଳି କେବଳ ବୁଦ୍ଧି! ପ୍ରତି ପାଳିରେ ଗୋଟି ଚାଲନ୍ତୁ କିମ୍ବା କାଠି ରଖି ବିପକ୍ଷଙ୍କ ରାସ୍ତା ବନ୍ଦ କରି ଜିତନ୍ତୁ ।',
+        'କୌଣସି ପାଶା ବା ଭାଗ୍ୟ ନାହିଁ - ଚେସ୍ ଭଳି କେବଳ ବୁଦ୍ଧି! ପ୍ରତି ପାଳିରେ ଗୋଟି ଚାଲନ୍ତୁ କିମ୍ବା କାଠି ରଖି ବିପକ୍ଷଙ୍କ ରାସ୍ତା ବନ୍ଦ କରି ଜିତନ୍ତୁ ।',
       playBtn: 'ୱାଲ୍ ଚେସ୍ ଖେଳନ୍ତୁ',
       secondaryBtn: '୧୦×୧୦ ବୋର୍ଡ ଖୋଲନ୍ତୁ',
-      boardCaption: 'ସମ୍ରାଟ ଗଡ଼ ୧୦×୧୦ ବୋର୍ଡ — ୨×୨ ମଝି ରାଜମୁକୁଟ ସହିତ ଚାରିକୋଣିଆ ରଣନୀତି ।',
+      boardCaption: 'ସମ୍ରାଟ ଗଡ଼ ୧୦×୧୦ ବୋର୍ଡ - ୨×୨ ମଝି ରାଜମୁକୁଟ ସହିତ ଚାରିକୋଣିଆ ରଣନୀତି ।',
       rulesHeading: 'ୱାଲ୍ ଚେସ୍ ବିଶେଷତ୍ୱ',
       rulesSubtitle: 'ଚେସ୍ ପ୍ରେମୀଙ୍କ ପାଇଁ ୧୦୦% ଗଣନା-ଆଧାରିତ ଖେଳ ।',
       steps: [
@@ -873,7 +873,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
       faqs: [
         {
           q: 'ଚେସ୍ ଖେଳାଳିଙ୍କୁ ଏହା ପସନ୍ଦ ଆସିବ କି?',
-          a: 'ହଁ, ଏଥିରେ କୌଣସି ପାଶା ବା ଭାଗ୍ୟ ନାହିଁ — କେବଳ ରଣନୀତି ଓ ଗଣନା ।',
+          a: 'ହଁ, ଏଥିରେ କୌଣସି ପାଶା ବା ଭାଗ୍ୟ ନାହିଁ - କେବଳ ରଣନୀତି ଓ ଗଣନା ।',
         },
         {
           q: 'ମାଷ୍ଟର ବଟ୍ କେତେ ଶକ୍ତିଶାଳୀ?',
@@ -898,19 +898,19 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'corners4',
     en: {
       navLabel: '4-Player Quoridor',
-      title: '4-Player Quoridor Online — 4-Corner & Podium Board Game Free',
+      title: '4-Player Quoridor Online - 4-Corner & Podium Board Game Free',
       description:
         'Play 4-Player Quoridor online with full podium ranks (1st, 2nd, 3rd)! Race from 4 corners on 9×9, 9×13 & 10×10 courts with two-color corner squares and diagonal targets.',
       keywords:
         '4 player Quoridor, Quoridor 4 players, 4 corner Quoridor, 4P board game online, Corner Rush 9x13, multi player wall game',
       kicker: '4-PLAYER CORNERS & PODIUM BATTLES • 2-COLOR GOAL TILES',
-      h1: '4-Player Quoridor Online — 4-Corner & Full Podium Matches',
+      h1: '4-Player Quoridor Online - 4-Corner & Full Podium Matches',
       summary:
         'Experience true 4-player chaos with Blue, Green, Red, and Orange starting on opposite corners or four edges! Unlike standard matches that stop early, finishing 1st keeps the battle alive for 2nd and 3rd podium spots.',
       playBtn: 'Play 4-Player Quoridor',
       secondaryBtn: 'Start 4-Corner Rush',
       boardCaption:
-        '4-Corner Diagonal 9×13 Court — every corner starts equidistant and aims straight for its diagonally opposite corner.',
+        '4-Corner Diagonal 9×13 Court - every corner starts equidistant and aims straight for its diagonally opposite corner.',
       rulesHeading: 'How 4-Player Quoridor Works',
       rulesSubtitle: 'Balanced 4-way arenas built for parties, families, and bot chaos.',
       steps: [
@@ -947,13 +947,13 @@ export const SEO_PAGES: SeoPageSpec[] = [
         {
           tag: 'L12 & L19',
           title: 'Mahanadi Crown & Charminar Crown',
-          body: 'All four corners start 10 steps from the Golden Center Crown — race inward and seal the sanctum gates.',
+          body: 'All four corners start 10 steps from the Golden Center Crown - race inward and seal the sanctum gates.',
           cta: 'Battle for Center Crown',
         },
         {
           tag: 'L7 & L8',
           title: 'Konark Corners & Corner Bastion 9×9',
-          body: 'Corner-only finishing on 9×9 grids! Mid-edge squares do not win — thread past walls into your target corner.',
+          body: 'Corner-only finishing on 9×9 grids! Mid-edge squares do not win - thread past walls into your target corner.',
           cta: 'Try Corner Only 9×9',
         },
       ],
@@ -965,7 +965,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'Why do corner squares have two colors?',
-          a: 'In opposite-edge 4-player games, each corner sits on two players’ goal lines simultaneously — the diagonal two-color tile shows both owners.',
+          a: 'In opposite-edge 4-player games, each corner sits on two players’ goal lines simultaneously - the diagonal two-color tile shows both owners.',
         },
         {
           q: 'How do 4-Corner boards work on 9×13?',
@@ -979,18 +979,18 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: '୪-ଖେଳାଳି କ୍ୱୋରିଡୋର',
-      title: '୪-ଖେଳାଳି କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ — ୪-କୋଣ ଓ ପୋଡିୟମ୍ ବୋର୍ଡ ଗେମ୍',
+      title: '୪-ଖେଳାଳି କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ - ୪-କୋଣ ଓ ପୋଡିୟମ୍ ବୋର୍ଡ ଗେମ୍',
       description:
         'ନୀଳ, ସବୁଜ, ଲାଲ୍ ଓ କମଳା ୪ଟି ଗୋଟି ସହିତ ୪-କୋଣ ଓ ୪-ପାର୍ଶ୍ୱ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ ଏବଂ ୧ମ, ୨ୟ ଓ ୩ୟ ପୋଡିୟମ୍ ସ୍ଥାନ ଜିତନ୍ତୁ ।',
       keywords:
         '4 player Quoridor Odia, ୪ ଖେଳାଳି କ୍ୱୋରିଡୋର, ୪-କୋଣ ବୋର୍ଡ ଗେମ୍, Corner Rush Odia',
       kicker: '୪-ଖେଳାଳି ୪-କୋଣ ଓ ପୋଡିୟମ୍ ଲଢ଼େଇ • ଦୁଇ-ରଙ୍ଗ କୋଣ ଘର',
-      h1: '୪-ଖେଳାଳି କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ — ୪-କୋଣ ଓ ସମ୍ପୂର୍ଣ୍ଣ ପୋଡିୟମ୍',
+      h1: '୪-ଖେଳାଳି କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ - ୪-କୋଣ ଓ ସମ୍ପୂର୍ଣ୍ଣ ପୋଡିୟମ୍',
       summary:
         'ଚାରୋଟି କୋଣ କିମ୍ବା ଚାରି ପାର୍ଶ୍ୱରୁ ସମାନ ଦୂରତାରେ ୪P ମ୍ୟାଚ୍ ଖେଳନ୍ତୁ । ୧ମ ଖେଳାଳି ଜିତିବା ପରେ ମଧ୍ୟ ୨ୟ ଓ ୩ୟ ସ୍ଥାନ ପାଇଁ ଲଢ଼େଇ ଜାରି ରହେ ।',
       playBtn: '୪P କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ',
       secondaryBtn: '୪-କୋଣ ରସ୍ ଖେଳ',
-      boardCaption: '୪-କୋଣ ୯×୧୩ ବୋର୍ଡ — ଚାରୋଟି କୋଣରୁ ସମାନ ଦୂରତାରେ କୋଣାକୋଣି ଲକ୍ଷ୍ୟ ଘର ।',
+      boardCaption: '୪-କୋଣ ୯×୧୩ ବୋର୍ଡ - ଚାରୋଟି କୋଣରୁ ସମାନ ଦୂରତାରେ କୋଣାକୋଣି ଲକ୍ଷ୍ୟ ଘର ।',
       rulesHeading: '୪-ଖେଳାଳି ନିୟମ',
       rulesSubtitle: 'ପରିବାର ଓ ସାଙ୍ଗମାନଙ୍କ ସହ ୪-ଜଣିଆ ମଜାଦାର ମୁକାବିଲା ।',
       steps: [
@@ -1066,31 +1066,31 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'crown',
     en: {
       navLabel: 'Center Crown',
-      title: 'Center Crown Board Game — Capture the Crown & Escape 9×13 Arena',
+      title: 'Center Crown Board Game - Capture the Crown & Escape 9×13 Arena',
       description:
-        'Play Center Crown & Crown-and-Escape Quoridor! Fight inward to seize the Golden Center Crown on 9×9, 10×10, or 9×13 courts — and steal the Crown back by jumping the carrier.',
+        'Play Center Crown & Crown-and-Escape Quoridor! Fight inward to seize the Golden Center Crown on 9×9, 10×10, or 9×13 courts - and steal the Crown back by jumping the carrier.',
       keywords:
         'Center Crown game, Crown and Escape, Mahanadi Crown 9x13, Desi Quoridor Center Crown, steal crown board game',
       kicker: 'GOLDEN CENTER CROWN & STEAL MECHANIC • DESI ORIGINAL',
-      h1: 'Center Crown Board Game — Seize the Crown & Escape',
+      h1: 'Center Crown Board Game - Seize the Crown & Escape',
       summary:
-        'A signature Desi Quoridor twist! Instead of racing straight past each other, all pawns clash inward at the Golden Center Crown — capture it for instant victory or snatch it by leaping over the Crown carrier.',
+        'A signature Desi Quoridor twist! Instead of racing straight past each other, all pawns clash inward at the Golden Center Crown - capture it for instant victory or snatch it by leaping over the Crown carrier.',
       playBtn: 'Play Center Crown',
       secondaryBtn: 'Enter Mahanadi Crown 9×13',
       boardCaption:
-        'Mahanadi Crown 9×13 — all 4 pawns start at the corners, 10 steps from the Golden Center Crown.',
+        'Mahanadi Crown 9×13 - all 4 pawns start at the corners, 10 steps from the Golden Center Crown.',
       rulesHeading: 'Center Crown & Steal Rules',
       rulesSubtitle: 'Two thrilling Crown modes built on classic corridor tactics.',
       steps: [
         {
           num: '01',
           title: 'Mode A: Pure Center Crown',
-          body: 'Play Royal Chowk, Chakravyuh Crown, Grand Darbar 7×7, or Mahanadi Crown 9×13 — first pawn to step on the center wins!',
+          body: 'Play Royal Chowk, Chakravyuh Crown, Grand Darbar 7×7, or Mahanadi Crown 9×13 - first pawn to step on the center wins!',
         },
         {
           num: '02',
           title: 'Mode B: Crown & Escape',
-          body: 'Play Crown & Escape, Diamond Vault 9×13, or Navaratna Cross — first grab the Center Crown, then carry it out to your opposite edge!',
+          body: 'Play Crown & Escape, Diamond Vault 9×13, or Navaratna Cross - first grab the Center Crown, then carry it out to your opposite edge!',
         },
         {
           num: '03',
@@ -1109,7 +1109,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         {
           tag: 'L12 & L19',
           title: 'Mahanadi & Charminar Crown 9×13',
-          body: 'Symmetric stone chambers guard the middle plaza — break through first and lock the doors behind you.',
+          body: 'Symmetric stone chambers guard the middle plaza - break through first and lock the doors behind you.',
           cta: 'Play Mahanadi Crown',
         },
         {
@@ -1121,7 +1121,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         {
           tag: 'L6 · 7×7',
           title: 'Grand Darbar Blitz',
-          body: 'Compact 7×7 rapid Center Crown brawl — finishes in under 3 minutes with razor-sharp stick duels.',
+          body: 'Compact 7×7 rapid Center Crown brawl - finishes in under 3 minutes with razor-sharp stick duels.',
           cta: 'Start 7×7 Blitz',
         },
       ],
@@ -1129,7 +1129,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
       faqs: [
         {
           q: 'How do you steal the Crown in Crown & Escape?',
-          a: 'Move adjacent to the player holding the Crown and perform a legal straight or diagonal pawn jump over them — the Crown instantly transfers to you!',
+          a: 'Move adjacent to the player holding the Crown and perform a legal straight or diagonal pawn jump over them - the Crown instantly transfers to you!',
         },
         {
           q: 'Can you block off the Center Crown with sticks?',
@@ -1137,7 +1137,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'Which boards feature the Center Crown?',
-          a: 'L2, L3, L5, L6, L12, L13, L19, L21 (10×10 2×2 crown sanctum), and L22 — plus you can enable it on any custom board.',
+          a: 'L2, L3, L5, L6, L12, L13, L19, L21 (10×10 2×2 crown sanctum), and L22 - plus you can enable it on any custom board.',
         },
         {
           q: 'Do bots understand Crown stealing?',
@@ -1147,18 +1147,18 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: 'ମଝି ରାଜମୁକୁଟ',
-      title: 'ମଝି ରାଜମୁକୁଟ (Center Crown) ଗେମ୍ — ସୁନା ମୁକୁଟ ଜିତନ୍ତୁ ଓ ପାର ହୁଅନ୍ତୁ',
+      title: 'ମଝି ରାଜମୁକୁଟ (Center Crown) ଗେମ୍ - ସୁନା ମୁକୁଟ ଜିତନ୍ତୁ ଓ ପାର ହୁଅନ୍ତୁ',
       description:
         'ମହାନଦୀ ମୁକୁଟ ୯×୧୩ ଓ ମୁକୁଟ-ଓ-ପଳାୟନ ଖେଳନ୍ତୁ । ମଝି ସୁନା ରାଜମୁକୁଟ ହାସଲ କରନ୍ତୁ କିମ୍ବା ମୁକୁଟଧାରୀ ଉପର ଦେଇ ଡିଆଁ ମାରି ମୁକୁଟ ଛଡ଼ାନ୍ତୁ ।',
       keywords:
         'Center Crown Odia, ମଝି ରାଜମୁକୁଟ ଖେଳ, ମହାନଦୀ ମୁକୁଟ ୯×୧୩, ମୁକୁଟ ଓ ପଳାୟନ',
       kicker: 'ସୁନା ରାଜମୁକୁଟ ଓ ଡିଆଁ-ଚୋରି ନିୟମ • ଦେଶୀ ବିଶେଷତ୍ୱ',
-      h1: 'ମଝି ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ — ମୁକୁଟ ଜିତନ୍ତୁ ଓ ପାର ହୁଅନ୍ତୁ',
+      h1: 'ମଝି ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ - ମୁକୁଟ ଜିତନ୍ତୁ ଓ ପାର ହୁଅନ୍ତୁ',
       summary:
         'ଦେଶୀ କ୍ୱୋରିଡୋରର ସବୁଠୁ ରୋମାଞ୍ଚକର ମୋଡ୍! ବୋର୍ଡର ମଝିରେ ଥିବା ସୁନା ରାଜମୁକୁଟକୁ ପ୍ରଥମେ ଧରନ୍ତୁ, କିମ୍ବା ମୁକୁଟ ନେଇ ପଳାଉଥିବା ଖେଳାଳିଙ୍କ ଉପର ଦେଇ ଡିଆଁ ମାରି ମୁକୁଟ ଛଡ଼ାଇ ନିଅନ୍ତୁ ।',
       playBtn: 'ରାଜମୁକୁଟ ଖେଳନ୍ତୁ',
       secondaryBtn: 'ମହାନଦୀ ମୁକୁଟ ୯×୧୩',
-      boardCaption: 'ମହାନଦୀ ମୁକୁଟ ୯×୧୩ — ଚାରୋଟି କୋଣରୁ ମଝି ସୁନା ରାଜମୁକୁଟ ସମାନ ୧୦ ପାଦ ଦୂର ।',
+      boardCaption: 'ମହାନଦୀ ମୁକୁଟ ୯×୧୩ - ଚାରୋଟି କୋଣରୁ ମଝି ସୁନା ରାଜମୁକୁଟ ସମାନ ୧୦ ପାଦ ଦୂର ।',
       rulesHeading: 'ରାଜମୁକୁଟ ଓ ଛଡ଼ାଇବା ନିୟମ',
       rulesSubtitle: 'ଦୁଇଟି ରୋମାଞ୍ଚକର ରାଜମୁକୁଟ ମୋଡ୍ ।',
       steps: [
@@ -1234,19 +1234,19 @@ export const SEO_PAGES: SeoPageSpec[] = [
     boardVariant: 'crown',
     en: {
       navLabel: 'Odia Quoridor',
-      title: 'Desi Quoridor Odia — Play Odia Strategy Board Game Free Online',
+      title: 'Desi Quoridor Odia - Play Odia Strategy Board Game Free Online',
       description:
         'Play Desi Quoridor completely in Odia (ଓଡ଼ିଆ)! Full Odia UI, Odia numbers (୨P–୪P, ୯×୧୩, ୧୦×୧୦), Odisha-inspired arenas like Mahanadi Crown & Konark Corners, and live SB rooms.',
       keywords:
         'Odia board game, Odia Quoridor, ଓଡ଼ିଆ ବୋର୍ଡ ଗେମ୍, Odisha strategy game, Konark Corners, Mahanadi Crown',
       kicker: 'CRAFTED IN ODISHA • FULL ODIA SCRIPT & NUMERALS',
-      h1: 'Desi Quoridor in Odia (ଓଡ଼ିଆ) — Odisha’s Strategy Board Game',
+      h1: 'Desi Quoridor in Odia (ଓଡ଼ିଆ) - Odisha’s Strategy Board Game',
       summary:
-        'Enjoy corridor tactics in pure Odia script with Odia digits (୧–୨୨, ୯×୧୩, ୧୦×୧୦) and courts inspired by Odisha heritage — Konark Corners, Mahanadi Crown, and Kalinga Diagonal!',
+        'Enjoy corridor tactics in pure Odia script with Odia digits (୧–୨୨, ୯×୧୩, ୧୦×୧୦) and courts inspired by Odisha heritage - Konark Corners, Mahanadi Crown, and Kalinga Diagonal!',
       playBtn: 'Play in Odia Now',
       secondaryBtn: 'Open Odia SB Room',
       boardCaption:
-        'Mahanadi Crown 9×13 — Odisha-themed 4-corner arena with Odia interface and numerals.',
+        'Mahanadi Crown 9×13 - Odisha-themed 4-corner arena with Odia interface and numerals.',
       rulesHeading: 'Why Players Love Odia Quoridor',
       rulesSubtitle: 'Built natively for Odisha players on mobile and desktop.',
       steps: [
@@ -1301,7 +1301,7 @@ export const SEO_PAGES: SeoPageSpec[] = [
         },
         {
           q: 'Can I switch between Odia and English mid-game?',
-          a: 'Yes, tap EN / ଓଡ଼ିଆ in the top header at any moment — even during a live match.',
+          a: 'Yes, tap EN / ଓଡ଼ିଆ in the top header at any moment - even during a live match.',
         },
         {
           q: 'Does it work smoothly on budget Android phones in Odisha?',
@@ -1315,18 +1315,18 @@ export const SEO_PAGES: SeoPageSpec[] = [
     },
     odia: {
       navLabel: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋର',
-      title: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) — ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ',
+      title: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) - ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ',
       description:
         'ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ଅଙ୍କରେ ଦେଶୀ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ । ମହାନଦୀ ମୁକୁଟ, କୋଣାର୍କ କୋଣ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ବୋର୍ଡରେ ଅନଲାଇନ୍ ଓ ବଟ୍ ସହ ଖେଳନ୍ତୁ ।',
       keywords:
         'ଓଡ଼ିଆ ବୋର୍ଡ ଗେମ୍, ଓଡ଼ିଆ କ୍ୱୋରିଡୋର, Odia board game, ଦେଶୀ ଗେମ୍ସ, କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ',
       kicker: 'ଓଡ଼ିଶାରେ ନିର୍ମିତ • ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଅଙ୍କ',
-      h1: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋର — ଓଡ଼ିଆ ରଣନୀତି ଓ ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ',
+      h1: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋର - ଓଡ଼ିଆ ରଣନୀତି ଓ ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ',
       summary:
         'ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଲେଖା ଓ ଓଡ଼ିଆ ସଂଖ୍ୟା (୨P–୪P, ୯×୧୩, ୧୦×୧୦) ସହିତ କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ଭଳି ୨୨ଟି ବୋର୍ଡରେ ଖେଳନ୍ତୁ ।',
       playBtn: 'ଓଡ଼ିଆରେ ଖେଳନ୍ତୁ',
       secondaryBtn: 'ଅନଲାଇନ୍ SB ରୁମ୍',
-      boardCaption: 'ମହାନଦୀ ମୁକୁଟ ୯×୧୩ — ଓଡ଼ିଆ ଇଣ୍ଟରଫେସ୍ ଓ ୪-କୋଣ ସୁନା ରାଜମୁକୁଟ ପଡ଼ିଆ ।',
+      boardCaption: 'ମହାନଦୀ ମୁକୁଟ ୯×୧୩ - ଓଡ଼ିଆ ଇଣ୍ଟରଫେସ୍ ଓ ୪-କୋଣ ସୁନା ରାଜମୁକୁଟ ପଡ଼ିଆ ।',
       rulesHeading: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋରର ବିଶେଷତ୍ୱ',
       rulesSubtitle: 'ମୋବାଇଲ୍ ଓ କମ୍ପ୍ୟୁଟର୍‌ରେ ସହଜ ଓଡ଼ିଆ ଅନୁଭବ ।',
       steps: [
@@ -1597,7 +1597,7 @@ function renderHtmlPage(spec: SeoPageSpec): string {
       popularLabel: 'Other Popular Desi Games',
       footerNote: 'Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection',
       spBadge: 'Sponsored',
-      spDesc: 'Learn & Read Odia effortlessly — Free Android App by Sandeep Biswal G',
+      spDesc: 'Learn & Read Odia effortlessly - Free Android App by Sandeep Biswal G',
       spCta: 'Download Now',
       allHomeLabel: 'All 22 Boards Home',
     },
@@ -1614,7 +1614,7 @@ function renderHtmlPage(spec: SeoPageSpec): string {
       popularLabel: 'ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ',
       footerNote: 'ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ',
       spBadge: 'ପ୍ରାୟୋଜିତ',
-      spDesc: 'ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ — Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍',
+      spDesc: 'ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ - Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍',
       spCta: 'ଡାଉନଲୋଡ୍ କରନ୍ତୁ',
       allHomeLabel: 'ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍',
     },
@@ -2410,15 +2410,37 @@ ${staticUrls}
 export function generateAllSeoPages(rootDir = process.cwd()): string[] {
   const publicDir = path.join(rootDir, 'public');
   const createdUrls: string[] = [`${GH_BASE_URL}/`, `${GH_BASE_URL}/odia`];
+  const sitemapXml = renderSitemap();
 
   for (const spec of SEO_PAGES) {
-    const dir = path.join(publicDir, spec.slug);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), renderHtmlPage(spec), 'utf8');
+    const html = renderHtmlPage(spec);
+
+    const pubSlugDir = path.join(publicDir, spec.slug);
+    fs.mkdirSync(pubSlugDir, { recursive: true });
+    fs.writeFileSync(path.join(pubSlugDir, 'index.html'), html, 'utf8');
+
+    const rootSlugDir = path.join(rootDir, spec.slug);
+    fs.mkdirSync(rootSlugDir, { recursive: true });
+    fs.writeFileSync(path.join(rootSlugDir, 'index.html'), html, 'utf8');
+
     createdUrls.push(`${GH_BASE_URL}/${spec.slug}/`);
   }
 
-  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), renderSitemap(), 'utf8');
+  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  // Mirror GitHub Pages root-supporting static files from public/ -> rootDir/
+  // so deploying directly from main branch "/" works identically to deploying dist/.
+  for (const staticFile of ['404.html', 'robots.txt', 'og-card.svg', 'favicon.svg']) {
+    const srcPath = path.join(publicDir, staticFile);
+    if (fs.existsSync(srcPath)) {
+      fs.copyFileSync(srcPath, path.join(rootDir, staticFile));
+    }
+  }
+
+  fs.writeFileSync(path.join(publicDir, '.nojekyll'), '', 'utf8');
+  fs.writeFileSync(path.join(rootDir, '.nojekyll'), '', 'utf8');
+
   return createdUrls;
 }
 

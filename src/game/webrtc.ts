@@ -421,7 +421,7 @@ export class WebRTCRoomManager {
       this.peer = peer;
 
       peer.on('open', () => {
-        this.callbacks.onStatusChange('lobby', 'Room live — share your SB code');
+        this.callbacks.onStatusChange('lobby', 'Room live - share your SB code');
       });
 
       peer.on('connection', (conn) => {
@@ -441,7 +441,7 @@ export class WebRTCRoomManager {
       });
 
       peer.on('error', () => {
-        this.callbacks.onStatusChange('lobby', 'Room ready — share your SB code');
+        this.callbacks.onStatusChange('lobby', 'Room ready - share your SB code');
       });
     } catch {
       this.callbacks.onStatusChange('lobby', 'Room ready (Local Tab sync active)');
@@ -944,7 +944,7 @@ export class WebRTCRoomManager {
         const mySeat = msg.lobby.seats.find((s) => s.peerId === this.localPeerId);
         this.role = 'host';
         this.callbacks.onRoleAssigned('host', mySeat?.side ?? null);
-        this.callbacks.onStatusChange('playing', 'Host left — continuing match');
+        this.callbacks.onStatusChange('playing', 'Host left - continuing match');
         this.publishLiveListing();
         this.startInactivityWatchdog();
       }

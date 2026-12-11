@@ -185,7 +185,7 @@ export function WebRTCLobbyModal({
       getBoardLabelForLobby(snap)
     );
     await shareOrCopyRoomInvite({
-      title: `${t.brand.name} — ${snap.code}`,
+      title: `${t.brand.name} - ${snap.code}`,
       text,
       url,
     });

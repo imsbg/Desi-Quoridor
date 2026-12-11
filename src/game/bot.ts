@@ -508,9 +508,9 @@ function wallConnectsToStructure(
 
 /**
  * Selects a legal move or blocking wall for the active bot player based on difficulty:
- * - 'easy': Friendly newcomer bot — occasional suboptimal moves, rare blocking sticks.
- * - 'smart': Balanced tactical bot — shortest-path racing + targeted blocking sticks.
- * - 'master': High-skill lookahead bot — 1-ply opponent reply evaluation + aggressive corridor control.
+ * - 'easy': Friendly newcomer bot - occasional suboptimal moves, rare blocking sticks.
+ * - 'smart': Balanced tactical bot - shortest-path racing + targeted blocking sticks.
+ * - 'master': High-skill lookahead bot - 1-ply opponent reply evaluation + aggressive corridor control.
  */
 export function chooseBotAction(
   state: MatchState,

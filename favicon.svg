@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17382b" />
+      <stop offset="100%" stop-color="#0b1d16" />
+    </linearGradient>
+    <radialGradient id="bluePawn" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#76a9ff" />
+      <stop offset="55%" stop-color="#1e5ef3" />
+      <stop offset="100%" stop-color="#123996" />
+    </radialGradient>
+    <radialGradient id="redPawn" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ff857d" />
+      <stop offset="55%" stop-color="#e33429" />
+      <stop offset="100%" stop-color="#961a12" />
+    </radialGradient>
+  </defs>
+  <!-- Outer forest cutting-mat badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#2b5946" stroke-width="2" />
+  <!-- Cream taped game board -->
+  <rect x="10" y="10" width="44" height="44" rx="7" fill="#f3ede2" />
+  <!-- Subtle corner masking tapes -->
+  <path d="M6 17 L17 6 L21 10 L10 21 Z" fill="#dfd0ae" opacity="0.95" />
+  <path d="M47 6 L58 17 L54 21 L43 10 Z" fill="#dfd0ae" opacity="0.95" />
+  <path d="M6 47 L17 58 L21 54 L10 43 Z" fill="#dfd0ae" opacity="0.95" />
+  <path d="M47 58 L58 47 L54 43 L43 54 Z" fill="#dfd0ae" opacity="0.95" />
+  <!-- Recessed board tiles (3x3 iconic grid) -->
+  <rect x="14" y="14" width="10" height="10" rx="2.5" fill="#cdd7e5" />
+  <rect x="27" y="14" width="10" height="10" rx="2.5" fill="#cdd7e5" />
+  <rect x="40" y="14" width="10" height="10" rx="2.5" fill="#cdd7e5" />
+  <rect x="14" y="27" width="10" height="10" rx="2.5" fill="#e6ddd0" />
+  <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1" />
+  <rect x="40" y="27" width="10" height="10" rx="2.5" fill="#e6ddd0" />
+  <rect x="14" y="40" width="10" height="10" rx="2.5" fill="#e4cfc9" />
+  <rect x="27" y="40" width="10" height="10" rx="2.5" fill="#e4cfc9" />
+  <rect x="40" y="40" width="10" height="10" rx="2.5" fill="#e4cfc9" />
+  <!-- Bold corridor wall bar -->
+  <rect x="14" y="37.2" width="23" height="3.2" rx="1.6" fill="#e33429" stroke="#8e1a12" stroke-width="0.6" />
+  <!-- Center golden crown -->
+  <path d="M29 34.5 L28.2 30.2 L30.6 31.8 L32 29 L33.4 31.8 L35.8 30.2 L35 34.5 Z" fill="#f59e0b" stroke="#6b3406" stroke-width="0.9" stroke-linejoin="round" />
+  <!-- Pawns -->
+  <circle cx="32" cy="19" r="4.3" fill="url(#redPawn)" stroke="#881912" stroke-width="0.9" />
+  <circle cx="32" cy="45" r="4.3" fill="url(#bluePawn)" stroke="#11348a" stroke-width="0.9" />
+</svg>

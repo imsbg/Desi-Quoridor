@@ -295,7 +295,7 @@ export function TitleScreen({
         <section className="lg:col-span-6 flex flex-col gap-3 sm:gap-4.5">
           <DesiGaliLogo />
 
-          {/* Mobile Quick Navigation Row (Start / Boards / Online) — zero scroll struggle on phones */}
+          {/* Mobile Quick Navigation Row (Start / Boards / Online) - zero scroll struggle on phones */}
           <nav
             aria-label={t.title.chooseBoard}
             className="lg:hidden grid grid-cols-3 gap-1.5"

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Desi Quoridor</title>
+    <script>
+      (function () {
+        var base = '/Desi-Quoridor';
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        if (path.indexOf(base) === 0) {
+          var sub = path.slice(base.length);
+          var target = base + '/?p=' + encodeURIComponent(sub + search) + hash;
+          window.location.replace(target);
+        } else {
+          window.location.replace('/?p=' + encodeURIComponent(path + search) + hash);
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

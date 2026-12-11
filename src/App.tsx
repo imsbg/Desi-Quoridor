@@ -799,7 +799,7 @@ export default function App() {
     const url = buildRoomInviteUrl(lobby.code);
     const text = buildShareText(t.online.shareMessageTemplate, lobby.code, currentBoardTitle);
     await shareOrCopyRoomInvite({
-      title: `${t.brand.name} — ${lobby.code}`,
+      title: `${t.brand.name} - ${lobby.code}`,
       text,
       url,
     });
@@ -1155,7 +1155,7 @@ export default function App() {
                 />
               </div>
 
-              {/* Mobile / Touch Stick Confirmation Bar — docked above board/viewport so it never hides behind the board */}
+              {/* Mobile / Touch Stick Confirmation Bar - docked above board/viewport so it never hides behind the board */}
               {stagedWall && canLocalAct && (
                 <div
                   data-testid="staged-stick-controls"
@@ -1414,7 +1414,7 @@ export default function App() {
                               {matchState.unlimitedSticks
                                 ? '∞'
                                 : `${formatNum(p.wallsLeft, lang)}${t.sticks.sticksShort}`}{' '}
-                              · {Number.isFinite(dist) ? `${formatNum(dist, lang)}s` : '—'}
+                              · {Number.isFinite(dist) ? `${formatNum(dist, lang)}s` : '-'}
                             </div>
                           )}
                           <div className="text-[10px] text-[#8cab9a]">

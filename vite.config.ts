@@ -30,6 +30,14 @@ export default defineConfig(() => {
             }
             const candidate = path.resolve(__dirname, 'public', trimmed, 'index.html');
             if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+              if (!pathname.endsWith('/')) {
+                const queryIdx = rawUrl.indexOf('?');
+                const queryPart = queryIdx >= 0 ? rawUrl.slice(queryIdx) : '';
+                res.statusCode = 301;
+                res.setHeader('Location', `${pathname}/${queryPart}`);
+                res.end();
+                return;
+              }
               res.statusCode = 200;
               res.setHeader('Content-Type', 'text/html; charset=utf-8');
               res.end(fs.readFileSync(candidate, 'utf-8'));

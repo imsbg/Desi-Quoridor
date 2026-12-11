@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23112b20' stroke='%232f624d' stroke-width='3'/%3E%3Crect x='11' y='11' width='42' height='42' rx='6' fill='%23f3ede2'/%3E%3Crect x='26' y='26' width='12' height='12' rx='2.5' fill='%23f6dfa0' stroke='%23c8911e' stroke-width='1.5'/%3E%3Crect x='14' y='37' width='22' height='3.5' rx='1.5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%231e5ef3'/%3E%3C/svg%3E"
+    />
+
+    <title>Corridor Game Online - Tactical Wall Maze &amp; Blockade Board Game</title>
+    <meta name="title" content="Corridor Game Online - Tactical Wall Maze &amp; Blockade Board Game" />
+    <meta name="description" content="Play the Corridor strategy board game online! Carve winding labyrinths with wooden sticks across pre-walled Haveli Gates &amp; 9×13 corridors against Master AI or friends." />
+    <meta name="keywords" content="Corridor game, corridor board game, corridor strategy game, wall maze game, blockade strategy game, Haveli Gates" />
+    <meta name="author" content="Sandeep Biswal G" />
+    <meta name="publisher" content="Desi Games · Sandeep Biswal G" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0d2118" />
+
+    <link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/corridor-game/" />
+    <link rel="alternate" hreflang="en" href="https://imsbg.github.io/Desi-Quoridor/corridor-game/" />
+    <link rel="alternate" hreflang="x-default" href="https://imsbg.github.io/Desi-Quoridor/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Desi Quoridor • Desi Games" />
+    <meta property="og:url" content="https://imsbg.github.io/Desi-Quoridor/corridor-game/" />
+    <meta property="og:title" content="Corridor Game Online - Tactical Wall Maze &amp; Blockade Board Game" />
+    <meta property="og:description" content="Play the Corridor strategy board game online! Carve winding labyrinths with wooden sticks across pre-walled Haveli Gates &amp; 9×13 corridors against Master AI or friends." />
+    <meta property="og:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+    <meta
+      property="og:image:alt"
+      content="Haveli Gates Corridor Court - stone starter walls already narrow the center, turning every stick into a major detour."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://imsbg.github.io/Desi-Quoridor/corridor-game/" />
+    <meta name="twitter:title" content="Corridor Game Online - Tactical Wall Maze &amp; Blockade Board Game" />
+    <meta name="twitter:description" content="Play the Corridor strategy board game online! Carve winding labyrinths with wooden sticks across pre-walled Haveli Gates &amp; 9×13 corridors against Master AI or friends." />
+    <meta name="twitter:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        background-color: #0e281d;
+        color: #f4efe6;
+        font-family: 'Google Sans', 'Noto Sans Oriya', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #gh-landing {
+        min-height: 100dvh;
+        background-color: #0f2d21;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(7, 22, 16, 0.52) 85%);
+        background-size: 32px 32px, 32px 32px, 100% 100%;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .gh-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .gh-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gh-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #f7f2e8;
+        min-width: 0;
+      }
+      .gh-brand-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .gh-nav-links {
+        display: none;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .gh-nav-links a {
+        color: #c4dbd0;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-nav-links a:hover {
+        color: #ffffff;
+      }
+      .gh-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .gh-lang-box {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 8px;
+        background: #0b1b14;
+        border: 1px solid #244536;
+      }
+      .gh-lang-btn {
+        border: 0;
+        background: transparent;
+        color: #b7cec0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .gh-lang-btn.is-active {
+        background: #f3ede2;
+        color: #11261c;
+      }
+      .gh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+      .gh-btn-nav {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+      .gh-btn-nav:hover,
+      .gh-btn-primary:hover {
+        background: #cc2b21;
+      }
+      .gh-hero {
+        background: rgba(11, 29, 21, 0.94);
+        border: 1px solid #244737;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+      .gh-kicker {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .gh-h1 {
+        margin: 10px 0 0;
+        font-size: 26px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-summary {
+        margin: 14px 0 0;
+        max-width: 760px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #c7ddd1;
+      }
+      .gh-hero-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .gh-btn-primary {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 15px;
+        padding: 12px 22px;
+        box-shadow: 0 6px 18px rgba(227, 52, 41, 0.35);
+      }
+      .gh-btn-secondary {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 14px;
+        padding: 12px 18px;
+      }
+      .gh-btn-secondary:hover {
+        background: #e5dccb;
+      }
+      .gh-btn-ghost {
+        background: #0a1912;
+        border: 1px solid #274b3a;
+        color: #cfe2d7;
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+      .gh-btn-ghost:hover {
+        background: #132d21;
+      }
+      .gh-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .gh-board-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gh-board-svg {
+        width: 100%;
+        max-width: 390px;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      }
+      .gh-caption {
+        margin: 10px 0 0;
+        max-width: 390px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #a8c4b4;
+      }
+      .gh-section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #fbbf24;
+      }
+      .gh-h2 {
+        margin: 6px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-sub {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #b8cfc2;
+        line-height: 1.55;
+      }
+      .gh-cards-2 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .gh-cards-3 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gh-card {
+        background: rgba(13, 33, 24, 0.95);
+        border: 1px solid #244636;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .gh-card-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fbbf24;
+        margin-right: 8px;
+      }
+      .gh-h3 {
+        margin: 0;
+        display: inline;
+        font-size: 16px;
+        font-weight: 700;
+        color: #f7f2e8;
+      }
+      .gh-card p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #bed5c8;
+      }
+      .gh-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fde68a;
+        text-decoration: none;
+      }
+      .gh-card-link:hover {
+        color: #ffffff;
+      }
+      .gh-crossbar {
+        background: rgba(11, 28, 20, 0.92);
+        border: 1px solid #224333;
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .gh-cross-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .gh-cross-links a,
+      .gh-mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #133023;
+        border: 1px solid #2c5944;
+        color: #e7f1eb;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-cross-links a:hover,
+      .gh-mode-pill:hover {
+        background: #1a402f;
+      }
+      .gh-mode-pill.is-current {
+        background: #f3ede2;
+        border-color: #f3ede2;
+        color: #11261c;
+        font-weight: 700;
+      }
+      .gh-sponsor {
+        position: sticky;
+        bottom: 8px;
+        z-index: 30;
+        background: rgba(11, 29, 21, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid #2c5442;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .gh-sponsor-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .gh-sponsor-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #2f5a46;
+        background: #163a2b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #f59e0b;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .gh-sponsor-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gh-sponsor-meta {
+        min-width: 0;
+      }
+      .gh-sponsor-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .gh-sponsor-desc {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #9cb8a8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .gh-sponsor-btn {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 8px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        #gh-landing {
+          padding: 24px 36px;
+        }
+        .gh-brand-title {
+          font-size: 20px;
+        }
+        .gh-hero {
+          padding: 34px 38px;
+        }
+        .gh-h1 {
+          font-size: 38px;
+        }
+        .gh-h2 {
+          font-size: 28px;
+        }
+        .gh-cards-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .gh-nav-links {
+          display: flex;
+        }
+        .gh-grid-2 {
+          grid-template-columns: 5fr 7fr;
+          gap: 36px;
+        }
+        .gh-cards-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gh-crossbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gh-landing">
+      <div class="gh-wrap">
+        <header class="gh-header">
+          <a class="gh-brand" href="../">
+            <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#112b20" stroke="#2f624d" stroke-width="2.5" />
+              <rect x="10" y="10" width="44" height="44" rx="7" fill="#f3ede2" />
+              <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1" />
+              <rect x="14" y="37.2" width="23" height="3.2" rx="1.6" fill="#e33429" />
+              <circle cx="32" cy="19" r="4.5" fill="#e33429" />
+              <circle cx="32" cy="45" r="4.5" fill="#1e5ef3" />
+            </svg>
+            <span class="gh-brand-title" data-i18n="brandName">Desi Quoridor</span>
+          </a>
+
+          <nav class="gh-nav-links" aria-label="Page sections">
+            <a href="https://imsbg.github.io/desigames/" data-i18n="desiGames">Desi Games</a>
+            <a href="#rules" data-i18n="navRules">Rules</a>
+            <a href="#arenas" data-i18n="navArenas">Modes</a>
+            <a href="#faq" data-i18n="navFaq">FAQ</a>
+          </nav>
+
+          <div class="gh-header-actions">
+            <div class="gh-lang-box" role="group" aria-label="Switch language">
+              <button type="button" class="gh-lang-btn is-active" data-gh-lang="en">EN</button>
+              <button type="button" class="gh-lang-btn" data-gh-lang="odia">ଓଡ଼ିଆ</button>
+            </div>
+            <a class="gh-btn gh-btn-nav" data-play-link href="https://desiquoridor.netlify.app/?level=haveli-gates">
+              <span data-i18n="playNav">Play</span>
+            </a>
+          </div>
+        </header>
+
+        <main style="display:flex;flex-direction:column;gap:30px;">
+          <article class="gh-hero">
+            <p class="gh-kicker" data-i18n="kicker">PRE-WALLED CORRIDOR LABYRINTHS • TACTICAL MAZE STRATEGY</p>
+            <h1 class="gh-h1" data-i18n="h1">Corridor Strategy Board Game - Build Mazes &amp; Outrun Rivals</h1>
+            <p class="gh-summary" data-i18n="summary">Step into pre-walled courtyards like Haveli Gates, Twin Bridges, and Gali Gauntlet 9×13! Turn open alleys into clever back-tracking corridors while keeping your own shortcut clear.</p>
+            <div class="gh-hero-cta">
+              <a class="gh-btn gh-btn-primary" data-play-link href="https://desiquoridor.netlify.app/?level=haveli-gates">
+                ▶ <span data-i18n="playBtn">Play Corridor Game</span>
+              </a>
+              <a class="gh-btn gh-btn-secondary" data-play-link href="https://desiquoridor.netlify.app/?level=haveli-gates">
+                <span data-i18n="secondaryBtn">Try Haveli Gates</span>
+              </a>
+              <a class="gh-btn gh-btn-ghost" href="../">
+                ← <span data-i18n="allHomeLabel">All 22 Boards Home</span>
+              </a>
+            </div>
+          </article>
+
+          <section id="rules" class="gh-grid-2">
+            <div class="gh-board-col">
+              <svg class="gh-board-svg" viewBox="0 0 360 360" role="img" aria-label="Haveli Gates 9x9 corridor wall maze board">
+    <rect x="0" y="0" width="360" height="360" rx="18" fill="#f3ede2" stroke="#cbbfa9" stroke-width="2" />
+    <rect x="18" y="18" width="324" height="324" rx="8" fill="#d9ceb8" />
+    <rect x="22" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="57" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="92" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="127" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="162" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="197" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="232" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="267" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="302" y="22" width="31" height="31" rx="4" fill="#dfe8f6" />
+    <rect x="22" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="57" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="92" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="127" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="162" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="197" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="232" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="57" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="92" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="127" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="162" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="197" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="232" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="267" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="302" y="267" width="31" height="31" rx="4" fill="#ebe2d0" />
+    <rect x="22" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="57" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="92" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="127" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="162" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="197" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="232" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="267" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <rect x="302" y="302" width="31" height="31" rx="4" fill="#f6e3e1" />
+    <g fill="#475569" stroke="#1e293b" stroke-width="1">
+      <rect x="92" y="88" width="66" height="4" rx="2" />
+             <rect x="197" y="88" width="66" height="4" rx="2" />
+             <rect x="92" y="263" width="66" height="4" rx="2" />
+             <rect x="197" y="263" width="66" height="4" rx="2" />
+             <rect x="88" y="127" width="4" height="101" rx="2" />
+             <rect x="263" y="127" width="4" height="101" rx="2" />
+    </g>
+    <circle cx="177.5" cy="72.5" r="11" fill="#e33429" stroke="#7f1d1d" stroke-width="2" />
+    <circle cx="177.5" cy="247.5" r="11" fill="#1e5ef3" stroke="#1e3a8a" stroke-width="2" />
+  </svg>
+              <p class="gh-caption" data-i18n="boardCaption">Haveli Gates Corridor Court - stone starter walls already narrow the center, turning every stick into a major detour.</p>
+            </div>
+
+            <div>
+              <div class="gh-section-label" data-i18n="navRules">Rules</div>
+              <h2 class="gh-h2" data-i18n="rulesHeading">Corridor Tactics &amp; Flow</h2>
+              <p class="gh-sub" data-i18n="rulesSubtitle">Master alley control and maze extensions in four steps.</p>
+              <div class="gh-cards-2">
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step0Num">01</span>
+                  <h3 class="gh-h3" data-i18n="step0Title">Read Pre-Placed Stone Gates</h3>
+                  <p data-i18n="step0Body">Unlike empty boards, corridor arenas begin with symmetric stone walls that create natural choke points and side bridges.</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step1Num">02</span>
+                  <h3 class="gh-h3" data-i18n="step1Title">Chain Sticks Off Stone Walls</h3>
+                  <p data-i18n="step1Body">Extend existing stone barriers with your own sticks to turn a 2-step detour into a 6-step U-turn around the map.</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step2Num">03</span>
+                  <h3 class="gh-h3" data-i18n="step2Title">Watch Self-Trap Vulnerability</h3>
+                  <p data-i18n="step2Body">Before stepping into a narrow hallway, check whether an opponent can drop one stick behind or ahead to lock you in.</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step3Num">04</span>
+                  <h3 class="gh-h3" data-i18n="step3Title">22 Arenas + Custom Mazes</h3>
+                  <p data-i18n="step3Body">Conquer all 22 corridor courts or design your own multi-gate labyrinths with the built-in 10×10 and 9×13 editor.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="arenas">
+            <div class="gh-section-label" data-i18n="navArenas">Modes</div>
+            <h2 class="gh-h2" data-i18n="highlightsHeading">Featured Corridor Courts</h2>
+            <p class="gh-sub" data-i18n="highlightsSubtitle">Balanced symmetric wall layouts built for deep strategic battles.</p>
+            <div class="gh-cards-3">
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl0Tag">L4 &amp; L10</div>
+                <h3 class="gh-h3" data-i18n="hl0Title">Haveli Gates &amp; Twin Bridges 9×13</h3>
+                <p data-i18n="hl0Body">Navigate double-arch stone gates or cross narrow river bridges where timing one stick decides the match.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=haveli-gates">
+                  <span data-i18n="hl0Cta">Play Haveli Gates</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl1Tag">L11 &amp; L18</div>
+                <h3 class="gh-h3" data-i18n="hl1Title">Zigzag Gali &amp; Gali Gauntlet</h3>
+                <p data-i18n="hl1Body">Deep 9×13 corridor mazes where Master bots hunt choke points and chain perpendicular barrier traps.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=haveli-gates">
+                  <span data-i18n="hl1Cta">Enter Gali Gauntlet</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl2Tag">JSON Mazes</div>
+                <h3 class="gh-h3" data-i18n="hl2Title">Save &amp; Share Custom Mazes</h3>
+                <p data-i18n="hl2Body">Save unlimited corridor maps locally on your device or share signed JSON board files with friends.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=haveli-gates">
+                  <span data-i18n="hl2Cta">Create Maze Board</span> →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq">
+            <h2 class="gh-h2" data-i18n="faqHeading">Corridor Game FAQ</h2>
+            <div class="gh-cards-2">
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq0Q">What makes Corridor Game different from basic Quoridor?</h3>
+                <p data-i18n="faq0A">In addition to open classic grids, you get pre-walled symmetric corridor courts like Haveli Gates, Twin Bridges, and Gali Gauntlet that test pure labyrinth strategy from move 1.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq1Q">Can sticks connect to pre-placed stone walls?</h3>
+                <p data-i18n="faq1A">Yes! Extending stone barriers without overlapping them is one of the strongest corridor tactics.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq2Q">Do bots get stuck repeating moves in tight corridors?</h3>
+                <p data-i18n="faq2A">No - Smart and Master bots include anti-oscillation penalties so they break loops cleanly and keep matches moving.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq3Q">Is Corridor Game playable on mobile phones?</h3>
+                <p data-i18n="faq3A">Yes, boards scale cleanly to portrait screens with touch-friendly horizontal and vertical stick staging.</p>
+              </div>
+            </div>
+          </section>
+
+          <nav class="gh-crossbar" aria-label="Game Editions Directory">
+            <div>
+              <div class="gh-section-label" data-i18n="moreModesLabel">More Ways to Play &amp; Game Editions</div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="../" class="gh-mode-pill" data-i18n="allHomeLabel">All 22 Boards Home</a>
+              <a href="../wall-rush/" class="gh-mode-pill" data-mode-slug="wall-rush">Wall Rush</a>
+              <a href="../quoridor-online/" class="gh-mode-pill" data-mode-slug="quoridor-online">Quoridor Online</a>
+              <a href="../quoridor-game/" class="gh-mode-pill" data-mode-slug="quoridor-game">Quoridor Game</a>
+              <a href="../corridor-game/" class="gh-mode-pill is-current" data-mode-slug="corridor-game">Corridor Game</a>
+              <a href="../wall-chess/" class="gh-mode-pill" data-mode-slug="wall-chess">Wall Chess</a>
+              <a href="../4-player-quoridor/" class="gh-mode-pill" data-mode-slug="4-player-quoridor">4-Player Quoridor</a>
+              <a href="../center-crown/" class="gh-mode-pill" data-mode-slug="center-crown">Center Crown</a>
+              <a href="../odia-quoridor/" class="gh-mode-pill" data-mode-slug="odia-quoridor">Odia Quoridor</a>
+            </div>
+          </nav>
+
+          <div class="gh-crossbar">
+            <div>
+              <div class="gh-section-label" data-i18n="popularLabel">Other Popular Desi Games</div>
+              <div style="font-size: 12px; color: #9cb8a8; margin-top: 4px" data-i18n="footerNote">
+                Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection
+              </div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="https://imsbg.github.io/desigames/" target="_blank" rel="noopener noreferrer">Desi Games ↗</a>
+              <a href="https://imsbg.github.io/bagha-chheli/" target="_blank" rel="noopener noreferrer">Bagha Chheli ↗</a>
+              <a href="https://imsbg.github.io/Chhaki-Suna/" target="_blank" rel="noopener noreferrer">Chhaki Suna ↗</a>
+              <a href="https://desibingo.netlify.app/" target="_blank" rel="noopener noreferrer">DesiBingo ↗</a>
+            </div>
+          </div>
+        </main>
+
+        <aside class="gh-sponsor" aria-label="Sponsored Application">
+          <div class="gh-sponsor-left">
+            <div class="gh-sponsor-logo">
+              <img
+                src="https://imsbg.github.io/odiabhasa/images/app.png"
+                alt="Odia Bhasa App"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentNode.textContent='ଓ';"
+              />
+            </div>
+            <div class="gh-sponsor-meta">
+              <div class="gh-sponsor-top">
+                <span style="color: #fbbf24; font-weight: 700" data-i18n="spBadge">Sponsored</span>
+                <span style="color: #4a6f5d">·</span>
+                <strong style="color: #f7f2e8">Odia Bhasa App</strong>
+              </div>
+              <p class="gh-sponsor-desc" data-i18n="spDesc">
+                Learn &amp; Read Odia effortlessly - Free Android App by Sandeep Biswal G
+              </p>
+            </div>
+          </div>
+          <a
+            class="gh-sponsor-btn"
+            href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="spCta"
+          >
+            Download Now
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var COPY = {"en":{"navLabel":"Corridor Game","title":"Corridor Game Online - Tactical Wall Maze & Blockade Board Game","description":"Play the Corridor strategy board game online! Carve winding labyrinths with wooden sticks across pre-walled Haveli Gates & 9×13 corridors against Master AI or friends.","keywords":"Corridor game, corridor board game, corridor strategy game, wall maze game, blockade strategy game, Haveli Gates","kicker":"PRE-WALLED CORRIDOR LABYRINTHS • TACTICAL MAZE STRATEGY","h1":"Corridor Strategy Board Game - Build Mazes & Outrun Rivals","summary":"Step into pre-walled courtyards like Haveli Gates, Twin Bridges, and Gali Gauntlet 9×13! Turn open alleys into clever back-tracking corridors while keeping your own shortcut clear.","playBtn":"Play Corridor Game","secondaryBtn":"Try Haveli Gates","boardCaption":"Haveli Gates Corridor Court - stone starter walls already narrow the center, turning every stick into a major detour.","rulesHeading":"Corridor Tactics & Flow","rulesSubtitle":"Master alley control and maze extensions in four steps.","steps":[{"num":"01","title":"Read Pre-Placed Stone Gates","body":"Unlike empty boards, corridor arenas begin with symmetric stone walls that create natural choke points and side bridges."},{"num":"02","title":"Chain Sticks Off Stone Walls","body":"Extend existing stone barriers with your own sticks to turn a 2-step detour into a 6-step U-turn around the map."},{"num":"03","title":"Watch Self-Trap Vulnerability","body":"Before stepping into a narrow hallway, check whether an opponent can drop one stick behind or ahead to lock you in."},{"num":"04","title":"22 Arenas + Custom Mazes","body":"Conquer all 22 corridor courts or design your own multi-gate labyrinths with the built-in 10×10 and 9×13 editor."}],"highlightsHeading":"Featured Corridor Courts","highlightsSubtitle":"Balanced symmetric wall layouts built for deep strategic battles.","highlights":[{"tag":"L4 & L10","title":"Haveli Gates & Twin Bridges 9×13","body":"Navigate double-arch stone gates or cross narrow river bridges where timing one stick decides the match.","cta":"Play Haveli Gates"},{"tag":"L11 & L18","title":"Zigzag Gali & Gali Gauntlet","body":"Deep 9×13 corridor mazes where Master bots hunt choke points and chain perpendicular barrier traps.","cta":"Enter Gali Gauntlet"},{"tag":"JSON Mazes","title":"Save & Share Custom Mazes","body":"Save unlimited corridor maps locally on your device or share signed JSON board files with friends.","cta":"Create Maze Board"}],"faqHeading":"Corridor Game FAQ","faqs":[{"q":"What makes Corridor Game different from basic Quoridor?","a":"In addition to open classic grids, you get pre-walled symmetric corridor courts like Haveli Gates, Twin Bridges, and Gali Gauntlet that test pure labyrinth strategy from move 1."},{"q":"Can sticks connect to pre-placed stone walls?","a":"Yes! Extending stone barriers without overlapping them is one of the strongest corridor tactics."},{"q":"Do bots get stuck repeating moves in tight corridors?","a":"No - Smart and Master bots include anti-oscillation penalties so they break loops cleanly and keep matches moving."},{"q":"Is Corridor Game playable on mobile phones?","a":"Yes, boards scale cleanly to portrait screens with touch-friendly horizontal and vertical stick staging."}],"brandName":"Desi Quoridor","desiGames":"Desi Games","navRules":"Rules","navArenas":"Modes","navFaq":"FAQ","playNav":"Play","onlineRoom":"Try Haveli Gates","moreModesLabel":"More Ways to Play & Game Editions","popularLabel":"Other Popular Desi Games","footerNote":"Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection","spBadge":"Sponsored","spDesc":"Learn & Read Odia effortlessly - Free Android App by Sandeep Biswal G","spCta":"Download Now","allHomeLabel":"All 22 Boards Home"},"odia":{"navLabel":"ଗଳି ରଣନୀତି","title":"ଗଳି ରଣନୀତି (Corridor Game) - କାଠି ମେଜ୍ ଓ ଅବରୋଧ ବୋର୍ଡ ଖେଳ","description":"ହବେଲି ଫାଟକ, ଯମଜ ସେତୁ ଓ ଗଳି ଦୁର୍ଗ ୯×୧୩ ଭଳି ଗଳି ମେଜ୍‌ରେ କାଠି ରଖି ବିପକ୍ଷଙ୍କୁ ମାତ୍ ଦିଅନ୍ତୁ ।","keywords":"Corridor game Odia, ଗଳି ରଣନୀତି ଖେଳ, ହବେଲି ଫାଟକ, ବୋର୍ଡ ଗେମ୍","kicker":"ପୂର୍ବ-ନିର୍ମିତ ପଥର ଗଳି ଓ କାଠି ମେଜ୍ • ରଣନୀତି ବୋର୍ଡ ଗେମ୍","h1":"ଗଳି ରଣନୀତି ବୋର୍ଡ ଖେଳ - ପଥର ଗଳି ଓ କାଠି ଅବରୋଧ","summary":"ହବେଲି ଫାଟକ, ଯମଜ ସେତୁ ଓ ବାଙ୍କ ଗଳି ୯×୧୩ ଭଳି ବୋର୍ଡରେ ପଥର ଗଳିକୁ ବଢ଼ାଇ ବିପକ୍ଷଙ୍କ ବାଟ ଲମ୍ବା କରନ୍ତୁ ।","playBtn":"ଗଳି ଖେଳ ଖେଳନ୍ତୁ","secondaryBtn":"ହବେଲି ଫାଟକ ଖୋଲନ୍ତୁ","boardCaption":"ହବେଲି ଫାଟକ ବୋର୍ଡ - ପ୍ରାରମ୍ଭରୁ ଥିବା ପଥର କାଠି ଖେଳକୁ ଅଧିକ ରୋମାଞ୍ଚକର କରେ ।","rulesHeading":"ଗଳି ରଣନୀତି ଖେଳିବା ଉପାୟ","rulesSubtitle":"୪ଟି ସହଜ କୌଶଳରେ ଗଳି ମେଜ୍ ଜିତନ୍ତୁ ।","steps":[{"num":"୦୧","title":"ପଥର ଫାଟକ ଦେଖି ଖେଳନ୍ତୁ","body":"ପୂର୍ବରୁ ଥିବା ସମାନ ପଥର କାଠିଗୁଡ଼ିକ ମଝି ରାସ୍ତାକୁ ସରୁ କରିଥାଏ ।"},{"num":"୦୨","title":"ପଥର କାଠି ସହ ନିଜ କାଠି ଯୋଡ଼ନ୍ତୁ","body":"ପଥର କାଠି ପାଖରେ ନିଜ କାଠି ଲଗାଇ ବିପକ୍ଷଙ୍କ ରାସ୍ତା ୪–୬ ଘର ବଢ଼ାଇ ପାରିବେ ।"},{"num":"୦୩","title":"ନିଜ ସୁରକ୍ଷିତ ରାସ୍ତା ରଖନ୍ତୁ","body":"ସରୁ ଗଳିରେ ପଶିବା ପୂର୍ବରୁ ପଛରେ ବା ଆଗରେ ଅଟକି ନ ଯିବାକୁ ଧ୍ୟାନ ଦିଅନ୍ତୁ ।"},{"num":"୦୪","title":"୨୨ଟି ଅଖାଡ଼ା ଓ ନିଜସ୍ୱ ମେଜ୍","body":"ସବୁ ଗଳି ବୋର୍ଡ ଖେଳନ୍ତୁ କିମ୍ବା ୧୦×୧୦ ଓ ୯×୧୩ ରେ ନିଜସ୍ୱ ମେଜ୍ ଗଢ଼ନ୍ତୁ ।"}],"highlightsHeading":"ପ୍ରମୁଖ ଗଳି ଅଖାଡ଼ା","highlightsSubtitle":"ଗଭୀର ରଣନୀତି ପାଇଁ ସନ୍ତୁଳିତ ବୋର୍ଡ ।","highlights":[{"tag":"L୪ ଓ L୧୦","title":"ହବେଲି ଫାଟକ ଓ ଯମଜ ସେତୁ","body":"ଦୁଇ ପାର୍ଶ୍ୱର ପଥର ଫାଟକ ଓ ସେତୁ ପାର କରି ବିପରୀତ ପାର୍ଶ୍ୱରେ ପହଞ୍ଚନ୍ତୁ ।","cta":"ହବେଲି ଫାଟକ ଖେଳନ୍ତୁ"},{"tag":"L୧୧ ଓ L୧୮","title":"ବାଙ୍କ ଗଳି ଓ ଗଳି ଦୁର୍ଗ","body":"୯×୧୩ ଲମ୍ବା ଗଳି ମେଜ୍‌ରେ ମାଷ୍ଟର ବଟ୍ ସହ କଡ଼ା ମୁକାବିଲା ।","cta":"ଗଳି ଦୁର୍ଗ ଖୋଲନ୍ତୁ"},{"tag":"JSON ମେଜ୍","title":"ନିଜସ୍ୱ ଗଳି ବୋର୍ଡ ସେଭ୍ କରନ୍ତୁ","body":"ଡିଭାଇସ୍‌ରେ ଅନେକ ବୋର୍ଡ ସେଭ୍ କରନ୍ତୁ ଓ ସାଙ୍ଗମାନଙ୍କୁ ପଠାନ୍ତୁ ।","cta":"ବୋର୍ଡ ବନାନ୍ତୁ"}],"faqHeading":"ଗଳି ଖେଳ ପ୍ରଶ୍ନୋତ୍ତର","faqs":[{"q":"ଗଳି ରଣନୀତି ବୋର୍ଡର ବିଶେଷତ୍ୱ କ’ଣ?","a":"ଏଥିରେ ପ୍ରଥମ ଚାଲ୍‌ରୁ ହିଁ ସମାନ ପଥର ଫାଟକ ଓ ସେତୁ ରହିଥାଏ ।"},{"q":"ପଥର କାଠି ପାଖରେ ନିଜ କାଠି ରଖିହେବ କି?","a":"ହଁ, ଓଭରଲାପ୍ ନ କରି ପଥର କାଠି ସହ ଯୋଡ଼ି ଲମ୍ବା ବାଧା ବନାଇ ପାରିବେ ।"},{"q":"ସରୁ ଗଳିରେ ବଟ୍ ଅଟକି ଯାଏ କି?","a":"ନାହିଁ, ବଟ୍‌ଗୁଡ଼ିକ ବାରମ୍ବାର ଗୋଟିଏ ଘରେ ନ ବୁଲି ଆଗକୁ ବଢ଼ନ୍ତି ।"},{"q":"ମୋବାଇଲ୍‌ରେ ଖେଳିବାକୁ ସହଜ କି?","a":"ହଁ, ସ୍କ୍ରିନ୍ ଅନୁସାରେ ବୋର୍ଡ ଆପେ ସେଟ୍ ହୁଏ ।"}],"brandName":"ଦେଶୀ କ୍ୱୋରିଡୋର","desiGames":"ଦେଶୀ ଗେମ୍ସ","navRules":"ନିୟମ","navArenas":"ମୋଡ୍","navFaq":"ପ୍ରଶ୍ନୋତ୍ତର","playNav":"ଖେଳନ୍ତୁ","onlineRoom":"ହବେଲି ଫାଟକ ଖୋଲନ୍ତୁ","moreModesLabel":"ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା","popularLabel":"ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ","footerNote":"ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ","spBadge":"ପ୍ରାୟୋଜିତ","spDesc":"ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ - Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍","spCta":"ଡାଉନଲୋଡ୍ କରନ୍ତୁ","allHomeLabel":"ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍"}};
+        var MODE_LABELS = {"en":{"wall-rush":"Wall Rush","quoridor-online":"Quoridor Online","quoridor-game":"Quoridor Game","corridor-game":"Corridor Game","wall-chess":"Wall Chess","4-player-quoridor":"4-Player Quoridor","center-crown":"Center Crown","odia-quoridor":"Odia Quoridor"},"odia":{"wall-rush":"ୱାଲ୍‌ରସ୍","quoridor-online":"କ୍ୱୋରିଡୋର ଅନଲାଇନ୍","quoridor-game":"କ୍ୱୋରିଡୋର ଗେମ୍","corridor-game":"ଗଳି ରଣନୀତି","wall-chess":"ୱାଲ୍ ଚେସ୍","4-player-quoridor":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର","center-crown":"ମଝି ରାଜମୁକୁଟ","odia-quoridor":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର"}};
+        var PLAY_URLS = {
+          en: "https://desiquoridor.netlify.app/?level=haveli-gates",
+          odia: "https://desiquoridor.netlify.app/odia?level=haveli-gates"
+        };
+
+        function flattenDict(lang) {
+          var src = COPY[lang] || COPY.en;
+          var flat = {
+            brandName: src.brandName,
+            desiGames: src.desiGames,
+            navRules: src.navRules,
+            navArenas: src.navArenas,
+            navFaq: src.navFaq,
+            playNav: src.playNav,
+            kicker: src.kicker,
+            h1: src.h1,
+            summary: src.summary,
+            playBtn: src.playBtn,
+            secondaryBtn: src.secondaryBtn,
+            boardCaption: src.boardCaption,
+            rulesHeading: src.rulesHeading,
+            rulesSubtitle: src.rulesSubtitle,
+            highlightsHeading: src.highlightsHeading,
+            highlightsSubtitle: src.highlightsSubtitle,
+            faqHeading: src.faqHeading,
+            moreModesLabel: src.moreModesLabel,
+            popularLabel: src.popularLabel,
+            footerNote: src.footerNote,
+            spBadge: src.spBadge,
+            spDesc: src.spDesc,
+            spCta: src.spCta,
+            allHomeLabel: src.allHomeLabel
+          };
+          src.steps.forEach(function (st, idx) {
+            flat['step' + idx + 'Num'] = st.num;
+            flat['step' + idx + 'Title'] = st.title;
+            flat['step' + idx + 'Body'] = st.body;
+          });
+          src.highlights.forEach(function (hl, idx) {
+            flat['hl' + idx + 'Tag'] = hl.tag;
+            flat['hl' + idx + 'Title'] = hl.title;
+            flat['hl' + idx + 'Body'] = hl.body;
+            flat['hl' + idx + 'Cta'] = hl.cta;
+          });
+          src.faqs.forEach(function (fq, idx) {
+            flat['faq' + idx + 'Q'] = fq.q;
+            flat['faq' + idx + 'A'] = fq.a;
+          });
+          return { title: src.title, flat: flat };
+        }
+
+        function applyLang(lang) {
+          var res = flattenDict(lang);
+          document.documentElement.lang = lang === 'odia' ? 'or' : 'en';
+          document.title = res.title;
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-i18n');
+            if (res.flat[key]) nodes[i].textContent = res.flat[key];
+          }
+          var modeLabels = MODE_LABELS[lang] || MODE_LABELS.en;
+          var pills = document.querySelectorAll('[data-mode-slug]');
+          for (var m = 0; m < pills.length; m++) {
+            var slug = pills[m].getAttribute('data-mode-slug');
+            if (modeLabels[slug]) pills[m].textContent = modeLabels[slug];
+          }
+          var playHref = PLAY_URLS[lang] || PLAY_URLS.en;
+          var links = document.querySelectorAll('[data-play-link]');
+          for (var l = 0; l < links.length; l++) {
+            links[l].setAttribute('href', playHref);
+          }
+          var btns = document.querySelectorAll('[data-gh-lang]');
+          for (var b = 0; b < btns.length; b++) {
+            btns[b].classList.toggle('is-active', btns[b].getAttribute('data-gh-lang') === lang);
+          }
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').toLowerCase();
+        if (qLang === 'or' || qLang === 'od' || qLang === 'odia') {
+          applyLang('odia');
+        } else if (qLang === 'en' || qLang === 'english') {
+          applyLang('en');
+        }
+
+        var btns = document.querySelectorAll('[data-gh-lang]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var next = this.getAttribute('data-gh-lang');
+            applyLang(next);
+            try {
+              var url = new URL(window.location.href);
+              if (next === 'odia') url.searchParams.set('lang', 'or');
+              else url.searchParams.delete('lang');
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

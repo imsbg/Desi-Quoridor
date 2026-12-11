@@ -133,7 +133,7 @@ test('wall validation rejects overlapping, crossing, and path-sealing walls', ()
   // Perpendicular crossing
   assert.equal(validateWallPlacement(state, 'south', { r: 4, c: 4, orientation: 'V' }).valid, false);
 
-  // Build a box trapping north at (0,4): left V at (0,3), right V at (0,4), wait — enclose (0,4)-(0,5)
+  // Build a box trapping north at (0,4): left V at (0,3), right V at (0,4), wait - enclose (0,4)-(0,5)
   const trapState = createMatchState('classic-bazaar', 2);
   trapState.players[1].pos = { r: 0, c: 0 };
   trapState.walls.push({ r: 0, c: 0, orientation: 'V', owner: 'south' });
@@ -1142,7 +1142,7 @@ test('Master bot consistently defeats Smart bot as both P1 and P2 across board t
   }
 });
 
-test('all 8 SEO GitHub Pages landing pages exist, point Play buttons to Netlify, list in sitemap, and exclude schema data', async () => {
+test('all 8 SEO GitHub Pages landing pages exist in public and root, point Play buttons to Netlify, list in sitemap, exclude schema data, and have no em dashes', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const expectedSlugs = [
@@ -1156,14 +1156,32 @@ test('all 8 SEO GitHub Pages landing pages exist, point Play buttons to Netlify,
     'odia-quoridor',
   ];
 
-  const sitemap = fs.readFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), 'utf8');
-  assert.ok(sitemap.includes('https://imsbg.github.io/Desi-Quoridor/</loc>'));
-  assert.ok(sitemap.includes('https://imsbg.github.io/Desi-Quoridor/odia</loc>'));
+  const sitemapPublic = fs.readFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), 'utf8');
+  const sitemapRoot = fs.readFileSync(path.join(process.cwd(), 'sitemap.xml'), 'utf8');
+  assert.equal(sitemapRoot, sitemapPublic);
+  assert.ok(sitemapPublic.includes('https://imsbg.github.io/Desi-Quoridor/</loc>'));
+  assert.ok(sitemapPublic.includes('https://imsbg.github.io/Desi-Quoridor/odia</loc>'));
+  assert.equal(fs.existsSync(path.join(process.cwd(), '.nojekyll')), true);
+  assert.equal(fs.existsSync(path.join(process.cwd(), '404.html')), true);
+  assert.equal(fs.existsSync(path.join(process.cwd(), 'robots.txt')), true);
+
+  for (const checkPath of [
+    path.join(process.cwd(), 'index.html'),
+    path.join(process.cwd(), 'src', 'i18n', 'en.ts'),
+    path.join(process.cwd(), 'src', 'i18n', 'odia.ts'),
+    path.join(process.cwd(), 'src', 'game', 'levels.ts'),
+  ]) {
+    const content = fs.readFileSync(checkPath, 'utf8');
+    assert.equal(content.includes('\u2014'), false, `Found em dash in ${checkPath}`);
+  }
 
   for (const slug of expectedSlugs) {
-    const filePath = path.join(process.cwd(), 'public', slug, 'index.html');
-    assert.equal(fs.existsSync(filePath), true, `Missing static SEO page: ${filePath}`);
-    const html = fs.readFileSync(filePath, 'utf8');
+    const pubFile = path.join(process.cwd(), 'public', slug, 'index.html');
+    const rootFile = path.join(process.cwd(), slug, 'index.html');
+    assert.equal(fs.existsSync(pubFile), true, `Missing static SEO page: ${pubFile}`);
+    assert.equal(fs.existsSync(rootFile), true, `Missing root GitHub Pages SEO page: ${rootFile}`);
+    const html = fs.readFileSync(pubFile, 'utf8');
+    assert.equal(fs.readFileSync(rootFile, 'utf8'), html);
 
     assert.ok(
       html.includes(`<link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/${slug}/" />`),
@@ -1179,8 +1197,9 @@ test('all 8 SEO GitHub Pages landing pages exist, point Play buttons to Netlify,
       `Found forbidden schema data on ${slug}`
     );
     assert.equal(/\bfair\b/i.test(html), false, `Found confusing 'fair' wording on ${slug}`);
+    assert.equal(html.includes('\u2014'), false, `Found em dash in ${slug}`);
     assert.ok(
-      sitemap.includes(`https://imsbg.github.io/Desi-Quoridor/${slug}/</loc>`),
+      sitemapPublic.includes(`https://imsbg.github.io/Desi-Quoridor/${slug}/</loc>`),
       `Missing sitemap entry for ${slug}`
     );
   }

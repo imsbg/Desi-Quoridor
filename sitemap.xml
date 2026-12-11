@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imsbg.github.io/Desi-Quoridor/" />
+    <xhtml:link rel="alternate" hreflang="or" href="https://imsbg.github.io/Desi-Quoridor/odia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imsbg.github.io/Desi-Quoridor/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/odia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imsbg.github.io/Desi-Quoridor/" />
+    <xhtml:link rel="alternate" hreflang="or" href="https://imsbg.github.io/Desi-Quoridor/odia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imsbg.github.io/Desi-Quoridor/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/wall-rush/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/quoridor-online/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/quoridor-game/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/corridor-game/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/wall-chess/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/4-player-quoridor/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/center-crown/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://imsbg.github.io/Desi-Quoridor/odia-quoridor/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

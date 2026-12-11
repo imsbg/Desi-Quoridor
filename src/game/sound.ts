@@ -1,4 +1,4 @@
-// Procedural Web Audio API sound synthesizer — zero external audio files required
+// Procedural Web Audio API sound synthesizer - zero external audio files required
 
 class SoundEngine {
   private ctx: AudioContext | null = null;

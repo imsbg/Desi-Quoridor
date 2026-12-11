@@ -353,15 +353,24 @@ export function HomeScreen({
               {lang === 'odia' ? 'ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା' : 'More Ways to Play & Game Editions'}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {SEO_EDITION_LINKS.map((ed) => (
-                <a
-                  key={ed.slug}
-                  href={`${import.meta.env.BASE_URL}${ed.slug}/`}
-                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#133023] hover:bg-[#1a402f] border border-[#2c5944] text-xs font-semibold text-[#e7f1eb] transition-colors whitespace-nowrap"
-                >
-                  {lang === 'odia' ? ed.odia : ed.en}
-                </a>
-              ))}
+              {SEO_EDITION_LINKS.map((ed) => {
+                const isGhHost =
+                  typeof window !== 'undefined' &&
+                  (window.location.hostname.endsWith('.github.io') ||
+                    window.location.pathname.startsWith('/Desi-Quoridor'));
+                const editionHref = isGhHost
+                  ? `https://imsbg.github.io/Desi-Quoridor/${ed.slug}/`
+                  : `${import.meta.env.BASE_URL}${ed.slug}/`;
+                return (
+                  <a
+                    key={ed.slug}
+                    href={editionHref}
+                    className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#133023] hover:bg-[#1a402f] border border-[#2c5944] text-xs font-semibold text-[#e7f1eb] transition-colors whitespace-nowrap"
+                  >
+                    {lang === 'odia' ? ed.odia : ed.en}
+                  </a>
+                );
+              })}
             </div>
           </nav>
 
