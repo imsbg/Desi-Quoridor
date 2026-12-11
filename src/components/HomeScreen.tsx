@@ -31,6 +31,17 @@ const POPULAR_DESI_GAMES = [
   { name: 'DesiBingo', url: 'https://desibingo.netlify.app/' },
 ];
 
+const SEO_EDITION_LINKS = [
+  { slug: 'wall-rush', en: 'Wall Rush', odia: 'ୱାଲ୍‌ରସ୍' },
+  { slug: 'quoridor-online', en: 'Quoridor Online', odia: 'କ୍ୱୋରିଡୋର ଅନଲାଇନ୍' },
+  { slug: 'quoridor-game', en: 'Quoridor Game', odia: 'କ୍ୱୋରିଡୋର ଗେମ୍' },
+  { slug: 'corridor-game', en: 'Corridor Game', odia: 'ଗଳି ରଣନୀତି' },
+  { slug: 'wall-chess', en: 'Wall Chess', odia: 'ୱାଲ୍ ଚେସ୍' },
+  { slug: '4-player-quoridor', en: '4-Player Quoridor', odia: '୪-ଖେଳାଳି କ୍ୱୋରିଡୋର' },
+  { slug: 'center-crown', en: 'Center Crown', odia: 'ମଝି ରାଜମୁକୁଟ' },
+  { slug: 'odia-quoridor', en: 'Odia Quoridor', odia: 'ଓଡ଼ିଆ କ୍ୱୋରିଡୋର' },
+];
+
 export function HomeScreen({
   onOpenSetup,
   onQuickPlay,
@@ -99,6 +110,7 @@ export function HomeScreen({
         >
           <a
             href={DESI_GAMES_HOME_URL}
+            data-testid="desi-games-nav-btn"
             className="inline-flex items-center gap-1 hover:text-white transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#fbbf24]" aria-hidden="true" />
@@ -209,6 +221,7 @@ export function HomeScreen({
 
               <a
                 href={DESI_GAMES_HOME_URL}
+                data-testid="desi-games-home-btn"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-3 min-h-[46px] rounded-lg border border-[#274b3a] bg-[#0a1912] hover:bg-[#132d21] text-sm font-semibold text-[#cfe2d7] transition-colors whitespace-nowrap"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-[#fbbf24]" aria-hidden="true" />
@@ -331,6 +344,26 @@ export function HomeScreen({
               ))}
             </div>
           </div>
+
+          <nav
+            aria-label={lang === 'odia' ? 'ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା' : 'Game Editions Directory'}
+            className="rounded-xl bg-[#0b1c14]/90 border border-[#224333] px-4 py-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+          >
+            <div className="text-xs font-bold uppercase tracking-wider text-[#fbbf24] shrink-0">
+              {lang === 'odia' ? 'ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା' : 'More Ways to Play & Game Editions'}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {SEO_EDITION_LINKS.map((ed) => (
+                <a
+                  key={ed.slug}
+                  href={`${import.meta.env.BASE_URL}${ed.slug}/`}
+                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#133023] hover:bg-[#1a402f] border border-[#2c5944] text-xs font-semibold text-[#e7f1eb] transition-colors whitespace-nowrap"
+                >
+                  {lang === 'odia' ? ed.odia : ed.en}
+                </a>
+              ))}
+            </div>
+          </nav>
 
           <div className="rounded-xl bg-[#0b1c14]/90 border border-[#224333] px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">

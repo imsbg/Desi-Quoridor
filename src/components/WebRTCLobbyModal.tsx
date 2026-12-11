@@ -16,7 +16,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { SavedCustomBoard, makeCustomSelectionId } from '../game/customBoards';
-import { getActiveSides } from '../game/engine';
+import { getActiveSides, getBoardDimensions } from '../game/engine';
 import { LEVELS, getLevelById } from '../game/levels';
 import { LiveMatchListing } from '../game/liveLobby';
 import {
@@ -145,6 +145,8 @@ export function WebRTCLobbyModal({
   const shortGoal = (mode: string): string => {
     if (mode === 'crown') return t.goal.crown;
     if (mode === 'crown_then_opposite') return t.goal.crownThenOpposite;
+    if (mode === 'corner') return t.goal.corner;
+    if (mode === 'bottom_to_top') return t.goal.bottomToTop;
     return t.goal.opposite;
   };
 
@@ -444,13 +446,14 @@ export function WebRTCLobbyModal({
                     </div>
 
                     <div
-                      className="grid grid-cols-2 sm:grid-cols-3 gap-2"
+                      className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[215px] overflow-y-auto pr-0.5"
                       role="radiogroup"
                       aria-label={t.online.chooseOneBoard}
                     >
                       {LEVELS.map((lvl) => {
                         const selected = lvl.id === selectedLevelId;
                         const loc = t.levels[lvl.id];
+                        const dims = getBoardDimensions(lvl);
                         return (
                           <button
                             key={lvl.id}
@@ -468,7 +471,7 @@ export function WebRTCLobbyModal({
                               <span className="text-[11px] font-mono-num font-bold opacity-80">
                                 L{formatNum(lvl.index, lang)}
                               </span>
-                              {lvl.goalMode !== 'opposite' && (
+                              {(lvl.goalMode === 'crown' || lvl.goalMode === 'crown_then_opposite') && (
                                 <Crown
                                   className={`w-3 h-3 ${selected ? 'text-[#b45309]' : 'text-[#fbbf24]'}`}
                                   aria-hidden="true"
@@ -483,7 +486,7 @@ export function WebRTCLobbyModal({
                                 selected ? 'text-[#395547]' : 'text-[#8cab9a]'
                               }`}
                             >
-                              {shortGoal(lvl.goalMode)} · {formatNum(`${lvl.boardSize}×${lvl.boardSize}`, lang)}
+                              {shortGoal(lvl.goalMode)} · {formatNum(`${dims.cols}×${dims.rows}`, lang)}
                             </div>
                           </button>
                         );
@@ -493,6 +496,7 @@ export function WebRTCLobbyModal({
                         (cb) => {
                           const cbSelId = cb.id ? makeCustomSelectionId(cb.id) : 'custom-board';
                           const isSelected = selectedLevelId === cbSelId;
+                          const dims = getBoardDimensions(cb);
                           return (
                             <button
                               key={cbSelId}
@@ -523,7 +527,7 @@ export function WebRTCLobbyModal({
                                   isSelected ? 'text-[#395547]' : 'text-[#8cab9a]'
                                 }`}
                               >
-                                {shortGoal(cb.goalMode)} · {formatNum(`${cb.boardSize}×${cb.boardSize}`, lang)} ·{' '}
+                                {shortGoal(cb.goalMode)} · {formatNum(`${dims.cols}×${dims.rows}`, lang)} ·{' '}
                                 {formatNum(cb.presetWalls.length, lang)} {t.sticks.sticksShort}
                               </div>
                             </button>

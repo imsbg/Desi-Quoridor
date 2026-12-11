@@ -13,6 +13,32 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'serve-public-subpages-dev',
+        apply: 'serve',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const rawUrl = req.url || '/';
+            const pathname = rawUrl.split('?')[0] || '/';
+            const stripped = pathname.startsWith('/Desi-Quoridor/')
+              ? pathname.slice('/Desi-Quoridor'.length)
+              : pathname;
+            const trimmed = stripped.replace(/^\/+|\/+$/g, '');
+            if (!trimmed || trimmed.includes('..') || trimmed.includes('.')) {
+              next();
+              return;
+            }
+            const candidate = path.resolve(__dirname, 'public', trimmed, 'index.html');
+            if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.end(fs.readFileSync(candidate, 'utf-8'));
+              return;
+            }
+            next();
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

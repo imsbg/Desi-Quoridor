@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Compass,
   Crown,
+  Flag,
   Sparkles,
   Trash2,
   Wifi,
@@ -14,6 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import {
+  getBoardDimensions,
   getStartCoord,
   getTileGoalVisual,
   isCenterCrownCoord,
@@ -38,12 +41,13 @@ import {
   redoWallHistory,
   undoWallHistory,
 } from '../game/customBoardHistory';
-import { sym4 } from '../game/levels';
+import { sym4, symLR, symRect } from '../game/levels';
 import {
   CustomBoardConfig,
   GoalMode,
   Orientation,
   PlayerSide,
+  SpawnMode,
   Wall,
 } from '../game/types';
 import { useI18n } from '../i18n';
@@ -61,7 +65,39 @@ export interface CustomBoardModalProps {
   onClose: () => void;
 }
 
+type BoardPresetSizeKey = '10x10' | '9x13' | '9x9' | '7x7';
+
+const SIZE_PRESETS: Array<{
+  key: BoardPresetSizeKey;
+  boardSize: 7 | 9 | 10;
+  boardCols: number;
+  boardRows: number;
+}> = [
+  { key: '9x13', boardSize: 9, boardCols: 9, boardRows: 13 },
+  { key: '10x10', boardSize: 10, boardCols: 10, boardRows: 10 },
+  { key: '9x9', boardSize: 9, boardCols: 9, boardRows: 9 },
+  { key: '7x7', boardSize: 7, boardCols: 7, boardRows: 7 },
+];
+
 const ALL_FOUR_SIDES_SET = new Set<PlayerSide>(['south', 'west', 'north', 'east']);
+
+function buildGrooveTracks(count: number): string {
+  const tracks: string[] = [];
+  for (let i = 0; i < count; i++) {
+    tracks.push('minmax(0, 1fr)');
+    if (i < count - 1) tracks.push('minmax(0, 0.28fr)');
+  }
+  return tracks.join(' ');
+}
+
+function getSizeKey(boardSize: 7 | 9 | 10, boardRows?: number, boardCols?: number): BoardPresetSizeKey {
+  const cols = boardCols ?? boardSize;
+  const rows = boardRows ?? boardSize;
+  if (cols === 9 && rows === 13) return '9x13';
+  if (boardSize === 10) return '10x10';
+  if (boardSize === 7) return '7x7';
+  return '9x9';
+}
 
 export function CustomBoardModal({
   open,
@@ -83,17 +119,30 @@ export function CustomBoardModal({
 
   const [editingId, setEditingId] = useState<string | undefined>(activeSaved?.id);
   const [name, setName] = useState(activeSaved?.name || t.customBoard.defaultBoardName);
-  const [boardSize, setBoardSize] = useState<7 | 9 | 10>(activeSaved?.boardSize ?? 9);
+  const [sizeKey, setSizeKey] = useState<BoardPresetSizeKey>(
+    activeSaved
+      ? getSizeKey(activeSaved.boardSize, activeSaved.boardRows, activeSaved.boardCols)
+      : '9x9'
+  );
   const [goalMode, setGoalMode] = useState<GoalMode>(
     activeSaved?.goalMode ?? 'crown_then_opposite'
+  );
+  const [spawnMode, setSpawnMode] = useState<SpawnMode>(
+    activeSaved?.spawnMode ?? 'edges'
   );
   const [wallHistory, setWallHistory] = useState<WallHistoryState>(() =>
     createWallHistory(activeSaved?.presetWalls ?? [])
   );
   const [fairMirror, setFairMirror] = useState(true);
-  const [orientation, setOrientation] = useState<Orientation>('H');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  const activePreset = SIZE_PRESETS.find((p) => p.key === sizeKey) ?? SIZE_PRESETS[2];
+  const boardSize = activePreset.boardSize;
+  const rows = activePreset.boardRows;
+  const cols = activePreset.boardCols;
+  const dims = useMemo(() => ({ rows, cols }), [rows, cols]);
+  const effectiveSpawnMode: SpawnMode = goalMode === 'bottom_to_top' ? 'edges' : spawnMode;
 
   const walls = getCurrentWalls(wallHistory);
   const canUndo = canUndoWallHistory(wallHistory);
@@ -108,8 +157,9 @@ export function CustomBoardModal({
             ? `${t.customBoard.defaultBoardName} ${savedBoards.length + 1}`
             : t.customBoard.defaultBoardName
         );
-        setBoardSize(9);
+        setSizeKey('9x9');
         setGoalMode('crown_then_opposite');
+        setSpawnMode('edges');
         setWallHistory(createWallHistory([]));
         setErrorMsg(null);
         setStatusMsg(null);
@@ -117,8 +167,9 @@ export function CustomBoardModal({
       }
       setEditingId(board.id);
       setName(board.name);
-      setBoardSize(board.boardSize);
+      setSizeKey(getSizeKey(board.boardSize, board.boardRows, board.boardCols));
       setGoalMode(board.goalMode);
+      setSpawnMode(board.goalMode === 'bottom_to_top' ? 'edges' : board.spawnMode ?? 'edges');
       setWallHistory(createWallHistory(board.presetWalls));
       setErrorMsg(null);
       setStatusMsg(null);
@@ -144,7 +195,6 @@ export function CustomBoardModal({
     setWallHistory((prev) => redoWallHistory(prev));
   }, []);
 
-  // Keyboard shortcuts: Ctrl/Cmd+Z for Undo, Ctrl+Y or Ctrl/Cmd+Shift+Z for Redo
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -165,24 +215,20 @@ export function CustomBoardModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, handleUndo, handleRedo]);
 
-  const N = boardSize;
-  const isEvenBoard = N % 2 === 0;
-  const evenLo = N / 2 - 1;
+  const hasEvenDim = rows % 2 === 0 || cols % 2 === 0;
+  const centerRowStart = (rows % 2 === 0 ? rows / 2 - 1 : Math.floor(rows / 2)) * 2 + 1;
+  const centerColStart = (cols % 2 === 0 ? cols / 2 - 1 : Math.floor(cols / 2)) * 2 + 1;
+  const centerRowSpan = rows % 2 === 0 ? 3 : 1;
+  const centerColSpan = cols % 2 === 0 ? 3 : 1;
 
-  const gridTemplate = useMemo(() => {
-    const tracks: string[] = [];
-    for (let i = 0; i < N; i++) {
-      tracks.push('minmax(0, 1fr)');
-      if (i < N - 1) tracks.push('minmax(0, 0.28fr)');
-    }
-    return tracks.join(' ');
-  }, [N]);
+  const gridColsTemplate = useMemo(() => buildGrooveTracks(cols), [cols]);
+  const gridRowsTemplate = useMemo(() => buildGrooveTracks(rows), [rows]);
 
   if (!open) return null;
 
-  const handleSizeChange = (nextSize: 7 | 9 | 10) => {
-    if (nextSize === boardSize) return;
-    setBoardSize(nextSize);
+  const handleSizeChange = (nextKey: BoardPresetSizeKey) => {
+    if (nextKey === sizeKey) return;
+    setSizeKey(nextKey);
     setWallHistory(createWallHistory([]));
     setErrorMsg(null);
     setStatusMsg(null);
@@ -190,6 +236,18 @@ export function CustomBoardModal({
 
   const handleGoalChange = (nextGoal: GoalMode) => {
     setGoalMode(nextGoal);
+    if (nextGoal === 'bottom_to_top') {
+      setSpawnMode('edges');
+    }
+    setErrorMsg(null);
+    setStatusMsg(null);
+  };
+
+  const handleSpawnModeChange = (nextSpawn: SpawnMode) => {
+    setSpawnMode(nextSpawn);
+    if (walls.length > 0 && !validateCustomBoardWalls(dims, goalMode, walls, nextSpawn).valid) {
+      setWallHistory(createWallHistory([]));
+    }
     setErrorMsg(null);
     setStatusMsg(null);
   };
@@ -204,9 +262,14 @@ export function CustomBoardModal({
   const toggleWallAt = (r: number, c: number, o: Orientation) => {
     setErrorMsg(null);
     setStatusMsg(null);
-    const group: Wall[] = fairMirror
-      ? sym4(N, r, c, o)
-      : [{ r, c, orientation: o, owner: 'stone' }];
+
+    const group: Wall[] = !fairMirror
+      ? [{ r, c, orientation: o, owner: 'stone' }]
+      : goalMode === 'bottom_to_top'
+      ? symLR(cols, r, c, o)
+      : rows === cols
+      ? sym4(rows, r, c, o)
+      : symRect(rows, cols, r, c, o);
 
     const groupKeys = new Set(group.map((w) => `${w.orientation}-${w.r}-${w.c}`));
     const clickedAlreadyExists = walls.some((w) => w.r === r && w.c === c && w.orientation === o);
@@ -235,7 +298,7 @@ export function CustomBoardModal({
     }
 
     const nextWalls = [...walls, ...group];
-    const check = validateCustomBoardWalls(N, goalMode, nextWalls);
+    const check = validateCustomBoardWalls(dims, goalMode, nextWalls, effectiveSpawnMode);
     if (!check.valid) {
       setErrorMsg(t.customBoard.blockedPathError);
       return;
@@ -248,7 +311,10 @@ export function CustomBoardModal({
     id: editingId || createCustomBoardId(),
     name: name.trim() || t.customBoard.defaultBoardName,
     boardSize,
+    boardRows: rows !== boardSize ? rows : undefined,
+    boardCols: cols !== boardSize ? cols : undefined,
     goalMode,
+    spawnMode: effectiveSpawnMode,
     presetWalls: walls.map((w) => ({ ...w, owner: 'stone' })),
     sourceWebsite: DESI_QUORIDOR_WEBSITE_URL,
     author: DESI_QUORIDOR_AUTHOR,
@@ -259,10 +325,11 @@ export function CustomBoardModal({
     setErrorMsg(null);
     const cfg = buildConfig();
     const jsonText = exportCustomBoardToJson(cfg);
-    const slug = cfg.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '') || 'desi-quoridor-board';
+    const slug =
+      cfg.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '') || 'desi-quoridor-board';
     const blob = new Blob([jsonText], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -298,7 +365,7 @@ export function CustomBoardModal({
 
   const spawnCoords: Array<{ side: PlayerSide; r: number; c: number }> = (
     ['south', 'west', 'north', 'east'] as PlayerSide[]
-  ).map((side) => ({ side, ...getStartCoord(side, N) }));
+  ).map((side) => ({ side, ...getStartCoord(side, dims, goalMode, 4, effectiveSpawnMode) }));
 
   return (
     <div
@@ -307,7 +374,7 @@ export function CustomBoardModal({
       aria-modal="true"
       aria-labelledby="custom-board-modal-title"
     >
-      <div className="w-full max-w-[920px] rounded-xl bg-[#11281e] border border-[#2a503f] text-[#f4efe6] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
+      <div className="w-full max-w-[940px] rounded-xl bg-[#11281e] border border-[#2a503f] text-[#f4efe6] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#224334] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -337,6 +404,7 @@ export function CustomBoardModal({
             </span>
             {savedBoards.map((sb) => {
               const isSelected = sb.id === editingId;
+              const sbDims = getBoardDimensions(sb);
               return (
                 <button
                   key={sb.id}
@@ -348,7 +416,7 @@ export function CustomBoardModal({
                       : 'bg-[#153325] text-[#cde0d5] hover:bg-[#1e4633]'
                   }`}
                 >
-                  {sb.name} ({formatNum(`${sb.boardSize}×${sb.boardSize}`, lang)})
+                  {sb.name} ({formatNum(`${sbDims.cols}×${sbDims.rows}`, lang)})
                 </button>
               );
             })}
@@ -432,73 +500,43 @@ export function CustomBoardModal({
               />
             </div>
 
-            {/* Size (10x10, 9x9, 7x7) & Stick Direction */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <span className="block text-xs font-medium text-[#a3bfb0] mb-1.5">
-                  {t.customBoard.boardSizeLabel}
-                </span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-[#0b1b14] border border-[#244536]">
-                  {([10, 9, 7] as const).map((sz) => (
-                    <button
-                      key={sz}
-                      type="button"
-                      data-board-size={sz}
-                      onClick={() => handleSizeChange(sz)}
-                      className={`py-2 text-xs font-semibold rounded-md cursor-pointer whitespace-nowrap ${
-                        boardSize === sz
-                          ? 'bg-[#f3ede2] text-[#11261c]'
-                          : 'text-[#b7cec0] hover:text-white'
-                      }`}
-                    >
-                      {formatNum(`${sz}×${sz}`, lang)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <span className="block text-xs font-medium text-[#a3bfb0] mb-1.5">
-                  {t.customBoard.stickDirectionLabel}
-                </span>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#0b1b14] border border-[#244536]">
+            {/* Board Dimensions (9x13, 10x10, 9x9, 7x7) */}
+            <div>
+              <span className="block text-xs font-medium text-[#a3bfb0] mb-1.5">
+                {t.customBoard.boardSizeLabel}
+              </span>
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#0b1b14] border border-[#244536]">
+                {SIZE_PRESETS.map((sz) => (
                   <button
+                    key={sz.key}
                     type="button"
-                    onClick={() => setOrientation('H')}
-                    className={`py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                      orientation === 'H'
+                    data-board-size={sz.key}
+                    onClick={() => handleSizeChange(sz.key)}
+                    className={`py-2 text-xs font-semibold rounded-md cursor-pointer whitespace-nowrap ${
+                      sizeKey === sz.key
                         ? 'bg-[#f3ede2] text-[#11261c]'
                         : 'text-[#b7cec0] hover:text-white'
                     }`}
                   >
-                    {t.customBoard.horizontal}
+                    {formatNum(`${sz.boardCols}×${sz.boardRows}`, lang)}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setOrientation('V')}
-                    className={`py-2 text-xs font-semibold rounded-md cursor-pointer ${
-                      orientation === 'V'
-                        ? 'bg-[#f3ede2] text-[#11261c]'
-                        : 'text-[#b7cec0] hover:text-white'
-                    }`}
-                  >
-                    {t.customBoard.vertical}
-                  </button>
-                </div>
+                ))}
               </div>
             </div>
 
-            {/* Win Objective */}
+            {/* Win Objective (Opposite Side, Corner Only, Center Crown, Crown & Cross) */}
             <div>
               <span className="block text-xs font-medium text-[#a3bfb0] mb-1.5">
                 {t.customBoard.objectiveLabel}
               </span>
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5">
                 {(
                   [
-                    { id: 'opposite', label: t.goal.opposite, crown: false },
-                    { id: 'crown', label: t.goal.crown, crown: true },
-                    { id: 'crown_then_opposite', label: t.goal.crownThenOpposite, crown: true },
+                    { id: 'opposite', label: t.goal.opposite, icon: 'none' },
+                    { id: 'bottom_to_top', label: t.goal.bottomToTop, icon: 'flag' },
+                    { id: 'corner', label: t.goal.corner, icon: 'corner' },
+                    { id: 'crown', label: t.goal.crown, icon: 'crown' },
+                    { id: 'crown_then_opposite', label: t.goal.crownThenOpposite, icon: 'crown' },
                   ] as const
                 ).map((item) => {
                   const selected = goalMode === item.id;
@@ -506,25 +544,75 @@ export function CustomBoardModal({
                     <button
                       key={item.id}
                       type="button"
+                      data-goal-mode={item.id}
                       onClick={() => handleGoalChange(item.id)}
-                      className={`px-2 py-2 rounded-lg border text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                      className={`px-2 py-2 rounded-lg border text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                         selected
                           ? 'bg-[#f3ede2] text-[#11261c] border-[#f3ede2]'
                           : 'bg-[#0b1b14] text-[#cfe0d6] border-[#234535] hover:border-[#4b7c65]'
                       }`}
                     >
-                      {item.crown && (
+                      {item.icon === 'crown' && (
                         <Crown
-                          className={`w-3.5 h-3.5 ${selected ? 'text-[#b45309]' : 'text-[#fbbf24]'}`}
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            selected ? 'text-[#b45309]' : 'text-[#fbbf24]'
+                          }`}
                           aria-hidden="true"
                         />
                       )}
-                      <span className="text-center leading-tight">{item.label}</span>
+                      {item.icon === 'flag' && (
+                        <Flag
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            selected ? 'text-[#15803d]' : 'text-[#4ade80]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      {item.icon === 'corner' && (
+                        <Compass
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            selected ? 'text-[#047857]' : 'text-[#34d399]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="text-center leading-tight truncate">{item.label}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
+
+            {/* Start Positions Toggle (Edge Midpoints vs 4 Corners Fair) */}
+            {goalMode !== 'bottom_to_top' && (
+              <div>
+                <span className="block text-xs font-medium text-[#a3bfb0] mb-1.5">
+                  {t.customBoard.startPositionsLabel}
+                </span>
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#0b1b14] border border-[#244536]">
+                  {(
+                    [
+                      { id: 'edges', label: t.customBoard.edgeStarts },
+                      { id: 'corners', label: t.customBoard.cornerStarts },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      data-spawn-mode={opt.id}
+                      onClick={() => handleSpawnModeChange(opt.id)}
+                      className={`py-2 px-2 text-xs font-semibold rounded-md cursor-pointer whitespace-nowrap truncate ${
+                        effectiveSpawnMode === opt.id
+                          ? 'bg-[#f3ede2] text-[#11261c]'
+                          : 'text-[#b7cec0] hover:text-white'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* 4-Way Fair Mirror Toggle */}
             <label className="flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#0b1b14] border border-[#244536] cursor-pointer">
@@ -638,50 +726,56 @@ export function CustomBoardModal({
             </div>
           </div>
 
-          {/* Right Interactive Taped Board Editor */}
+          {/* Right Interactive Taped Board Editor (Direct H/V Groove Placement) */}
           <div className="lg:col-span-7 flex flex-col items-center pt-1">
-            <div className="w-full max-w-[380px] sm:max-w-[430px] aspect-square relative select-none">
+            <div
+              className={`w-full relative select-none ${
+                rows > cols ? 'max-w-[290px] sm:max-w-[320px]' : 'max-w-[380px] sm:max-w-[430px]'
+              }`}
+              style={{ aspectRatio: `${cols} / ${rows}` }}
+            >
               <div
                 aria-hidden="true"
-                className="masking-tape pointer-events-none absolute -top-1.5 -left-3 w-12 h-4 -rotate-45 z-30 rounded-[2px]"
+                className="masking-tape pointer-events-none absolute -top-1.5 -left-3 w-11 h-3.5 -rotate-45 z-30 rounded-[2px]"
               />
               <div
                 aria-hidden="true"
-                className="masking-tape pointer-events-none absolute -top-1.5 -right-3 w-12 h-4 rotate-45 z-30 rounded-[2px]"
+                className="masking-tape pointer-events-none absolute -top-1.5 -right-3 w-11 h-3.5 rotate-45 z-30 rounded-[2px]"
               />
               <div
                 aria-hidden="true"
-                className="masking-tape pointer-events-none absolute -bottom-1.5 -left-3 w-12 h-4 rotate-45 z-30 rounded-[2px]"
+                className="masking-tape pointer-events-none absolute -bottom-1.5 -left-3 w-11 h-3.5 rotate-45 z-30 rounded-[2px]"
               />
               <div
                 aria-hidden="true"
-                className="masking-tape pointer-events-none absolute -bottom-1.5 -right-3 w-12 h-4 -rotate-45 z-30 rounded-[2px]"
+                className="masking-tape pointer-events-none absolute -bottom-1.5 -right-3 w-11 h-3.5 -rotate-45 z-30 rounded-[2px]"
               />
 
-              <div className="board-paper-sheet relative w-full h-full rounded-[6px] p-[3.4%]">
+              <div className="board-paper-sheet relative w-full h-full rounded-[6px] p-[3.2%]">
                 <div
                   className="relative w-full h-full grid"
                   style={{
-                    gridTemplateColumns: gridTemplate,
-                    gridTemplateRows: gridTemplate,
+                    gridTemplateColumns: gridColsTemplate,
+                    gridTemplateRows: gridRowsTemplate,
                   }}
                 >
-                  {/* Tiles with 2-color corners and 10x10 2x2 center crown sanctum */}
-                  {Array.from({ length: N * N }).map((_, idx) => {
-                    const r = Math.floor(idx / N);
-                    const c = idx % N;
-                    const isCenter = isCenterCrownCoord({ r, c }, N);
+                  {/* Tiles */}
+                  {Array.from({ length: rows * cols }).map((_, idx) => {
+                    const r = Math.floor(idx / cols);
+                    const c = idx % cols;
+                    const isCenter = isCenterCrownCoord({ r, c }, dims);
                     const showSingleCrown =
-                      !isEvenBoard &&
+                      !hasEvenDim &&
                       isCenter &&
                       (goalMode === 'crown' || goalMode === 'crown_then_opposite');
                     const spawn = spawnCoords.find((s) => s.r === r && s.c === c);
-                    const { background } = getTileGoalVisual(
+                    const { background, isCornerTarget } = getTileGoalVisual(
                       r,
                       c,
-                      N,
+                      dims,
                       goalMode,
-                      ALL_FOUR_SIDES_SET
+                      ALL_FOUR_SIDES_SET,
+                      effectiveSpawnMode
                     );
 
                     return (
@@ -694,6 +788,14 @@ export function CustomBoardModal({
                         }}
                         className="board-tile relative flex items-center justify-center rounded-[16%]"
                       >
+                        {isCornerTarget && !spawn && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-[14%] rounded-[18%] border-2 border-dashed border-[#44403c]/45 flex items-center justify-center pointer-events-none"
+                          >
+                            <span className="w-1.5 h-1.5 rotate-45 rounded-[1px] bg-[#292524]/45" />
+                          </span>
+                        )}
                         {showSingleCrown && (
                           <div className="w-[70%] h-[70%] flex items-center justify-center pointer-events-none">
                             <CrownIcon className="w-full h-full" />
@@ -708,12 +810,12 @@ export function CustomBoardModal({
                     );
                   })}
 
-                  {/* Centered Crown for even 10x10 designer board */}
-                  {isEvenBoard && (goalMode === 'crown' || goalMode === 'crown_then_opposite') && (
+                  {/* Centered Crown when even board dimension */}
+                  {hasEvenDim && (goalMode === 'crown' || goalMode === 'crown_then_opposite') && (
                     <div
                       style={{
-                        gridRow: `${evenLo * 2 + 1} / span 3`,
-                        gridColumn: `${evenLo * 2 + 1} / span 3`,
+                        gridRow: `${centerRowStart} / span ${centerRowSpan}`,
+                        gridColumn: `${centerColStart} / span ${centerColSpan}`,
                       }}
                       className="pointer-events-none z-15 flex items-center justify-center"
                     >
@@ -723,23 +825,44 @@ export function CustomBoardModal({
                     </div>
                   )}
 
-                  {/* Interactive Grooves for Stone Stick Placement */}
-                  {Array.from({ length: (N - 1) * (N - 1) }).map((_, idx) => {
-                    const r = Math.floor(idx / (N - 1));
-                    const c = idx % (N - 1);
+                  {/* Direct Horizontal Grooves */}
+                  {Array.from({ length: (rows - 1) * cols }).map((_, idx) => {
+                    const r = Math.floor(idx / cols);
+                    const rawC = idx % cols;
+                    const c = Math.min(rawC, cols - 2);
                     return (
                       <button
-                        key={`designer-slot-${orientation}-${r}-${c}`}
+                        key={`designer-h-${r}-${rawC}`}
                         type="button"
-                        data-designer-slot={`${orientation}-${r}-${c}`}
-                        aria-label={`Toggle ${orientation === 'H' ? 'horizontal' : 'vertical'} stone stick at row ${r + 1}, column ${c + 1}`}
-                        onClick={() => toggleWallAt(r, c, orientation)}
-                        style={
-                          orientation === 'H'
-                            ? { gridRow: r * 2 + 2, gridColumn: `${c * 2 + 1} / span 3` }
-                            : { gridColumn: c * 2 + 2, gridRow: `${r * 2 + 1} / span 3` }
-                        }
-                        className="z-20 cursor-pointer rounded-full bg-transparent hover:bg-[#44403c]/25 focus-visible:outline-2 focus-visible:outline-[#e33429]"
+                        data-designer-slot={`H-${r}-${rawC}`}
+                        aria-label={`Toggle horizontal stone stick at row ${r + 1}, column ${c + 1}`}
+                        onClick={() => toggleWallAt(r, c, 'H')}
+                        style={{
+                          gridRow: r * 2 + 2,
+                          gridColumn: rawC * 2 + 1,
+                        }}
+                        className="z-20 cursor-pointer rounded-full bg-[#7c6a56]/15 hover:bg-[#44403c]/35 focus-visible:outline-2 focus-visible:outline-[#e33429]"
+                      />
+                    );
+                  })}
+
+                  {/* Direct Vertical Grooves */}
+                  {Array.from({ length: rows * (cols - 1) }).map((_, idx) => {
+                    const rawR = Math.floor(idx / (cols - 1));
+                    const c = idx % (cols - 1);
+                    const r = Math.min(rawR, rows - 2);
+                    return (
+                      <button
+                        key={`designer-v-${rawR}-${c}`}
+                        type="button"
+                        data-designer-slot={`V-${rawR}-${c}`}
+                        aria-label={`Toggle vertical stone stick at row ${clamped(r) + 1}, column ${c + 1}`}
+                        onClick={() => toggleWallAt(r, c, 'V')}
+                        style={{
+                          gridRow: rawR * 2 + 1,
+                          gridColumn: c * 2 + 2,
+                        }}
+                        className="z-20 cursor-pointer rounded-full bg-[#7c6a56]/15 hover:bg-[#44403c]/35 focus-visible:outline-2 focus-visible:outline-[#e33429]"
                       />
                     );
                   })}
@@ -768,7 +891,7 @@ export function CustomBoardModal({
               </div>
             </div>
 
-            <p className="mt-5 text-center text-xs text-[#9cb8a8] max-w-[400px]">
+            <p className="mt-4 text-center text-xs text-[#9cb8a8] max-w-[400px]">
               {t.customBoard.tapGrooveHint}
             </p>
           </div>
@@ -776,4 +899,8 @@ export function CustomBoardModal({
       </div>
     </div>
   );
+}
+
+function clamped(n: number): number {
+  return n;
 }

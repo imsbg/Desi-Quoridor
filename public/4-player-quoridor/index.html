@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23112b20' stroke='%232f624d' stroke-width='3'/%3E%3Crect x='11' y='11' width='42' height='42' rx='6' fill='%23f3ede2'/%3E%3Crect x='26' y='26' width='12' height='12' rx='2.5' fill='%23f6dfa0' stroke='%23c8911e' stroke-width='1.5'/%3E%3Crect x='14' y='37' width='22' height='3.5' rx='1.5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%231e5ef3'/%3E%3C/svg%3E"
+    />
+
+    <title>4-Player Quoridor Online — 4-Corner &amp; Podium Board Game Free</title>
+    <meta name="title" content="4-Player Quoridor Online — 4-Corner &amp; Podium Board Game Free" />
+    <meta name="description" content="Play 4-Player Quoridor online with full podium ranks (1st, 2nd, 3rd)! Race from 4 corners on 9×9, 9×13 &amp; 10×10 courts with two-color corner squares and diagonal targets." />
+    <meta name="keywords" content="4 player Quoridor, Quoridor 4 players, 4 corner Quoridor, 4P board game online, Corner Rush 9x13, multi player wall game" />
+    <meta name="author" content="Sandeep Biswal G" />
+    <meta name="publisher" content="Desi Games · Sandeep Biswal G" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0d2118" />
+
+    <link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/4-player-quoridor/" />
+    <link rel="alternate" hreflang="en" href="https://imsbg.github.io/Desi-Quoridor/4-player-quoridor/" />
+    <link rel="alternate" hreflang="x-default" href="https://imsbg.github.io/Desi-Quoridor/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Desi Quoridor • Desi Games" />
+    <meta property="og:url" content="https://imsbg.github.io/Desi-Quoridor/4-player-quoridor/" />
+    <meta property="og:title" content="4-Player Quoridor Online — 4-Corner &amp; Podium Board Game Free" />
+    <meta property="og:description" content="Play 4-Player Quoridor online with full podium ranks (1st, 2nd, 3rd)! Race from 4 corners on 9×9, 9×13 &amp; 10×10 courts with two-color corner squares and diagonal targets." />
+    <meta property="og:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+    <meta
+      property="og:image:alt"
+      content="4-Corner Diagonal 9×13 Court — every corner starts equidistant and aims straight for its diagonally opposite corner."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://imsbg.github.io/Desi-Quoridor/4-player-quoridor/" />
+    <meta name="twitter:title" content="4-Player Quoridor Online — 4-Corner &amp; Podium Board Game Free" />
+    <meta name="twitter:description" content="Play 4-Player Quoridor online with full podium ranks (1st, 2nd, 3rd)! Race from 4 corners on 9×9, 9×13 &amp; 10×10 courts with two-color corner squares and diagonal targets." />
+    <meta name="twitter:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        background-color: #0e281d;
+        color: #f4efe6;
+        font-family: 'Google Sans', 'Noto Sans Oriya', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #gh-landing {
+        min-height: 100dvh;
+        background-color: #0f2d21;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(7, 22, 16, 0.52) 85%);
+        background-size: 32px 32px, 32px 32px, 100% 100%;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .gh-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .gh-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gh-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #f7f2e8;
+        min-width: 0;
+      }
+      .gh-brand-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .gh-nav-links {
+        display: none;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .gh-nav-links a {
+        color: #c4dbd0;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-nav-links a:hover {
+        color: #ffffff;
+      }
+      .gh-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .gh-lang-box {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 8px;
+        background: #0b1b14;
+        border: 1px solid #244536;
+      }
+      .gh-lang-btn {
+        border: 0;
+        background: transparent;
+        color: #b7cec0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .gh-lang-btn.is-active {
+        background: #f3ede2;
+        color: #11261c;
+      }
+      .gh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+      .gh-btn-nav {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+      .gh-btn-nav:hover,
+      .gh-btn-primary:hover {
+        background: #cc2b21;
+      }
+      .gh-hero {
+        background: rgba(11, 29, 21, 0.94);
+        border: 1px solid #244737;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+      .gh-kicker {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .gh-h1 {
+        margin: 10px 0 0;
+        font-size: 26px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-summary {
+        margin: 14px 0 0;
+        max-width: 760px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #c7ddd1;
+      }
+      .gh-hero-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .gh-btn-primary {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 15px;
+        padding: 12px 22px;
+        box-shadow: 0 6px 18px rgba(227, 52, 41, 0.35);
+      }
+      .gh-btn-secondary {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 14px;
+        padding: 12px 18px;
+      }
+      .gh-btn-secondary:hover {
+        background: #e5dccb;
+      }
+      .gh-btn-ghost {
+        background: #0a1912;
+        border: 1px solid #274b3a;
+        color: #cfe2d7;
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+      .gh-btn-ghost:hover {
+        background: #132d21;
+      }
+      .gh-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .gh-board-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gh-board-svg {
+        width: 100%;
+        max-width: 390px;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      }
+      .gh-caption {
+        margin: 10px 0 0;
+        max-width: 390px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #a8c4b4;
+      }
+      .gh-section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #fbbf24;
+      }
+      .gh-h2 {
+        margin: 6px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-sub {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #b8cfc2;
+        line-height: 1.55;
+      }
+      .gh-cards-2 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .gh-cards-3 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gh-card {
+        background: rgba(13, 33, 24, 0.95);
+        border: 1px solid #244636;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .gh-card-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fbbf24;
+        margin-right: 8px;
+      }
+      .gh-h3 {
+        margin: 0;
+        display: inline;
+        font-size: 16px;
+        font-weight: 700;
+        color: #f7f2e8;
+      }
+      .gh-card p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #bed5c8;
+      }
+      .gh-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fde68a;
+        text-decoration: none;
+      }
+      .gh-card-link:hover {
+        color: #ffffff;
+      }
+      .gh-crossbar {
+        background: rgba(11, 28, 20, 0.92);
+        border: 1px solid #224333;
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .gh-cross-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .gh-cross-links a,
+      .gh-mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #133023;
+        border: 1px solid #2c5944;
+        color: #e7f1eb;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-cross-links a:hover,
+      .gh-mode-pill:hover {
+        background: #1a402f;
+      }
+      .gh-mode-pill.is-current {
+        background: #f3ede2;
+        border-color: #f3ede2;
+        color: #11261c;
+        font-weight: 700;
+      }
+      .gh-sponsor {
+        position: sticky;
+        bottom: 8px;
+        z-index: 30;
+        background: rgba(11, 29, 21, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid #2c5442;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .gh-sponsor-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .gh-sponsor-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #2f5a46;
+        background: #163a2b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #f59e0b;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .gh-sponsor-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gh-sponsor-meta {
+        min-width: 0;
+      }
+      .gh-sponsor-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .gh-sponsor-desc {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #9cb8a8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .gh-sponsor-btn {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 8px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        #gh-landing {
+          padding: 24px 36px;
+        }
+        .gh-brand-title {
+          font-size: 20px;
+        }
+        .gh-hero {
+          padding: 34px 38px;
+        }
+        .gh-h1 {
+          font-size: 38px;
+        }
+        .gh-h2 {
+          font-size: 28px;
+        }
+        .gh-cards-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .gh-nav-links {
+          display: flex;
+        }
+        .gh-grid-2 {
+          grid-template-columns: 5fr 7fr;
+          gap: 36px;
+        }
+        .gh-cards-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gh-crossbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gh-landing">
+      <div class="gh-wrap">
+        <header class="gh-header">
+          <a class="gh-brand" href="../">
+            <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#112b20" stroke="#2f624d" stroke-width="2.5" />
+              <rect x="10" y="10" width="44" height="44" rx="7" fill="#f3ede2" />
+              <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1" />
+              <rect x="14" y="37.2" width="23" height="3.2" rx="1.6" fill="#e33429" />
+              <circle cx="32" cy="19" r="4.5" fill="#e33429" />
+              <circle cx="32" cy="45" r="4.5" fill="#1e5ef3" />
+            </svg>
+            <span class="gh-brand-title" data-i18n="brandName">Desi Quoridor</span>
+          </a>
+
+          <nav class="gh-nav-links" aria-label="Page sections">
+            <a href="https://imsbg.github.io/desigames/" data-i18n="desiGames">Desi Games</a>
+            <a href="#rules" data-i18n="navRules">Rules</a>
+            <a href="#arenas" data-i18n="navArenas">Modes</a>
+            <a href="#faq" data-i18n="navFaq">FAQ</a>
+          </nav>
+
+          <div class="gh-header-actions">
+            <div class="gh-lang-box" role="group" aria-label="Switch language">
+              <button type="button" class="gh-lang-btn is-active" data-gh-lang="en">EN</button>
+              <button type="button" class="gh-lang-btn" data-gh-lang="odia">ଓଡ଼ିଆ</button>
+            </div>
+            <a class="gh-btn gh-btn-nav" data-play-link href="https://desiquoridor.netlify.app/?level=corner-rush-13&players=4">
+              <span data-i18n="playNav">Play</span>
+            </a>
+          </div>
+        </header>
+
+        <main style="display:flex;flex-direction:column;gap:30px;">
+          <article class="gh-hero">
+            <p class="gh-kicker" data-i18n="kicker">4-PLAYER CORNERS &amp; PODIUM BATTLES • 2-COLOR GOAL TILES</p>
+            <h1 class="gh-h1" data-i18n="h1">4-Player Quoridor Online — 4-Corner &amp; Full Podium Matches</h1>
+            <p class="gh-summary" data-i18n="summary">Experience true 4-player chaos with Blue, Green, Red, and Orange starting on opposite corners or four edges! Unlike standard matches that stop early, finishing 1st keeps the battle alive for 2nd and 3rd podium spots.</p>
+            <div class="gh-hero-cta">
+              <a class="gh-btn gh-btn-primary" data-play-link href="https://desiquoridor.netlify.app/?level=corner-rush-13&players=4">
+                ▶ <span data-i18n="playBtn">Play 4-Player Quoridor</span>
+              </a>
+              <a class="gh-btn gh-btn-secondary" data-play-link href="https://desiquoridor.netlify.app/?level=corner-rush-13&players=4">
+                <span data-i18n="secondaryBtn">Start 4-Corner Rush</span>
+              </a>
+              <a class="gh-btn gh-btn-ghost" href="../">
+                ← <span data-i18n="allHomeLabel">All 22 Boards Home</span>
+              </a>
+            </div>
+          </article>
+
+          <section id="rules" class="gh-grid-2">
+            <div class="gh-board-col">
+              <svg class="gh-board-svg" style="max-width:340px" viewBox="0 0 284 374" role="img" aria-label="Corner Rush 9x13 4-corner diagonal board">
+      <rect x="0" y="0" width="284" height="374" rx="16" fill="#f3ede2" stroke="#cbbfa9" stroke-width="2" />
+      <rect x="14" y="14" width="256" height="346" rx="8" fill="#d9ceb8" />
+      <rect x="18" y="18" width="24" height="22" rx="3.5" fill="#f7eadf" />
+      <rect x="46" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="18" width="24" height="22" rx="3.5" fill="#dfe8f6" />
+      <rect x="18" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="330" width="24" height="22" rx="3.5" fill="#f6e3e1" />
+      <rect x="46" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="330" width="24" height="22" rx="3.5" fill="#e8f3ea" />
+      <g fill="#475569" stroke="#1e293b" stroke-width="1">
+        <rect x="74" y="121" width="52" height="4" rx="2" />
+        <rect x="158" y="121" width="52" height="4" rx="2" />
+        <rect x="74" y="251" width="52" height="4" rx="2" />
+        <rect x="158" y="251" width="52" height="4" rx="2" />
+        <rect x="69" y="148" width="4" height="48" rx="2" />
+        <rect x="210" y="148" width="4" height="48" rx="2" />
+      </g>
+      
+      <!-- 4 corner pawns -->
+      <circle cx="30" cy="341" r="8.5" fill="#1e5ef3" stroke="#1e3a8a" stroke-width="2" />
+      <circle cx="30" cy="29" r="8.5" fill="#16a34a" stroke="#14532d" stroke-width="2" />
+      <circle cx="254" cy="29" r="8.5" fill="#e33429" stroke="#7f1d1d" stroke-width="2" />
+      <circle cx="254" cy="341" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+    </svg>
+              <p class="gh-caption" data-i18n="boardCaption">4-Corner Diagonal 9×13 Court — every corner starts equidistant and aims straight for its diagonally opposite corner.</p>
+            </div>
+
+            <div>
+              <div class="gh-section-label" data-i18n="navRules">Rules</div>
+              <h2 class="gh-h2" data-i18n="rulesHeading">How 4-Player Quoridor Works</h2>
+              <p class="gh-sub" data-i18n="rulesSubtitle">Balanced 4-way arenas built for parties, families, and bot chaos.</p>
+              <div class="gh-cards-2">
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step0Num">01</span>
+                  <h3 class="gh-h3" data-i18n="step0Title">Equal 4-Corner or 4-Edge Starts</h3>
+                  <p data-i18n="step0Body">On 4-Corner boards (L12–L14, L19–L22), Blue, Green, Red, and Orange spawn on the 4 corners at identical distances.</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step1Num">02</span>
+                  <h3 class="gh-h3" data-i18n="step1Title">Two-Color Corner Finish Tiles</h3>
+                  <p data-i18n="step1Body">Where two goal edges meet, corner squares split diagonally into both colors so both players clearly see their shared win tile.</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step2Num">03</span>
+                  <h3 class="gh-h3" data-i18n="step2Title">Full 1st, 2nd &amp; 3rd Podium</h3>
+                  <p data-i18n="step2Body">When 1st place finishes, their pawn exits cleanly while the remaining players battle for silver and bronze podium ranks.</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step3Num">04</span>
+                  <h3 class="gh-h3" data-i18n="step3Title">5 Sticks Each &amp; Triple-Jump Rule</h3>
+                  <p data-i18n="step3Body">Every seat gets 5 sticks to balance 4-way alliances, plus official diagonal fallback if two pawns block a straight jump.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="arenas">
+            <div class="gh-section-label" data-i18n="navArenas">Modes</div>
+            <h2 class="gh-h2" data-i18n="highlightsHeading">Best 4-Player Boards to Try</h2>
+            <p class="gh-sub" data-i18n="highlightsSubtitle">Crafted with exact C4 symmetry so all four seats start on equal footing.</p>
+            <div class="gh-cards-3">
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl0Tag">L14 &amp; L20</div>
+                <h3 class="gh-h3" data-i18n="hl0Title">Corner Rush &amp; Kalinga Diagonal 9×13</h3>
+                <p data-i18n="hl0Body">Start in your corner and sprint diagonally across a 9×13 plaza where every pawn shares an exact 20-step path.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=corner-rush-13&players=4">
+                  <span data-i18n="hl0Cta">Play Corner Rush 4P</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl1Tag">L12 &amp; L19</div>
+                <h3 class="gh-h3" data-i18n="hl1Title">Mahanadi Crown &amp; Charminar Crown</h3>
+                <p data-i18n="hl1Body">All four corners start 10 steps from the Golden Center Crown — race inward and seal the sanctum gates.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=corner-rush-13&players=4">
+                  <span data-i18n="hl1Cta">Battle for Center Crown</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl2Tag">L7 &amp; L8</div>
+                <h3 class="gh-h3" data-i18n="hl2Title">Konark Corners &amp; Corner Bastion 9×9</h3>
+                <p data-i18n="hl2Body">Corner-only finishing on 9×9 grids! Mid-edge squares do not win — thread past walls into your target corner.</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/?level=corner-rush-13&players=4">
+                  <span data-i18n="hl2Cta">Try Corner Only 9×9</span> →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq">
+            <h2 class="gh-h2" data-i18n="faqHeading">4-Player Quoridor FAQ</h2>
+            <div class="gh-cards-2">
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq0Q">Does a 4-player match end as soon as one player reaches the goal?</h3>
+                <p data-i18n="faq0A">No! Once 1st place claims gold, the remaining players keep playing to decide 2nd and 3rd place on the podium.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq1Q">Why do corner squares have two colors?</h3>
+                <p data-i18n="faq1A">In opposite-edge 4-player games, each corner sits on two players’ goal lines simultaneously — the diagonal two-color tile shows both owners.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq2Q">How do 4-Corner boards work on 9×13?</h3>
+                <p data-i18n="faq2A">All four players spawn in the four corners (bottom-left, top-left, top-right, bottom-right), giving all 4 corners identical distance even on rectangular 9×13 grids.</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq3Q">Can I mix human players and bots in 4-player online rooms?</h3>
+                <p data-i18n="faq3A">Yes! Any empty seat in an SBXXXX online room automatically plays as an AI bot so 4-player games start immediately.</p>
+              </div>
+            </div>
+          </section>
+
+          <nav class="gh-crossbar" aria-label="Game Editions Directory">
+            <div>
+              <div class="gh-section-label" data-i18n="moreModesLabel">More Ways to Play &amp; Game Editions</div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="../" class="gh-mode-pill" data-i18n="allHomeLabel">All 22 Boards Home</a>
+              <a href="../wall-rush/" class="gh-mode-pill" data-mode-slug="wall-rush">Wall Rush</a>
+              <a href="../quoridor-online/" class="gh-mode-pill" data-mode-slug="quoridor-online">Quoridor Online</a>
+              <a href="../quoridor-game/" class="gh-mode-pill" data-mode-slug="quoridor-game">Quoridor Game</a>
+              <a href="../corridor-game/" class="gh-mode-pill" data-mode-slug="corridor-game">Corridor Game</a>
+              <a href="../wall-chess/" class="gh-mode-pill" data-mode-slug="wall-chess">Wall Chess</a>
+              <a href="../4-player-quoridor/" class="gh-mode-pill is-current" data-mode-slug="4-player-quoridor">4-Player Quoridor</a>
+              <a href="../center-crown/" class="gh-mode-pill" data-mode-slug="center-crown">Center Crown</a>
+              <a href="../odia-quoridor/" class="gh-mode-pill" data-mode-slug="odia-quoridor">Odia Quoridor</a>
+            </div>
+          </nav>
+
+          <div class="gh-crossbar">
+            <div>
+              <div class="gh-section-label" data-i18n="popularLabel">Other Popular Desi Games</div>
+              <div style="font-size: 12px; color: #9cb8a8; margin-top: 4px" data-i18n="footerNote">
+                Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection
+              </div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="https://imsbg.github.io/desigames/" target="_blank" rel="noopener noreferrer">Desi Games ↗</a>
+              <a href="https://imsbg.github.io/bagha-chheli/" target="_blank" rel="noopener noreferrer">Bagha Chheli ↗</a>
+              <a href="https://imsbg.github.io/Chhaki-Suna/" target="_blank" rel="noopener noreferrer">Chhaki Suna ↗</a>
+              <a href="https://desibingo.netlify.app/" target="_blank" rel="noopener noreferrer">DesiBingo ↗</a>
+            </div>
+          </div>
+        </main>
+
+        <aside class="gh-sponsor" aria-label="Sponsored Application">
+          <div class="gh-sponsor-left">
+            <div class="gh-sponsor-logo">
+              <img
+                src="https://imsbg.github.io/odiabhasa/images/app.png"
+                alt="Odia Bhasa App"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentNode.textContent='ଓ';"
+              />
+            </div>
+            <div class="gh-sponsor-meta">
+              <div class="gh-sponsor-top">
+                <span style="color: #fbbf24; font-weight: 700" data-i18n="spBadge">Sponsored</span>
+                <span style="color: #4a6f5d">·</span>
+                <strong style="color: #f7f2e8">Odia Bhasa App</strong>
+              </div>
+              <p class="gh-sponsor-desc" data-i18n="spDesc">
+                Learn &amp; Read Odia effortlessly — Free Android App by Sandeep Biswal G
+              </p>
+            </div>
+          </div>
+          <a
+            class="gh-sponsor-btn"
+            href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="spCta"
+          >
+            Download Now
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var COPY = {"en":{"navLabel":"4-Player Quoridor","title":"4-Player Quoridor Online — 4-Corner & Podium Board Game Free","description":"Play 4-Player Quoridor online with full podium ranks (1st, 2nd, 3rd)! Race from 4 corners on 9×9, 9×13 & 10×10 courts with two-color corner squares and diagonal targets.","keywords":"4 player Quoridor, Quoridor 4 players, 4 corner Quoridor, 4P board game online, Corner Rush 9x13, multi player wall game","kicker":"4-PLAYER CORNERS & PODIUM BATTLES • 2-COLOR GOAL TILES","h1":"4-Player Quoridor Online — 4-Corner & Full Podium Matches","summary":"Experience true 4-player chaos with Blue, Green, Red, and Orange starting on opposite corners or four edges! Unlike standard matches that stop early, finishing 1st keeps the battle alive for 2nd and 3rd podium spots.","playBtn":"Play 4-Player Quoridor","secondaryBtn":"Start 4-Corner Rush","boardCaption":"4-Corner Diagonal 9×13 Court — every corner starts equidistant and aims straight for its diagonally opposite corner.","rulesHeading":"How 4-Player Quoridor Works","rulesSubtitle":"Balanced 4-way arenas built for parties, families, and bot chaos.","steps":[{"num":"01","title":"Equal 4-Corner or 4-Edge Starts","body":"On 4-Corner boards (L12–L14, L19–L22), Blue, Green, Red, and Orange spawn on the 4 corners at identical distances."},{"num":"02","title":"Two-Color Corner Finish Tiles","body":"Where two goal edges meet, corner squares split diagonally into both colors so both players clearly see their shared win tile."},{"num":"03","title":"Full 1st, 2nd & 3rd Podium","body":"When 1st place finishes, their pawn exits cleanly while the remaining players battle for silver and bronze podium ranks."},{"num":"04","title":"5 Sticks Each & Triple-Jump Rule","body":"Every seat gets 5 sticks to balance 4-way alliances, plus official diagonal fallback if two pawns block a straight jump."}],"highlightsHeading":"Best 4-Player Boards to Try","highlightsSubtitle":"Crafted with exact C4 symmetry so all four seats start on equal footing.","highlights":[{"tag":"L14 & L20","title":"Corner Rush & Kalinga Diagonal 9×13","body":"Start in your corner and sprint diagonally across a 9×13 plaza where every pawn shares an exact 20-step path.","cta":"Play Corner Rush 4P"},{"tag":"L12 & L19","title":"Mahanadi Crown & Charminar Crown","body":"All four corners start 10 steps from the Golden Center Crown — race inward and seal the sanctum gates.","cta":"Battle for Center Crown"},{"tag":"L7 & L8","title":"Konark Corners & Corner Bastion 9×9","body":"Corner-only finishing on 9×9 grids! Mid-edge squares do not win — thread past walls into your target corner.","cta":"Try Corner Only 9×9"}],"faqHeading":"4-Player Quoridor FAQ","faqs":[{"q":"Does a 4-player match end as soon as one player reaches the goal?","a":"No! Once 1st place claims gold, the remaining players keep playing to decide 2nd and 3rd place on the podium."},{"q":"Why do corner squares have two colors?","a":"In opposite-edge 4-player games, each corner sits on two players’ goal lines simultaneously — the diagonal two-color tile shows both owners."},{"q":"How do 4-Corner boards work on 9×13?","a":"All four players spawn in the four corners (bottom-left, top-left, top-right, bottom-right), giving all 4 corners identical distance even on rectangular 9×13 grids."},{"q":"Can I mix human players and bots in 4-player online rooms?","a":"Yes! Any empty seat in an SBXXXX online room automatically plays as an AI bot so 4-player games start immediately."}],"brandName":"Desi Quoridor","desiGames":"Desi Games","navRules":"Rules","navArenas":"Modes","navFaq":"FAQ","playNav":"Play","onlineRoom":"Start 4-Corner Rush","moreModesLabel":"More Ways to Play & Game Editions","popularLabel":"Other Popular Desi Games","footerNote":"Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection","spBadge":"Sponsored","spDesc":"Learn & Read Odia effortlessly — Free Android App by Sandeep Biswal G","spCta":"Download Now","allHomeLabel":"All 22 Boards Home"},"odia":{"navLabel":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର","title":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ — ୪-କୋଣ ଓ ପୋଡିୟମ୍ ବୋର୍ଡ ଗେମ୍","description":"ନୀଳ, ସବୁଜ, ଲାଲ୍ ଓ କମଳା ୪ଟି ଗୋଟି ସହିତ ୪-କୋଣ ଓ ୪-ପାର୍ଶ୍ୱ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ ଏବଂ ୧ମ, ୨ୟ ଓ ୩ୟ ପୋଡିୟମ୍ ସ୍ଥାନ ଜିତନ୍ତୁ ।","keywords":"4 player Quoridor Odia, ୪ ଖେଳାଳି କ୍ୱୋରିଡୋର, ୪-କୋଣ ବୋର୍ଡ ଗେମ୍, Corner Rush Odia","kicker":"୪-ଖେଳାଳି ୪-କୋଣ ଓ ପୋଡିୟମ୍ ଲଢ଼େଇ • ଦୁଇ-ରଙ୍ଗ କୋଣ ଘର","h1":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର ଅନଲାଇନ୍ — ୪-କୋଣ ଓ ସମ୍ପୂର୍ଣ୍ଣ ପୋଡିୟମ୍","summary":"ଚାରୋଟି କୋଣ କିମ୍ବା ଚାରି ପାର୍ଶ୍ୱରୁ ସମାନ ଦୂରତାରେ ୪P ମ୍ୟାଚ୍ ଖେଳନ୍ତୁ । ୧ମ ଖେଳାଳି ଜିତିବା ପରେ ମଧ୍ୟ ୨ୟ ଓ ୩ୟ ସ୍ଥାନ ପାଇଁ ଲଢ଼େଇ ଜାରି ରହେ ।","playBtn":"୪P କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ","secondaryBtn":"୪-କୋଣ ରସ୍ ଖେଳ","boardCaption":"୪-କୋଣ ୯×୧୩ ବୋର୍ଡ — ଚାରୋଟି କୋଣରୁ ସମାନ ଦୂରତାରେ କୋଣାକୋଣି ଲକ୍ଷ୍ୟ ଘର ।","rulesHeading":"୪-ଖେଳାଳି ନିୟମ","rulesSubtitle":"ପରିବାର ଓ ସାଙ୍ଗମାନଙ୍କ ସହ ୪-ଜଣିଆ ମଜାଦାର ମୁକାବିଲା ।","steps":[{"num":"୦୧","title":"ସମାନ ୪-କୋଣ ଆରମ୍ଭ","body":"L୧୨–L୧୪ ଓ L୧୯–L୨୨ ବୋର୍ଡରେ ଚାରୋଟି ଯାକ ଗୋଟି ଚାରିକୋଣରୁ ସମାନ ଦୂରତାରେ ଆରମ୍ଭ କରନ୍ତି ।"},{"num":"୦୨","title":"ଦୁଇ-ରଙ୍ଗ କୋଣ ଘର","body":"ଦୁଇ ପାର୍ଶ୍ୱର ଲକ୍ଷ୍ୟ ଧାର ମିଶୁଥିବା କୋଣ ଘରେ ଦୁଇଟି ରଙ୍ଗ କୋଣାକୋଣି ଭାବେ ଦେଖାଯାଏ ।"},{"num":"୦୩","title":"୧ମ, ୨ୟ ଓ ୩ୟ ପୋଡିୟମ୍","body":"୧ମ ସ୍ଥାନ ସରିଲେ ବାକି ଖେଳାଳିମାନେ ୨ୟ ଓ ୩ୟ ସ୍ଥାନ ପାଇଁ ଖେଳ ଜାରି ରଖନ୍ତି ।"},{"num":"୦୪","title":"୫ଟି କାଠି ଓ ଡବଲ୍-ଗୋଟି ଡିଆଁ","body":"ପ୍ରତି ଖେଳାଳିଙ୍କୁ ୫ଟି କାଠି ମିଳେ ଏବଂ ଲମ୍ବା ଧାଡ଼ିରେ ଦୁଇ ଗୋଟି ଥିଲେ କୋଣାକୋଣି ଡିଆଁ ହୁଏ ।"}],"highlightsHeading":"ଶ୍ରେଷ୍ଠ ୪-ଖେଳାଳି ବୋର୍ଡ","highlightsSubtitle":"୪-ଦିଗ C4 ସମାନତାରେ ନିର୍ମିତ ବୋର୍ଡଗୁଡ଼ିକ ।","highlights":[{"tag":"L୧୪ ଓ L୨୦","title":"କୋଣ ରସ୍ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି","body":"ପ୍ରତ୍ୟେକ ଗୋଟି ନିଜ କୋଣରୁ ୨୦ ଘର ଦୂର ବିପରୀତ କୋଣକୁ ଦୌଡ଼େ ।","cta":"କୋଣ ରସ୍ ଖେଳନ୍ତୁ"},{"tag":"L୧୨ ଓ L୧୯","title":"ମହାନଦୀ ମୁକୁଟ ଓ ଚାରମିନାର ମୁକୁଟ","body":"ସବୁ କୋଣରୁ ୧୦ ଘର ଦୂରରେ ଥିବା ମଝି ସୁନା ରାଜମୁକୁଟ ପାଇଁ ଲଢ଼େଇ ।","cta":"ରାଜମୁକୁଟ ଖେଳନ୍ତୁ"},{"tag":"L୭ ଓ L୮","title":"କୋଣାର୍କ କୋଣ ଓ କୋଣ ଦୁର୍ଗ","body":"୯×୯ ବୋର୍ଡରେ କେବଳ କୋଣ ଘରେ ପହଞ୍ଚିଲେ ହିଁ ବିଜୟ ମିଳେ ।","cta":"କୋଣ ମୋଡ୍ ଖେଳନ୍ତୁ"}],"faqHeading":"୪-ଖେଳାଳି ପ୍ରଶ୍ନୋତ୍ତର","faqs":[{"q":"୧ମ ଖେଳାଳି ଜିତିଲେ ୪P ଖେଳ ବନ୍ଦ ହୁଏ କି?","a":"ନାହିଁ, ୨ୟ ଓ ୩ୟ ପୋଡିୟମ୍ ସ୍ଥାନ ନିର୍ଣ୍ଣୟ ପାଇଁ ଖେଳ ଜାରି ରହେ ।"},{"q":"କୋଣ ଘରେ ଦୁଇଟି ରଙ୍ଗ କାହିଁକି ଥାଏ?","a":"କାରଣ କୋଣ ଘର ଦୁଇ ପାଖର ଖେଳାଳିଙ୍କ ଲକ୍ଷ୍ୟ ଧାରରେ ପଡ଼ିଥାଏ ।"},{"q":"୯×୧୩ ରେ ୪-କୋଣ କିପରି କାମ କରେ?","a":"ଚାରୋଟି କୋଣରୁ ମଝି କିମ୍ବା ବିପରୀତ କୋଣର ଦୂରତା ସମାନ ରହେ ।"},{"q":"ଅନଲାଇନ୍ ରୁମ୍‌ରେ ମଣିଷ ଓ ବଟ୍ ମିଶି ଖେଳିପାରିବେ କି?","a":"ହଁ, ଖାଲି ସିଟ୍‌ରେ ବଟ୍ ଆପେ ଖେଳେ ।"}],"brandName":"ଦେଶୀ କ୍ୱୋରିଡୋର","desiGames":"ଦେଶୀ ଗେମ୍ସ","navRules":"ନିୟମ","navArenas":"ମୋଡ୍","navFaq":"ପ୍ରଶ୍ନୋତ୍ତର","playNav":"ଖେଳନ୍ତୁ","onlineRoom":"୪-କୋଣ ରସ୍ ଖେଳ","moreModesLabel":"ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା","popularLabel":"ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ","footerNote":"ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ","spBadge":"ପ୍ରାୟୋଜିତ","spDesc":"ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ — Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍","spCta":"ଡାଉନଲୋଡ୍ କରନ୍ତୁ","allHomeLabel":"ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍"}};
+        var MODE_LABELS = {"en":{"wall-rush":"Wall Rush","quoridor-online":"Quoridor Online","quoridor-game":"Quoridor Game","corridor-game":"Corridor Game","wall-chess":"Wall Chess","4-player-quoridor":"4-Player Quoridor","center-crown":"Center Crown","odia-quoridor":"Odia Quoridor"},"odia":{"wall-rush":"ୱାଲ୍‌ରସ୍","quoridor-online":"କ୍ୱୋରିଡୋର ଅନଲାଇନ୍","quoridor-game":"କ୍ୱୋରିଡୋର ଗେମ୍","corridor-game":"ଗଳି ରଣନୀତି","wall-chess":"ୱାଲ୍ ଚେସ୍","4-player-quoridor":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର","center-crown":"ମଝି ରାଜମୁକୁଟ","odia-quoridor":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର"}};
+        var PLAY_URLS = {
+          en: "https://desiquoridor.netlify.app/?level=corner-rush-13&players=4",
+          odia: "https://desiquoridor.netlify.app/odia?level=corner-rush-13&players=4"
+        };
+
+        function flattenDict(lang) {
+          var src = COPY[lang] || COPY.en;
+          var flat = {
+            brandName: src.brandName,
+            desiGames: src.desiGames,
+            navRules: src.navRules,
+            navArenas: src.navArenas,
+            navFaq: src.navFaq,
+            playNav: src.playNav,
+            kicker: src.kicker,
+            h1: src.h1,
+            summary: src.summary,
+            playBtn: src.playBtn,
+            secondaryBtn: src.secondaryBtn,
+            boardCaption: src.boardCaption,
+            rulesHeading: src.rulesHeading,
+            rulesSubtitle: src.rulesSubtitle,
+            highlightsHeading: src.highlightsHeading,
+            highlightsSubtitle: src.highlightsSubtitle,
+            faqHeading: src.faqHeading,
+            moreModesLabel: src.moreModesLabel,
+            popularLabel: src.popularLabel,
+            footerNote: src.footerNote,
+            spBadge: src.spBadge,
+            spDesc: src.spDesc,
+            spCta: src.spCta,
+            allHomeLabel: src.allHomeLabel
+          };
+          src.steps.forEach(function (st, idx) {
+            flat['step' + idx + 'Num'] = st.num;
+            flat['step' + idx + 'Title'] = st.title;
+            flat['step' + idx + 'Body'] = st.body;
+          });
+          src.highlights.forEach(function (hl, idx) {
+            flat['hl' + idx + 'Tag'] = hl.tag;
+            flat['hl' + idx + 'Title'] = hl.title;
+            flat['hl' + idx + 'Body'] = hl.body;
+            flat['hl' + idx + 'Cta'] = hl.cta;
+          });
+          src.faqs.forEach(function (fq, idx) {
+            flat['faq' + idx + 'Q'] = fq.q;
+            flat['faq' + idx + 'A'] = fq.a;
+          });
+          return { title: src.title, flat: flat };
+        }
+
+        function applyLang(lang) {
+          var res = flattenDict(lang);
+          document.documentElement.lang = lang === 'odia' ? 'or' : 'en';
+          document.title = res.title;
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-i18n');
+            if (res.flat[key]) nodes[i].textContent = res.flat[key];
+          }
+          var modeLabels = MODE_LABELS[lang] || MODE_LABELS.en;
+          var pills = document.querySelectorAll('[data-mode-slug]');
+          for (var m = 0; m < pills.length; m++) {
+            var slug = pills[m].getAttribute('data-mode-slug');
+            if (modeLabels[slug]) pills[m].textContent = modeLabels[slug];
+          }
+          var playHref = PLAY_URLS[lang] || PLAY_URLS.en;
+          var links = document.querySelectorAll('[data-play-link]');
+          for (var l = 0; l < links.length; l++) {
+            links[l].setAttribute('href', playHref);
+          }
+          var btns = document.querySelectorAll('[data-gh-lang]');
+          for (var b = 0; b < btns.length; b++) {
+            btns[b].classList.toggle('is-active', btns[b].getAttribute('data-gh-lang') === lang);
+          }
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').toLowerCase();
+        if (qLang === 'or' || qLang === 'od' || qLang === 'odia') {
+          applyLang('odia');
+        } else if (qLang === 'en' || qLang === 'english') {
+          applyLang('en');
+        }
+
+        var btns = document.querySelectorAll('[data-gh-lang]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var next = this.getAttribute('data-gh-lang');
+            applyLang(next);
+            try {
+              var url = new URL(window.location.href);
+              if (next === 'odia') url.searchParams.set('lang', 'or');
+              else url.searchParams.delete('lang');
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

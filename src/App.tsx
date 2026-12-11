@@ -18,12 +18,13 @@ import {
 import {
   applyGameAction,
   createMatchState,
+  getBoardDimensions,
   getCurrentPlayer,
   getPlayerObjectiveDistance,
+  validateWallPlacement,
 } from './game/engine';
 import { chooseBotAction } from './game/bot';
 import {
-  DESI_GAMES_HOME_URL,
   SavedCustomBoard,
   deleteSavedCustomBoard,
   extractCustomBoardId,
@@ -70,7 +71,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { WebRTCLobbyModal } from './components/WebRTCLobbyModal';
 import { CustomBoardModal } from './components/CustomBoardModal';
-import { PauseModal, RulesModal, VictoryModal } from './components/GameModals';
+import { LeaveConfirmModal, PauseModal, RulesModal, VictoryModal } from './components/GameModals';
 
 type ScreenState = 'home' | 'title' | 'playing' | 'paused' | 'gameover';
 
@@ -145,7 +146,7 @@ export default function App() {
 
   // Tactile input state
   const [interactionMode, setInteractionMode] = useState<'auto' | 'move' | 'wall'>('auto');
-  const [wallOrientation, setWallOrientation] = useState<Orientation>('H');
+  const [stagedWall, setStagedWall] = useState<Omit<Wall, 'owner'> | null>(null);
   const [feedbackNotice, setFeedbackNotice] = useState<string | null>(null);
   const [hoverWallReason, setHoverWallReason] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
@@ -154,6 +155,7 @@ export default function App() {
   const [rulesOpen, setRulesOpen] = useState(false);
   const [onlineModalOpen, setOnlineModalOpen] = useState(false);
   const [customDesignerOpen, setCustomDesignerOpen] = useState(false);
+  const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
   const [onlineModalTab, setOnlineModalTab] = useState<'host' | 'join' | 'live'>('host');
   const [initialJoinCode, setInitialJoinCode] = useState('');
   const [copiedHeaderCode, setCopiedHeaderCode] = useState(false);
@@ -256,6 +258,7 @@ export default function App() {
       }
 
       setMatchState(next);
+      setStagedWall(null);
       if (roomRef.current?.getRole() === 'host') {
         roomRef.current.hostBroadcastState(next);
       }
@@ -375,6 +378,7 @@ export default function App() {
       const fresh = createMatchState(levelId, count, overrides, limit, boardCfg, firstMove);
       setMatchState(fresh);
       setInteractionMode('auto');
+      setStagedWall(null);
       setFeedbackNotice(null);
       setScreen('playing');
       (document.activeElement as HTMLElement | null)?.blur?.();
@@ -391,7 +395,7 @@ export default function App() {
     ]
   );
 
-  // Support ?autostart=1 and ?room=SBXXXX query params
+  // Support ?autostart=1, ?level=, ?players=, and ?room=SBXXXX query params
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const roomParam = params.get('room');
@@ -405,15 +409,22 @@ export default function App() {
         return;
       }
     }
-    if (params.get('autostart') === '1') {
-      const levelParam = params.get('level');
-      const playersParam = Number(params.get('players'));
-      const validCount: PlayerCount =
-        playersParam === 3 || playersParam === 4 ? playersParam : 2;
-      const lvl =
-        levelParam && LEVELS.some((l) => l.id === levelParam) ? levelParam : LEVELS[0].id;
+
+    const levelParam = params.get('level');
+    const playersParam = Number(params.get('players'));
+    const hasValidPlayers = playersParam === 2 || playersParam === 3 || playersParam === 4;
+    const validCount: PlayerCount = hasValidPlayers ? (playersParam as PlayerCount) : 2;
+    const hasValidLevel = !!(levelParam && LEVELS.some((l) => l.id === levelParam));
+    const lvl = hasValidLevel ? levelParam! : LEVELS[0].id;
+
+    if (hasValidLevel) {
       setSelectedLevelId(lvl);
+    }
+    if (hasValidPlayers) {
       setPlayerCount(validCount);
+    }
+
+    if (params.get('autostart') === '1') {
       startLocalMatch(lvl, validCount, 'bots', stickLimit, activeCustomBoard, 'south');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -460,11 +471,9 @@ export default function App() {
         if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
           e.preventDefault();
           setScreen('paused');
-        } else if (e.key.toLowerCase() === 'r') {
-          e.preventDefault();
-          setWallOrientation((o) => (o === 'H' ? 'V' : 'H'));
         } else if (e.key.toLowerCase() === 'w') {
           e.preventDefault();
+          setStagedWall(null);
           setInteractionMode((m) => (m === 'wall' ? 'auto' : 'wall'));
         } else if (e.key.toLowerCase() === 'm') {
           e.preventDefault();
@@ -517,11 +526,37 @@ export default function App() {
   };
 
   const handleMovePawn = (to: Coord) => {
+    setStagedWall(null);
     dispatchLocalPlayerAction({ type: 'move', playerId: activePlayer.id, to });
   };
 
   const handlePlaceWall = (wall: Omit<Wall, 'owner'>) => {
+    setStagedWall(null);
     dispatchLocalPlayerAction({ type: 'wall', playerId: activePlayer.id, wall });
+  };
+
+  const handleConfirmStagedWall = () => {
+    if (!stagedWall) return;
+    const check = validateWallPlacement(matchState, activePlayer.id, stagedWall);
+    if (!check.valid) {
+      soundEngine.playInvalid();
+      showNotice(check.reason || 'Illegal wall placement.');
+      setStagedWall(null);
+      return;
+    }
+    handlePlaceWall(stagedWall);
+  };
+
+  const handleRotateStagedWall = () => {
+    if (!stagedWall) return;
+    const dims = getBoardDimensions(matchState);
+    const nextO: Orientation = stagedWall.orientation === 'H' ? 'V' : 'H';
+    const nextWall: Omit<Wall, 'owner'> = {
+      r: Math.min(stagedWall.r, dims.rows - 2),
+      c: Math.min(stagedWall.c, dims.cols - 2),
+      orientation: nextO,
+    };
+    setStagedWall(nextWall);
   };
 
   // Save / Import / Delete Custom Board helpers
@@ -651,6 +686,29 @@ export default function App() {
     setRoomMessage('');
   };
 
+  const requestExitMatch = () => {
+    if (matchState.winnerId === null || networkRole !== 'none') {
+      setLeaveConfirmOpen(true);
+      return;
+    }
+    setStagedWall(null);
+    setScreen('title');
+  };
+
+  const confirmExitMatch = () => {
+    setLeaveConfirmOpen(false);
+    setStagedWall(null);
+    if (networkRole !== 'none') {
+      roomRef.current?.destroy();
+      setNetworkRole('none');
+      setAssignedSide('south');
+      setLobby(null);
+      setRoomStatus('idle');
+      setRoomMessage('');
+    }
+    setScreen('title');
+  };
+
   const handleUpdatePlayerName = (name: string) => {
     setProgress((prev) => {
       const updated = { ...prev, playerName: name };
@@ -708,19 +766,26 @@ export default function App() {
 
   const isCustomMatch = isCustomSelectionId(matchState.levelId);
   const currentLevel = getLevelById(matchState.levelId);
+  const activeMatchDims = getBoardDimensions(matchState);
+  const isTallMatchBoard = activeMatchDims.rows > activeMatchDims.cols;
   const currentBoardTitle = isCustomMatch
     ? matchState.customBoardName || t.title.customBoardBadge
     : `L${formatNum(currentLevel.index, lang)} · ${t.levels[currentLevel.id]?.name ?? currentLevel.name}`;
 
   const objectiveSummary = useMemo(() => {
+    const isCornerSpawn = (matchState.spawnMode ?? 'edges') === 'corners';
     if (matchState.goalMode === 'opposite') return t.hud.objectiveOpposite;
+    if (matchState.goalMode === 'bottom_to_top') return t.hud.objectiveBottomToTop;
+    if (matchState.goalMode === 'corner') {
+      return isCornerSpawn ? t.hud.objectiveCornerDiagonal : t.hud.objectiveCorner;
+    }
     if (matchState.goalMode === 'crown') return t.hud.objectiveCrown;
     if (matchState.crownHolderId) {
       const holder = matchState.players.find((p) => p.id === matchState.crownHolderId);
       return `${holder?.name ?? ''} ${t.hud.objectiveCarrierAlert}`;
     }
-    return t.hud.objectiveCrownEscape;
-  }, [matchState.goalMode, matchState.crownHolderId, matchState.players, t]);
+    return isCornerSpawn ? t.hud.objectiveCrownCornerEscape : t.hud.objectiveCrownEscape;
+  }, [matchState.goalMode, matchState.spawnMode, matchState.crownHolderId, matchState.players, t]);
 
   const copyRoomHeader = () => {
     if (!lobby?.code) return;
@@ -876,20 +941,22 @@ export default function App() {
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 type="button"
-                onClick={() => setScreen('title')}
+                data-testid="hud-back-logo-btn"
+                onClick={requestExitMatch}
                 className="hover:opacity-90 transition-opacity cursor-pointer"
                 aria-label={t.hud.returnToTitle}
               >
                 <DesiGaliLogo compact />
               </button>
-              <a
-                href={DESI_GAMES_HOME_URL}
-                aria-label={t.brand.homeAria}
-                className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0d2017] border border-[#274b3a] text-xs font-semibold text-[#cfe0d6] hover:text-white hover:bg-[#163628] whitespace-nowrap"
+              <button
+                type="button"
+                data-testid="mobile-hud-boards-btn"
+                onClick={requestExitMatch}
+                className="sm:hidden inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0d2017] border border-[#274b3a] text-[11px] font-semibold text-[#fde68a] hover:bg-[#163628] whitespace-nowrap cursor-pointer"
               >
-                <ArrowLeft className="w-3 h-3 text-[#fbbf24]" aria-hidden="true" />
-                {t.brand.homeBtn}
-              </a>
+                <ArrowLeft className="w-3 h-3" aria-hidden="true" />
+                {t.title.boardsBtn}
+              </button>
               <span className="hidden sm:inline text-[#4e7361]" aria-hidden="true">
                 /
               </span>
@@ -897,7 +964,8 @@ export default function App() {
                 <span className="font-semibold text-[#f7f2e8] whitespace-nowrap">
                   {currentBoardTitle}
                 </span>
-                {matchState.goalMode !== 'opposite' && (
+                {(matchState.goalMode === 'crown' ||
+                  matchState.goalMode === 'crown_then_opposite') && (
                   <CrownIcon className="w-4 h-4 shrink-0" />
                 )}
               </div>
@@ -1016,17 +1084,26 @@ export default function App() {
           <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 pb-5 pt-2 sm:pt-1 flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-10">
             {/* Compact mobile level indicator */}
             <div className="sm:hidden w-full flex items-center justify-between text-xs text-[#b7cec0] px-1">
-              <span className="font-semibold text-[#f7f2e8] inline-flex items-center gap-1.5">
+              <span className="font-semibold text-[#f7f2e8] inline-flex items-center gap-1.5 truncate">
                 {currentBoardTitle}
-                {matchState.goalMode !== 'opposite' && <CrownIcon className="w-3.5 h-3.5" />}
+                {(matchState.goalMode === 'crown' ||
+                  matchState.goalMode === 'crown_then_opposite') && (
+                  <CrownIcon className="w-3.5 h-3.5 shrink-0" />
+                )}
               </span>
-              <span className="font-mono-num">
+              <span className="font-mono-num shrink-0">
                 {t.hud.turnLabel} {formatNum(matchState.turnCount + 1, lang)}
               </span>
             </div>
 
             {/* Focal Board Stage */}
-            <div className="relative w-full px-2 sm:px-0 mt-1 sm:mt-0 max-w-[min(94vw,580px)] lg:max-w-[min(74vh,640px)] flex flex-col items-center">
+            <div
+              className={`relative w-full px-2 sm:px-0 mt-1 sm:mt-0 flex flex-col items-center ${
+                isTallMatchBoard
+                  ? 'max-w-[min(86vw,calc(54dvh*9/13))] sm:max-w-[min(88vw,calc(68dvh*9/13))] lg:max-w-[min(56dvh,420px)]'
+                  : 'max-w-[min(94vw,580px)] lg:max-w-[min(74vh,640px)]'
+              }`}
+            >
               {/* Floating Online Emoji Reaction Toasts (non-blocking, auto-fade) */}
               {activeReactions.length > 0 && (
                 <div
@@ -1061,22 +1138,60 @@ export default function App() {
                 </div>
               )}
 
-              <GameBoard
-                state={matchState}
-                interactionMode={interactionMode}
-                wallOrientation={wallOrientation}
-                canLocalAct={canLocalAct}
-                onMovePawn={handleMovePawn}
-                onPlaceWall={handlePlaceWall}
-                onHoverWallReason={setHoverWallReason}
-                onInvalidFeedback={(reason) => {
-                  soundEngine.playInvalid();
-                  showNotice(reason);
-                }}
-              />
+              <div className="w-full shrink-0 relative z-10">
+                <GameBoard
+                  state={matchState}
+                  interactionMode={interactionMode}
+                  stagedWall={stagedWall}
+                  canLocalAct={canLocalAct}
+                  onMovePawn={handleMovePawn}
+                  onPlaceWall={handlePlaceWall}
+                  onStageWall={setStagedWall}
+                  onHoverWallReason={setHoverWallReason}
+                  onInvalidFeedback={(reason) => {
+                    soundEngine.playInvalid();
+                    showNotice(reason);
+                  }}
+                />
+              </div>
+
+              {/* Mobile / Touch Stick Confirmation Bar — docked above board/viewport so it never hides behind the board */}
+              {stagedWall && canLocalAct && (
+                <div
+                  data-testid="staged-stick-controls"
+                  className="fixed bottom-3 inset-x-3 z-50 lg:static lg:z-40 lg:mt-3.5 max-w-[420px] mx-auto px-2.5 py-2 rounded-xl bg-[#0b1d15]/95 border border-[#3a6b54] shadow-[0_10px_28px_rgba(0,0,0,0.65)] flex items-center justify-center gap-2"
+                >
+                  <button
+                    type="button"
+                    data-testid="confirm-staged-stick-btn"
+                    onClick={handleConfirmStagedWall}
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#e33429] hover:bg-[#cc2b21] text-white text-xs font-bold shadow-md whitespace-nowrap cursor-pointer"
+                  >
+                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    {t.hud.confirmStick}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="rotate-staged-stick-btn"
+                    onClick={handleRotateStagedWall}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#153628] hover:bg-[#1e4a37] border border-[#2f5e48] text-[#e6f0ea] text-xs font-semibold whitespace-nowrap cursor-pointer"
+                  >
+                    <RotateCw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    {t.hud.rotateStick}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="cancel-staged-stick-btn"
+                    onClick={() => setStagedWall(null)}
+                    className="px-3 py-2 rounded-lg bg-[#0d2017] hover:bg-[#173527] border border-[#274b3a] text-[#b8cfc2] text-xs font-semibold whitespace-nowrap cursor-pointer"
+                  >
+                    {t.hud.cancelStick}
+                  </button>
+                </div>
+              )}
 
               {/* Subtle status / podium / illegal-stick feedback line */}
-              <div className="mt-5 sm:mt-4 min-h-[22px] text-center text-xs sm:text-sm font-medium">
+              <div className="mt-3 sm:mt-4 min-h-[22px] text-center text-xs sm:text-sm font-medium">
                 {feedbackNotice || hoverWallReason ? (
                   <span className="text-[#fde68a]" role="status">
                     {feedbackNotice || hoverWallReason}
@@ -1155,7 +1270,10 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => setInteractionMode('auto')}
+                      onClick={() => {
+                        setStagedWall(null);
+                        setInteractionMode('auto');
+                      }}
                       aria-pressed={interactionMode !== 'wall'}
                       className={`inline-flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                         interactionMode !== 'wall'
@@ -1170,7 +1288,10 @@ export default function App() {
                     <button
                       type="button"
                       disabled={!canUseStickTool}
-                      onClick={() => setInteractionMode((m) => (m === 'wall' ? 'auto' : 'wall'))}
+                      onClick={() => {
+                        setStagedWall(null);
+                        setInteractionMode((m) => (m === 'wall' ? 'auto' : 'wall'));
+                      }}
                       aria-pressed={interactionMode === 'wall'}
                       className={`inline-flex items-center justify-center gap-2 py-2 sm:py-2.5 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
                         !canUseStickTool
@@ -1186,16 +1307,12 @@ export default function App() {
                   </div>
 
                   {interactionMode === 'wall' && (
-                    <button
-                      type="button"
-                      onClick={() => setWallOrientation((o) => (o === 'H' ? 'V' : 'H'))}
-                      className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-[#163829] hover:bg-[#1e4b37] border border-[#2e5e49] text-xs font-semibold text-[#e6f0ea] cursor-pointer"
+                    <p
+                      data-testid="direct-groove-hint"
+                      className="text-[11px] text-[#fde68a] bg-[#143023]/90 border border-[#2a5240] rounded-lg px-2.5 py-2 text-center leading-snug"
                     >
-                      <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
-                      {wallOrientation === 'H'
-                        ? t.hud.orientationHorizontal
-                        : t.hud.orientationVertical}
-                    </button>
+                      {t.hud.stickGrooveHint}
+                    </p>
                   )}
                 </div>
               )}
@@ -1216,9 +1333,10 @@ export default function App() {
                     const dist = getPlayerObjectiveDistance(
                       p,
                       matchState.goalMode,
-                      matchState.boardSize,
+                      matchState,
                       matchState.walls,
-                      matchState.crownHolderId
+                      matchState.crownHolderId,
+                      matchState.spawnMode ?? 'edges'
                     );
                     const pal = PLAYER_PALETTES[p.id];
                     const rankText = p.finishRank ? rankLabels[p.finishRank - 1] : null;
@@ -1509,7 +1627,14 @@ export default function App() {
         levelName={currentBoardTitle}
         onResume={() => setScreen('playing')}
         onRestart={handleRestartMatch}
-        onQuitToTitle={() => setScreen('title')}
+        onQuitToTitle={requestExitMatch}
+      />
+
+      <LeaveConfirmModal
+        open={leaveConfirmOpen}
+        isOnlineRoom={networkRole !== 'none'}
+        onStay={() => setLeaveConfirmOpen(false)}
+        onConfirmLeave={confirmExitMatch}
       />
 
       {screen === 'gameover' && (
@@ -1523,7 +1648,7 @@ export default function App() {
           onStartRound2Voted={handleStartRound2Voted}
           onPlayAgain={handleRestartMatch}
           onNextLevel={handleNextLevel}
-          onQuitToTitle={() => setScreen('title')}
+          onQuitToTitle={requestExitMatch}
         />
       )}
     </>

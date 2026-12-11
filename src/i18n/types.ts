@@ -20,6 +20,8 @@ export interface TranslationDictionary {
   };
   goal: {
     opposite: string;
+    bottomToTop: string;
+    corner: string;
     crown: string;
     crownThenOpposite: string;
   };
@@ -34,6 +36,15 @@ export interface TranslationDictionary {
     firstMoveRandom: string;
     stickLimit: string;
     chooseBoard: string;
+    boardsBtn: string;
+    filterAll: string;
+    filterCorners: string;
+    filterTall: string;
+    filterSquare: string;
+    filterRace: string;
+    filterCorner: string;
+    filterCustom: string;
+    cornerStartsTag: string;
     cleared: string;
     customBoardBadge: string;
     designCustomBoard: string;
@@ -84,6 +95,10 @@ export interface TranslationDictionary {
     stickTool: string;
     orientationHorizontal: string;
     orientationVertical: string;
+    stickGrooveHint: string;
+    confirmStick: string;
+    cancelStick: string;
+    rotateStick: string;
     playersHeader: string;
     sticksSteps: string;
     zeroSticks: string;
@@ -97,8 +112,12 @@ export interface TranslationDictionary {
     rank3: string;
     rank4: string;
     objectiveOpposite: string;
+    objectiveBottomToTop: string;
+    objectiveCorner: string;
+    objectiveCornerDiagonal: string;
     objectiveCrown: string;
     objectiveCrownEscape: string;
+    objectiveCrownCornerEscape: string;
     objectiveCarrierAlert: string;
     finishedContinueNotice: string;
     claimedCrownNotice: string;
@@ -194,6 +213,9 @@ export interface TranslationDictionary {
     boardNamePlaceholder: string;
     boardSizeLabel: string;
     objectiveLabel: string;
+    startPositionsLabel: string;
+    edgeStarts: string;
+    cornerStarts: string;
     fairSymmetryLabel: string;
     fairSymmetryHint: string;
     freeDrawHint: string;
@@ -242,6 +264,11 @@ export interface TranslationDictionary {
     nextLevel: string;
     playAgain: string;
     titleBtn: string;
+    leaveConfirmTitle: string;
+    leaveConfirmLocalBody: string;
+    leaveConfirmOnlineBody: string;
+    stayInMatchBtn: string;
+    leaveMatchBtn: string;
   };
   sponsor: {
     ariaLabel: string;

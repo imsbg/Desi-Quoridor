@@ -6,12 +6,12 @@ import { TranslationDictionary } from './types';
  */
 export const enTranslations: TranslationDictionary = {
   meta: {
-    title: 'Desi Quoridor — Fair 2P–4P Corridor & Center Crown Board Game',
+    title: 'Desi Quoridor — 2P–4P Corridor & Center Crown Board Game',
     description:
-      'Play Desi Quoridor in English and Odia: a fair 2, 3, and 4 player corridor and Center Crown strategy board game with custom boards, Easy/Smart/Master bots, stick limits, online emojis, and live SB rooms.',
-    ogTitle: 'Desi Quoridor — Fair 2P–4P Corridor & Center Crown Board Game',
+      'Play Desi Quoridor in English and Odia: 2, 3, and 4 player corridor and Center Crown strategy board game with custom boards, Easy/Smart/Master bots, stick limits, online emojis, and live SB rooms.',
+    ogTitle: 'Desi Quoridor — 2P–4P Corridor & Center Crown Board Game',
     ogDescription:
-      'Race to the opposite side or claim the Center Crown in fair 2P, 3P, or 4P Desi Quoridor matches across symmetric and custom boards with live SB online rooms.',
+      'Race to the opposite side or claim the Center Crown in 2P, 3P, or 4P Desi Quoridor matches across symmetric and custom boards with live SB online rooms.',
   },
   brand: {
     name: 'Desi Quoridor',
@@ -26,6 +26,8 @@ export const enTranslations: TranslationDictionary = {
   },
   goal: {
     opposite: 'Opposite Side',
+    bottomToTop: 'Bottom to Top ↑',
+    corner: 'Corner Only',
     crown: 'Center Crown',
     crownThenOpposite: 'Crown & Cross',
   },
@@ -54,6 +56,70 @@ export const enTranslations: TranslationDictionary = {
       name: 'Grand Darbar Blitz',
       subtitle: 'Fast symmetric 7x7 inner court showdown for the Center Crown.',
     },
+    'konark-corner': {
+      name: 'Konark Corners',
+      subtitle: 'Open 9x9 Corner Only race — reach either opposite corner square to win.',
+    },
+    'chauk-corner-fort': {
+      name: 'Corner Bastion',
+      subtitle: '9x9 Corner Only fortresses shielding all four diagonal corner finishes.',
+    },
+    'wallrush-court': {
+      name: 'WallRush 9x13',
+      subtitle: 'Tall 9x13 rectangular tournament court — long tactical sprint to the finish.',
+    },
+    'twin-bridges-13': {
+      name: 'Twin Bridges 9x13',
+      subtitle: '9x13 tall court with symmetric outer bridges and central alleyways.',
+    },
+    'zigzag-gali-13': {
+      name: 'Zigzag Gali 9x13',
+      subtitle: 'Staggered 9x13 rotational chicanes rewarding clever corridor sticks.',
+    },
+    'mahanadi-crown-13': {
+      name: 'Mahanadi Crown 9x13',
+      subtitle: '4-corner 9x13 plaza — all 4 corners race equally to the Golden Center Crown.',
+    },
+    'diamond-vault-13': {
+      name: 'Diamond Vault 9x13',
+      subtitle: '4-corner 9x13 Crown & Cross — claim the Center Crown and break to the opposite corner.',
+    },
+    'corner-rush-13': {
+      name: 'Corner Rush 9x13',
+      subtitle: '4-corner 9x13 diagonal sprint — every side races equally to its opposite corner.',
+    },
+    'wallrush-sprint-13': {
+      name: 'WallRush Sprint 9x13',
+      subtitle: 'Same-side 9x13 race — everyone starts at the bottom and sprints to the top Finish!',
+    },
+    'wallrush-barriers-13': {
+      name: 'WallRush Gali 9x13',
+      subtitle: '9x13 bottom-to-top sprint with symmetric staggered corridor gates.',
+    },
+    'wallrush-climb-9': {
+      name: 'Shikhar Climb 9x9',
+      subtitle: 'Fast 9x9 bottom-to-top ascent — weave past central twin pillars to reach the top.',
+    },
+    'gali-gauntlet-13': {
+      name: 'Gali Gauntlet 9x13',
+      subtitle: 'Balanced 9x13 central fortress — break past twin outer walls in Opposite Side mode.',
+    },
+    'charminar-corners-13': {
+      name: 'Charminar Crown 9x13',
+      subtitle: '4-corner 9x13 arena with twin sanctum arches guarding the Center Crown.',
+    },
+    'kalinga-diagonal-13': {
+      name: 'Kalinga Diagonal 9x13',
+      subtitle: '4-corner 9x13 race — symmetrical pillars guard every diagonal escape route.',
+    },
+    'samrat-sanctum-10': {
+      name: 'Samrat Sanctum 10x10',
+      subtitle: 'Grand 4-corner 10x10 square arena — equal path to the 4-tile Center Crown.',
+    },
+    'navaratna-corners-9': {
+      name: 'Navaratna Cross 9x9',
+      subtitle: '4-corner 9x9 Crown & Cross — grab the Center Crown and escape diagonally.',
+    },
   },
   title: {
     players: 'Players',
@@ -65,6 +131,15 @@ export const enTranslations: TranslationDictionary = {
     firstMoveRandom: 'Random',
     stickLimit: 'Sticks Limit',
     chooseBoard: 'Choose Board / Level',
+    boardsBtn: 'Boards',
+    filterAll: 'All',
+    filterCorners: '4-Corner',
+    filterTall: '9×13',
+    filterSquare: '9×9 / 7×7',
+    filterRace: 'Race ↑',
+    filterCorner: 'Corner',
+    filterCustom: 'Custom',
+    cornerStartsTag: '4-Corner',
     cleared: 'cleared',
     customBoardBadge: 'Custom Board',
     designCustomBoard: 'Design Custom Board',
@@ -84,7 +159,7 @@ export const enTranslations: TranslationDictionary = {
     sticksEach: 'Sticks Each',
     unlimitedSticksLabel: 'Unlimited Sticks (∞)',
     footerHint:
-      'Enter to start · Click highlighted square to move · Click any groove to place stick · R to rotate · P to pause',
+      'Enter to start · Tap square to move · Tap any horizontal or vertical groove to place stick · P to pause',
   },
   botLevel: {
     easy: 'Easy',
@@ -117,6 +192,10 @@ export const enTranslations: TranslationDictionary = {
     stickTool: 'Stick [W]',
     orientationHorizontal: 'Orientation: Horizontal [R]',
     orientationVertical: 'Orientation: Vertical [R]',
+    stickGrooveHint: 'Tap any horizontal or vertical line groove directly to place a stick.',
+    confirmStick: 'Place Stick',
+    cancelStick: 'Cancel',
+    rotateStick: 'Flip H/V',
     playersHeader: 'Players',
     sticksSteps: 'Sticks · Steps',
     zeroSticks: '0 sticks',
@@ -130,8 +209,12 @@ export const enTranslations: TranslationDictionary = {
     rank3: '3rd',
     rank4: '4th',
     objectiveOpposite: 'Reach your opposite tinted side',
+    objectiveBottomToTop: 'Everyone starts at the bottom — sprint to the top Finish row!',
+    objectiveCorner: 'Reach either opposite corner square to win',
+    objectiveCornerDiagonal: 'Race from your corner to the diagonally opposite corner to win',
     objectiveCrown: 'Step on the Center Crown to finish and claim your podium rank',
     objectiveCrownEscape: 'Claim the Center Crown, then cross to your opposite edge',
+    objectiveCrownCornerEscape: 'Claim the Center Crown, then escape to your diagonally opposite corner',
     objectiveCarrierAlert: 'holds the Crown — jump them to steal or block their edge!',
     finishedContinueNotice: 'finished {rank}! Match continues for remaining players.',
     claimedCrownNotice: '{name} claimed the Golden Crown!',
@@ -228,8 +311,11 @@ export const enTranslations: TranslationDictionary = {
     boardNamePlaceholder: 'e.g. My Desi Arena',
     boardSizeLabel: 'Board Size',
     objectiveLabel: 'Win Objective',
-    fairSymmetryLabel: '4-Way Fair Symmetry',
-    fairSymmetryHint: 'Mirrors every stick on all 4 sides automatically for equal 2P/3P/4P balance',
+    startPositionsLabel: 'Start Positions',
+    edgeStarts: 'Edge Midpoints',
+    cornerStarts: '4 Corners',
+    fairSymmetryLabel: '4-Way Mirror Symmetry',
+    fairSymmetryHint: 'Mirrors every stick on all 4 sides automatically for symmetric 2P/3P/4P balance',
     freeDrawHint: 'Free placement — place stone sticks on any open groove',
     stickDirectionLabel: 'Stick Direction',
     horizontal: 'Horizontal',
@@ -238,7 +324,8 @@ export const enTranslations: TranslationDictionary = {
     redo: 'Redo',
     clearAll: 'Clear',
     stoneSticksCount: 'Stone Sticks',
-    tapGrooveHint: 'Click any groove between tiles to place or remove a stone barrier stick.',
+    tapGrooveHint:
+      'Tap any horizontal or vertical groove directly to place or remove a stone barrier stick.',
     blockedPathError: 'Cannot place stick there — all 4 sides must keep an open path.',
     useForLocalBtn: 'Save & Select Board',
     hostCustomRoomBtn: 'Host Custom SB Room',
@@ -281,6 +368,11 @@ export const enTranslations: TranslationDictionary = {
     nextLevel: 'Next Level',
     playAgain: 'Play Again',
     titleBtn: 'Title',
+    leaveConfirmTitle: 'Leave Current Match?',
+    leaveConfirmLocalBody: 'This match is still in progress. Going back now will leave your current game.',
+    leaveConfirmOnlineBody: 'You are in a live online room. Leaving now will exit the match room.',
+    stayInMatchBtn: 'Keep Playing',
+    leaveMatchBtn: 'Yes, Leave Match',
   },
   sponsor: {
     ariaLabel: 'Sponsored Application',
@@ -340,15 +432,15 @@ export const enTranslations: TranslationDictionary = {
       'Every preset court is 4-way C4 symmetric so every side starts at an identical shortest-path distance.',
     highlights: [
       {
-        tag: '6 Symmetric Courts',
-        title: 'Opposite Edge & Crown Modes',
-        body: 'Battle across Classic Bazaar, Royal Chowk, Crown & Escape, Haveli Gates, Chakravyuh Crown, and rapid 7×7 Grand Darbar Blitz.',
+        tag: '22 Balanced Courts',
+        title: '4-Corner, 9×13, 10×10 & WallRush ↑',
+        body: 'Battle across 22 symmetric 7×7, 9×9, 10×10, and tall 9×13 arenas featuring 4-Corner starts, Opposite Edge, Bottom-to-Top WallRush, Corner Only, and Golden Crown rules.',
         cta: 'Open Match Setup',
       },
       {
-        tag: '10×10 + JSON Export',
+        tag: '9×13, 10×10 + JSON',
         title: 'Custom Designed Boards',
-        body: 'Craft 7×7, 9×9, or 10×10 arenas with undo/redo and 4-way mirror symmetry. Save multiple boards locally or share verified imsbg.github.io JSON files.',
+        body: 'Craft 7×7, 9×9, 9×13, or 10×10 arenas with undo/redo and mirror symmetry. Save multiple boards locally or share verified imsbg.github.io JSON files.',
         cta: 'Design Custom Board',
       },
       {

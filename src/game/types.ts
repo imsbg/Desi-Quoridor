@@ -4,7 +4,14 @@ export type PlayerCount = 2 | 3 | 4;
 
 export type Orientation = 'H' | 'V';
 
-export type GoalMode = 'opposite' | 'crown' | 'crown_then_opposite';
+export type GoalMode = 'opposite' | 'bottom_to_top' | 'crown' | 'crown_then_opposite' | 'corner';
+
+export type SpawnMode = 'edges' | 'corners';
+
+export interface BoardDimensions {
+  rows: number;
+  cols: number;
+}
 
 export type SeatControl = 'human' | 'bot' | 'remote';
 
@@ -30,7 +37,10 @@ export interface CustomBoardConfig {
   id?: string;
   name: string;
   boardSize: 7 | 9 | 10;
+  boardRows?: number;
+  boardCols?: number;
   goalMode: GoalMode;
+  spawnMode?: SpawnMode;
   presetWalls: Wall[];
   sourceWebsite?: string;
   author?: string;
@@ -58,7 +68,10 @@ export interface LevelConfig {
   name: string;
   subtitle: string;
   boardSize: number;
+  boardRows?: number;
+  boardCols?: number;
   goalMode: GoalMode;
+  spawnMode?: SpawnMode;
   wallsPerPlayer: Record<PlayerCount, number>;
   presetWalls: Wall[];
   difficulty: 'Classic' | 'Tactical' | 'Master';
@@ -83,7 +96,10 @@ export interface MatchState {
   customBoardId?: string | null;
   customBoardName?: string | null;
   boardSize: number;
+  boardRows?: number;
+  boardCols?: number;
   goalMode: GoalMode;
+  spawnMode?: SpawnMode;
   players: PlayerState[];
   walls: Wall[];
   currentTurnIndex: number;

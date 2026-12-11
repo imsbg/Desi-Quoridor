@@ -1,6 +1,6 @@
 import { validateCustomBoardWalls } from './engine';
 import { CUSTOM_LEVEL_ID } from './levels';
-import { CustomBoardConfig, GoalMode, Wall } from './types';
+import { CustomBoardConfig, GoalMode, SpawnMode, Wall } from './types';
 
 export const DESI_QUORIDOR_WEBSITE_URL = 'https://imsbg.github.io/';
 export const DESI_GAMES_HOME_URL = 'https://imsbg.github.io/desigames/';
@@ -24,7 +24,10 @@ export interface CustomBoardJsonEnvelope {
   board: {
     name: string;
     boardSize: 7 | 9 | 10;
+    boardRows?: number;
+    boardCols?: number;
     goalMode: GoalMode;
+    spawnMode?: SpawnMode;
     presetWalls: Wall[];
   };
 }
@@ -64,14 +67,29 @@ function sanitizeBoardConfig(raw: unknown): SavedCustomBoard | null {
   const boardSize = obj.boardSize;
   if (boardSize !== 7 && boardSize !== 9 && boardSize !== 10) return null;
 
+  const rawRows = typeof obj.boardRows === 'number' ? obj.boardRows : boardSize;
+  const rawCols = typeof obj.boardCols === 'number' ? obj.boardCols : boardSize;
+  const isValidSquare = rawRows === boardSize && rawCols === boardSize;
+  const isValid9x13 = boardSize === 9 && rawCols === 9 && rawRows === 13;
+  if (!isValidSquare && !isValid9x13) return null;
+
   const goalMode = obj.goalMode;
   if (
     goalMode !== 'opposite' &&
+    goalMode !== 'bottom_to_top' &&
     goalMode !== 'crown' &&
-    goalMode !== 'crown_then_opposite'
+    goalMode !== 'crown_then_opposite' &&
+    goalMode !== 'corner'
   ) {
     return null;
   }
+
+  const spawnMode: SpawnMode =
+    goalMode === 'bottom_to_top'
+      ? 'edges'
+      : obj.spawnMode === 'corners'
+      ? 'corners'
+      : 'edges';
 
   if (!Array.isArray(obj.presetWalls)) return null;
   const cleanWalls: Wall[] = [];
@@ -80,7 +98,12 @@ function sanitizeBoardConfig(raw: unknown): SavedCustomBoard | null {
     cleanWalls.push({ r: w.r, c: w.c, orientation: w.orientation, owner: 'stone' });
   }
 
-  const check = validateCustomBoardWalls(boardSize, goalMode, cleanWalls);
+  const check = validateCustomBoardWalls(
+    { rows: rawRows, cols: rawCols },
+    goalMode,
+    cleanWalls,
+    spawnMode
+  );
   if (!check.valid) return null;
 
   const name =
@@ -95,7 +118,10 @@ function sanitizeBoardConfig(raw: unknown): SavedCustomBoard | null {
         : createCustomBoardId(),
     name,
     boardSize,
+    boardRows: rawRows,
+    boardCols: rawCols,
     goalMode,
+    spawnMode,
     presetWalls: cleanWalls,
     sourceWebsite:
       typeof obj.sourceWebsite === 'string' && obj.sourceWebsite.trim()
@@ -151,11 +177,22 @@ export function upsertSavedCustomBoard(
   existing: SavedCustomBoard[],
   board: CustomBoardConfig
 ): { list: SavedCustomBoard[]; saved: SavedCustomBoard } {
+  const boardRows = board.boardRows ?? board.boardSize;
+  const boardCols = board.boardCols ?? board.boardSize;
+  const spawnMode: SpawnMode =
+    board.goalMode === 'bottom_to_top'
+      ? 'edges'
+      : board.spawnMode === 'corners'
+      ? 'corners'
+      : 'edges';
   const saved: SavedCustomBoard = {
     id: board.id || createCustomBoardId(),
     name: board.name.trim() || 'My Desi Arena',
     boardSize: board.boardSize,
+    boardRows,
+    boardCols,
     goalMode: board.goalMode,
+    spawnMode,
     presetWalls: board.presetWalls.map((w) => ({
       r: w.r,
       c: w.c,
@@ -190,6 +227,8 @@ export function deleteSavedCustomBoard(
  * https://imsbg.github.io/ so players opening the file can verify the game URL & maker.
  */
 export function exportCustomBoardToJson(board: CustomBoardConfig): string {
+  const boardRows = board.boardRows ?? board.boardSize;
+  const boardCols = board.boardCols ?? board.boardSize;
   const envelope: CustomBoardJsonEnvelope = {
     format: 'desi-quoridor-board',
     version: 1,
@@ -200,7 +239,10 @@ export function exportCustomBoardToJson(board: CustomBoardConfig): string {
     board: {
       name: board.name.trim() || 'My Desi Arena',
       boardSize: board.boardSize,
+      boardRows,
+      boardCols,
       goalMode: board.goalMode,
+      spawnMode: board.goalMode === 'bottom_to_top' ? 'edges' : board.spawnMode ?? 'edges',
       presetWalls: board.presetWalls.map((w) => ({
         r: w.r,
         c: w.c,

@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="or">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23112b20' stroke='%232f624d' stroke-width='3'/%3E%3Crect x='11' y='11' width='42' height='42' rx='6' fill='%23f3ede2'/%3E%3Crect x='26' y='26' width='12' height='12' rx='2.5' fill='%23f6dfa0' stroke='%23c8911e' stroke-width='1.5'/%3E%3Crect x='14' y='37' width='22' height='3.5' rx='1.5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23e33429'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%231e5ef3'/%3E%3C/svg%3E"
+    />
+
+    <title>ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) — ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ</title>
+    <meta name="title" content="ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) — ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ" />
+    <meta name="description" content="ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ଅଙ୍କରେ ଦେଶୀ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ । ମହାନଦୀ ମୁକୁଟ, କୋଣାର୍କ କୋଣ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ବୋର୍ଡରେ ଅନଲାଇନ୍ ଓ ବଟ୍ ସହ ଖେଳନ୍ତୁ ।" />
+    <meta name="keywords" content="ଓଡ଼ିଆ ବୋର୍ଡ ଗେମ୍, ଓଡ଼ିଆ କ୍ୱୋରିଡୋର, Odia board game, ଦେଶୀ ଗେମ୍ସ, କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ" />
+    <meta name="author" content="Sandeep Biswal G" />
+    <meta name="publisher" content="Desi Games · Sandeep Biswal G" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0d2118" />
+
+    <link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/odia-quoridor/" />
+    <link rel="alternate" hreflang="or" href="https://imsbg.github.io/Desi-Quoridor/odia-quoridor/" />
+    <link rel="alternate" hreflang="x-default" href="https://imsbg.github.io/Desi-Quoridor/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Desi Quoridor • Desi Games" />
+    <meta property="og:url" content="https://imsbg.github.io/Desi-Quoridor/odia-quoridor/" />
+    <meta property="og:title" content="ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) — ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ" />
+    <meta property="og:description" content="ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ଅଙ୍କରେ ଦେଶୀ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ । ମହାନଦୀ ମୁକୁଟ, କୋଣାର୍କ କୋଣ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ବୋର୍ଡରେ ଅନଲାଇନ୍ ଓ ବଟ୍ ସହ ଖେଳନ୍ତୁ ।" />
+    <meta property="og:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+    <meta
+      property="og:image:alt"
+      content="ମହାନଦୀ ମୁକୁଟ ୯×୧୩ — ଓଡ଼ିଆ ଇଣ୍ଟରଫେସ୍ ଓ ୪-କୋଣ ସୁନା ରାଜମୁକୁଟ ପଡ଼ିଆ ।"
+    />
+    <meta property="og:locale" content="or_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://imsbg.github.io/Desi-Quoridor/odia-quoridor/" />
+    <meta name="twitter:title" content="ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) — ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ" />
+    <meta name="twitter:description" content="ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ଅଙ୍କରେ ଦେଶୀ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ । ମହାନଦୀ ମୁକୁଟ, କୋଣାର୍କ କୋଣ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ବୋର୍ଡରେ ଅନଲାଇନ୍ ଓ ବଟ୍ ସହ ଖେଳନ୍ତୁ ।" />
+    <meta name="twitter:image" content="https://imsbg.github.io/Desi-Quoridor/og-card.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        background-color: #0e281d;
+        color: #f4efe6;
+        font-family: 'Google Sans', 'Noto Sans Oriya', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #gh-landing {
+        min-height: 100dvh;
+        background-color: #0f2d21;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, rgba(7, 22, 16, 0.52) 85%);
+        background-size: 32px 32px, 32px 32px, 100% 100%;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .gh-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .gh-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gh-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #f7f2e8;
+        min-width: 0;
+      }
+      .gh-brand-title {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .gh-nav-links {
+        display: none;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .gh-nav-links a {
+        color: #c4dbd0;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-nav-links a:hover {
+        color: #ffffff;
+      }
+      .gh-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .gh-lang-box {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 8px;
+        background: #0b1b14;
+        border: 1px solid #244536;
+      }
+      .gh-lang-btn {
+        border: 0;
+        background: transparent;
+        color: #b7cec0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 9px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .gh-lang-btn.is-active {
+        background: #f3ede2;
+        color: #11261c;
+      }
+      .gh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+      .gh-btn-nav {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+      .gh-btn-nav:hover,
+      .gh-btn-primary:hover {
+        background: #cc2b21;
+      }
+      .gh-hero {
+        background: rgba(11, 29, 21, 0.94);
+        border: 1px solid #244737;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+      .gh-kicker {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fbbf24;
+      }
+      .gh-h1 {
+        margin: 10px 0 0;
+        font-size: 26px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-summary {
+        margin: 14px 0 0;
+        max-width: 760px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #c7ddd1;
+      }
+      .gh-hero-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .gh-btn-primary {
+        background: #e33429;
+        color: #ffffff;
+        font-size: 15px;
+        padding: 12px 22px;
+        box-shadow: 0 6px 18px rgba(227, 52, 41, 0.35);
+      }
+      .gh-btn-secondary {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 14px;
+        padding: 12px 18px;
+      }
+      .gh-btn-secondary:hover {
+        background: #e5dccb;
+      }
+      .gh-btn-ghost {
+        background: #0a1912;
+        border: 1px solid #274b3a;
+        color: #cfe2d7;
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+      .gh-btn-ghost:hover {
+        background: #132d21;
+      }
+      .gh-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .gh-board-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .gh-board-svg {
+        width: 100%;
+        max-width: 390px;
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      }
+      .gh-caption {
+        margin: 10px 0 0;
+        max-width: 390px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #a8c4b4;
+      }
+      .gh-section-label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #fbbf24;
+      }
+      .gh-h2 {
+        margin: 6px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #f7f2e8;
+      }
+      .gh-sub {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #b8cfc2;
+        line-height: 1.55;
+      }
+      .gh-cards-2 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .gh-cards-3 {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gh-card {
+        background: rgba(13, 33, 24, 0.95);
+        border: 1px solid #244636;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .gh-card-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fbbf24;
+        margin-right: 8px;
+      }
+      .gh-h3 {
+        margin: 0;
+        display: inline;
+        font-size: 16px;
+        font-weight: 700;
+        color: #f7f2e8;
+      }
+      .gh-card p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #bed5c8;
+      }
+      .gh-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fde68a;
+        text-decoration: none;
+      }
+      .gh-card-link:hover {
+        color: #ffffff;
+      }
+      .gh-crossbar {
+        background: rgba(11, 28, 20, 0.92);
+        border: 1px solid #224333;
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .gh-cross-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .gh-cross-links a,
+      .gh-mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #133023;
+        border: 1px solid #2c5944;
+        color: #e7f1eb;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .gh-cross-links a:hover,
+      .gh-mode-pill:hover {
+        background: #1a402f;
+      }
+      .gh-mode-pill.is-current {
+        background: #f3ede2;
+        border-color: #f3ede2;
+        color: #11261c;
+        font-weight: 700;
+      }
+      .gh-sponsor {
+        position: sticky;
+        bottom: 8px;
+        z-index: 30;
+        background: rgba(11, 29, 21, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid #2c5442;
+        border-radius: 12px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      .gh-sponsor-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .gh-sponsor-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid #2f5a46;
+        background: #163a2b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #f59e0b;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .gh-sponsor-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gh-sponsor-meta {
+        min-width: 0;
+      }
+      .gh-sponsor-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .gh-sponsor-desc {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #9cb8a8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .gh-sponsor-btn {
+        background: #f3ede2;
+        color: #11261c;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 8px 13px;
+        border-radius: 8px;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        #gh-landing {
+          padding: 24px 36px;
+        }
+        .gh-brand-title {
+          font-size: 20px;
+        }
+        .gh-hero {
+          padding: 34px 38px;
+        }
+        .gh-h1 {
+          font-size: 38px;
+        }
+        .gh-h2 {
+          font-size: 28px;
+        }
+        .gh-cards-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .gh-nav-links {
+          display: flex;
+        }
+        .gh-grid-2 {
+          grid-template-columns: 5fr 7fr;
+          gap: 36px;
+        }
+        .gh-cards-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gh-crossbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gh-landing">
+      <div class="gh-wrap">
+        <header class="gh-header">
+          <a class="gh-brand" href="../">
+            <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#112b20" stroke="#2f624d" stroke-width="2.5" />
+              <rect x="10" y="10" width="44" height="44" rx="7" fill="#f3ede2" />
+              <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1" />
+              <rect x="14" y="37.2" width="23" height="3.2" rx="1.6" fill="#e33429" />
+              <circle cx="32" cy="19" r="4.5" fill="#e33429" />
+              <circle cx="32" cy="45" r="4.5" fill="#1e5ef3" />
+            </svg>
+            <span class="gh-brand-title" data-i18n="brandName">ଦେଶୀ କ୍ୱୋରିଡୋର</span>
+          </a>
+
+          <nav class="gh-nav-links" aria-label="Page sections">
+            <a href="https://imsbg.github.io/desigames/" data-i18n="desiGames">ଦେଶୀ ଗେମ୍ସ</a>
+            <a href="#rules" data-i18n="navRules">ନିୟମ</a>
+            <a href="#arenas" data-i18n="navArenas">ମୋଡ୍</a>
+            <a href="#faq" data-i18n="navFaq">ପ୍ରଶ୍ନୋତ୍ତର</a>
+          </nav>
+
+          <div class="gh-header-actions">
+            <div class="gh-lang-box" role="group" aria-label="Switch language">
+              <button type="button" class="gh-lang-btn" data-gh-lang="en">EN</button>
+              <button type="button" class="gh-lang-btn is-active" data-gh-lang="odia">ଓଡ଼ିଆ</button>
+            </div>
+            <a class="gh-btn gh-btn-nav" data-play-link href="https://desiquoridor.netlify.app/odia">
+              <span data-i18n="playNav">ଖେଳନ୍ତୁ</span>
+            </a>
+          </div>
+        </header>
+
+        <main style="display:flex;flex-direction:column;gap:30px;">
+          <article class="gh-hero">
+            <p class="gh-kicker" data-i18n="kicker">ଓଡ଼ିଶାରେ ନିର୍ମିତ • ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଅଙ୍କ</p>
+            <h1 class="gh-h1" data-i18n="h1">ଓଡ଼ିଆ କ୍ୱୋରିଡୋର — ଓଡ଼ିଆ ରଣନୀତି ଓ ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ</h1>
+            <p class="gh-summary" data-i18n="summary">ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଲେଖା ଓ ଓଡ଼ିଆ ସଂଖ୍ୟା (୨P–୪P, ୯×୧୩, ୧୦×୧୦) ସହିତ କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ଭଳି ୨୨ଟି ବୋର୍ଡରେ ଖେଳନ୍ତୁ ।</p>
+            <div class="gh-hero-cta">
+              <a class="gh-btn gh-btn-primary" data-play-link href="https://desiquoridor.netlify.app/odia">
+                ▶ <span data-i18n="playBtn">ଓଡ଼ିଆରେ ଖେଳନ୍ତୁ</span>
+              </a>
+              <a class="gh-btn gh-btn-secondary" data-play-link href="https://desiquoridor.netlify.app/odia">
+                <span data-i18n="secondaryBtn">ଅନଲାଇନ୍ SB ରୁମ୍</span>
+              </a>
+              <a class="gh-btn gh-btn-ghost" href="../">
+                ← <span data-i18n="allHomeLabel">ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍</span>
+              </a>
+            </div>
+          </article>
+
+          <section id="rules" class="gh-grid-2">
+            <div class="gh-board-col">
+              <svg class="gh-board-svg" style="max-width:340px" viewBox="0 0 284 374" role="img" aria-label="Mahanadi Crown 9x13 4-corner board">
+      <rect x="0" y="0" width="284" height="374" rx="16" fill="#f3ede2" stroke="#cbbfa9" stroke-width="2" />
+      <rect x="14" y="14" width="256" height="346" rx="8" fill="#d9ceb8" />
+      <rect x="18" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="18" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="44" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="70" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="96" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="122" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="148" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="174" width="24" height="22" rx="3.5" fill="#f6dfa0" stroke="#c8911e" stroke-width="1.4" />
+      <rect x="158" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="174" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="200" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="226" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="252" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="278" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="304" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="18" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="46" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="74" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="102" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="130" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="158" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="186" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="214" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <rect x="242" y="330" width="24" height="22" rx="3.5" fill="#ebe2d0" />
+      <g fill="#475569" stroke="#1e293b" stroke-width="1">
+        <rect x="74" y="121" width="52" height="4" rx="2" />
+        <rect x="158" y="121" width="52" height="4" rx="2" />
+        <rect x="74" y="251" width="52" height="4" rx="2" />
+        <rect x="158" y="251" width="52" height="4" rx="2" />
+        <rect x="69" y="148" width="4" height="48" rx="2" />
+        <rect x="210" y="148" width="4" height="48" rx="2" />
+      </g>
+      <path d="M134 191 L132.5 182 L137.5 185.5 L142 178.5 L146.5 185.5 L151.5 182 L150 191 Z" fill="#f59e0b" stroke="#6b3406" stroke-width="1.2" />
+      <!-- 4 corner pawns -->
+      <circle cx="30" cy="341" r="8.5" fill="#1e5ef3" stroke="#1e3a8a" stroke-width="2" />
+      <circle cx="30" cy="29" r="8.5" fill="#16a34a" stroke="#14532d" stroke-width="2" />
+      <circle cx="254" cy="29" r="8.5" fill="#e33429" stroke="#7f1d1d" stroke-width="2" />
+      <circle cx="254" cy="341" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+    </svg>
+              <p class="gh-caption" data-i18n="boardCaption">ମହାନଦୀ ମୁକୁଟ ୯×୧୩ — ଓଡ଼ିଆ ଇଣ୍ଟରଫେସ୍ ଓ ୪-କୋଣ ସୁନା ରାଜମୁକୁଟ ପଡ଼ିଆ ।</p>
+            </div>
+
+            <div>
+              <div class="gh-section-label" data-i18n="navRules">ନିୟମ</div>
+              <h2 class="gh-h2" data-i18n="rulesHeading">ଓଡ଼ିଆ କ୍ୱୋରିଡୋରର ବିଶେଷତ୍ୱ</h2>
+              <p class="gh-sub" data-i18n="rulesSubtitle">ମୋବାଇଲ୍ ଓ କମ୍ପ୍ୟୁଟର୍‌ରେ ସହଜ ଓଡ଼ିଆ ଅନୁଭବ ।</p>
+              <div class="gh-cards-2">
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step0Num">୦୧</span>
+                  <h3 class="gh-h3" data-i18n="step0Title">ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ସଂଖ୍ୟା</h3>
+                  <p data-i18n="step0Body">ସମସ୍ତ ନିୟମ, କାଠି ସଂଖ୍ୟା, ପାଳି ଓ ବୋର୍ଡ ସୂଚନା ଶୁଦ୍ଧ ଓଡ଼ିଆ ଅଙ୍କ (୧–୨୨) ରେ ଦେଖାଯାଏ ।</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step1Num">୦୨</span>
+                  <h3 class="gh-h3" data-i18n="step1Title">କୋଣାର୍କ, ମହାନଦୀ ଓ କଳିଙ୍ଗ ବୋର୍ଡ</h3>
+                  <p data-i18n="step1Body">ଓଡ଼ିଶାର ଐତିହ୍ୟ ନାମରେ ନିର୍ମିତ କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ ୯×୧୩ ଓ କଳିଙ୍ଗ କୋଣାକୋଣିରେ ଖେଳନ୍ତୁ ।</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step2Num">୦୩</span>
+                  <h3 class="gh-h3" data-i18n="step2Title">ମୋବାଇଲ୍‌ରେ ଏକ-ଧାଡ଼ି ଶୀର୍ଷକ</h3>
+                  <p data-i18n="step2Body">ଛୋଟ ଫୋନ୍‌ରେ ମଧ୍ୟ &quot;ଦେଶୀ କ୍ୱୋରିଡୋର&quot; ଗୋଟିଏ ସୁନ୍ଦର ଧାଡ଼ିରେ ସ୍ପଷ୍ଟ ଦେଖାଯାଏ ।</p>
+                </div>
+                <div class="gh-card">
+                  <span class="gh-card-num" data-i18n="step3Num">୦୪</span>
+                  <h3 class="gh-h3" data-i18n="step3Title">WhatsApp ରେ ଓଡ଼ିଆ ରୁମ୍ ସେୟାର୍</h3>
+                  <p data-i18n="step3Body">SBXXXX ରୁମ୍ ବନାଇ ଓଡ଼ିଆ ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ପଠାନ୍ତୁ ଓ ୨ୟ ରାଉଣ୍ଡ ପାଇଁ ଭୋଟ୍ ଦିଅନ୍ତୁ ।</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="arenas">
+            <div class="gh-section-label" data-i18n="navArenas">ମୋଡ୍</div>
+            <h2 class="gh-h2" data-i18n="highlightsHeading">ଓଡ଼ିଆ ବୋର୍ଡ ଓ ସୁବିଧାଗୁଡ଼ିକ</h2>
+            <p class="gh-sub" data-i18n="highlightsSubtitle">ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଓଡ଼ିଆ (ଓଡ଼ିଆ) ଓ ଇଂରାଜୀ (EN) ବଦଳାନ୍ତୁ ।</p>
+            <div class="gh-cards-3">
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl0Tag">L୭ · L୧୨ · L୨୦</div>
+                <h3 class="gh-h3" data-i18n="hl0Title">କୋଣାର୍କ, ମହାନଦୀ ଓ କଳିଙ୍ଗ ଅଖାଡ଼ା</h3>
+                <p data-i18n="hl0Body">୯×୯ କେବଳ କୋଣ, ୯×୧୩ ରାଜମୁକୁଟ ଓ ୪-କୋଣ କୋଣାକୋଣି ରେସ୍‌ର ମଜା ନିଅନ୍ତୁ ।</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/odia">
+                  <span data-i18n="hl0Cta">ଓଡ଼ିଆ ଅଖାଡ଼ା ଖୋଲନ୍ତୁ</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl1Tag">ଦେଶୀ ଗେମ୍ସ</div>
+                <h3 class="gh-h3" data-i18n="hl1Title">Sandeep Biswal G ଙ୍କ ଉପହାର</h3>
+                <p data-i18n="hl1Body">ବାଘ ଛେଳି, ଛକି ସୁନା, DesiBingo ଓ Odia Bhasa App ପରିବାରର ନୂଆ ରଣନୀତି ଖେଳ ।</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/odia">
+                  <span data-i18n="hl1Cta">ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ</span> →
+                </a>
+              </div>
+              <div class="gh-card">
+                <div class="gh-section-label" data-i18n="hl2Tag">ନିଜସ୍ୱ JSON</div>
+                <h3 class="gh-h3" data-i18n="hl2Title">ଓଡ଼ିଆରେ ନିଜସ୍ୱ ବୋର୍ଡ ଗଢ଼ନ୍ତୁ</h3>
+                <p data-i18n="hl2Body">୧୦×୧୦ କିମ୍ବା ୯×୧୩ ବୋର୍ଡ ବନାଇ ଡିଭାଇସ୍‌ରେ ସେଭ୍ କରନ୍ତୁ ଓ ସାଙ୍ଗଙ୍କୁ ପଠାନ୍ତୁ ।</p>
+                <a class="gh-card-link" data-play-link href="https://desiquoridor.netlify.app/odia">
+                  <span data-i18n="hl2Cta">ବୋର୍ଡ ଡିଜାଇନର୍ ଖୋଲନ୍ତୁ</span> →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq">
+            <h2 class="gh-h2" data-i18n="faqHeading">ଓଡ଼ିଆ କ୍ୱୋରିଡୋର ପ୍ରଶ୍ନୋତ୍ତର</h2>
+            <div class="gh-cards-2">
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq0Q">ଏହି ଖେଳଟି ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆରେ ଉପଲବ୍ଧ କି?</h3>
+                <p data-i18n="faq0A">ହଁ, ମେନୁ, ନିୟମ, ବୋର୍ଡ ନାମ, ସଂଖ୍ୟା ଓ ଅନଲାଇନ୍ ରୁମ୍ ସବୁକିଛି ଓଡ଼ିଆରେ ଅଛି ।</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq1Q">ଖେଳ ମଝିରେ ଇଂରାଜୀକୁ ବଦଳାଇ ପାରିବି କି?</h3>
+                <p data-i18n="faq1A">ହଁ, ଉପରେ ଥିବା EN / ଓଡ଼ିଆ ବଟନ୍ ଦବାଇ ଯେକୌଣସି ସମୟରେ ଭାଷା ବଦଳାଇ ପାରିବେ ।</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq2Q">ଏହା ସାଧାରଣ ଆଣ୍ଡ୍ରଏଡ୍ ଫୋନ୍‌ରେ ଭଲ ଚାଲିବ କି?</h3>
+                <p data-i18n="faq2A">ହଁ, କମ୍ ଇଣ୍ଟରନେଟ୍‌ରେ ମଧ୍ୟ ବିନା ଡାଉନଲୋଡ୍‌ରେ ବ୍ରାଉଜର୍‌ରେ ଦ୍ରୁତ ଚାଲେ ।</p>
+              </div>
+              <div class="gh-card">
+                <h3 class="gh-h3" data-i18n="faq3Q">ଅନ୍ୟ ଓଡ଼ିଆ ଦେଶୀ ଗେମ୍ସ କ’ଣ ଅଛି?</h3>
+                <p data-i18n="faq3A">ବାଘ ଛେଳି (Bagha Chheli), ଛକି ସୁନା (Chhaki Suna) ଓ DesiBingo ମଧ୍ୟ ଖେଳିପାରିବେ ।</p>
+              </div>
+            </div>
+          </section>
+
+          <nav class="gh-crossbar" aria-label="Game Editions Directory">
+            <div>
+              <div class="gh-section-label" data-i18n="moreModesLabel">ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା</div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="../" class="gh-mode-pill" data-i18n="allHomeLabel">ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍</a>
+              <a href="../wall-rush/" class="gh-mode-pill" data-mode-slug="wall-rush">ୱାଲ୍‌ରସ୍</a>
+              <a href="../quoridor-online/" class="gh-mode-pill" data-mode-slug="quoridor-online">କ୍ୱୋରିଡୋର ଅନଲାଇନ୍</a>
+              <a href="../quoridor-game/" class="gh-mode-pill" data-mode-slug="quoridor-game">କ୍ୱୋରିଡୋର ଗେମ୍</a>
+              <a href="../corridor-game/" class="gh-mode-pill" data-mode-slug="corridor-game">ଗଳି ରଣନୀତି</a>
+              <a href="../wall-chess/" class="gh-mode-pill" data-mode-slug="wall-chess">ୱାଲ୍ ଚେସ୍</a>
+              <a href="../4-player-quoridor/" class="gh-mode-pill" data-mode-slug="4-player-quoridor">୪-ଖେଳାଳି କ୍ୱୋରିଡୋର</a>
+              <a href="../center-crown/" class="gh-mode-pill" data-mode-slug="center-crown">ମଝି ରାଜମୁକୁଟ</a>
+              <a href="../odia-quoridor/" class="gh-mode-pill is-current" data-mode-slug="odia-quoridor">ଓଡ଼ିଆ କ୍ୱୋରିଡୋର</a>
+            </div>
+          </nav>
+
+          <div class="gh-crossbar">
+            <div>
+              <div class="gh-section-label" data-i18n="popularLabel">ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ</div>
+              <div style="font-size: 12px; color: #9cb8a8; margin-top: 4px" data-i18n="footerNote">
+                ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ
+              </div>
+            </div>
+            <div class="gh-cross-links">
+              <a href="https://imsbg.github.io/desigames/" target="_blank" rel="noopener noreferrer">Desi Games ↗</a>
+              <a href="https://imsbg.github.io/bagha-chheli/" target="_blank" rel="noopener noreferrer">Bagha Chheli ↗</a>
+              <a href="https://imsbg.github.io/Chhaki-Suna/" target="_blank" rel="noopener noreferrer">Chhaki Suna ↗</a>
+              <a href="https://desibingo.netlify.app/" target="_blank" rel="noopener noreferrer">DesiBingo ↗</a>
+            </div>
+          </div>
+        </main>
+
+        <aside class="gh-sponsor" aria-label="Sponsored Application">
+          <div class="gh-sponsor-left">
+            <div class="gh-sponsor-logo">
+              <img
+                src="https://imsbg.github.io/odiabhasa/images/app.png"
+                alt="Odia Bhasa App"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentNode.textContent='ଓ';"
+              />
+            </div>
+            <div class="gh-sponsor-meta">
+              <div class="gh-sponsor-top">
+                <span style="color: #fbbf24; font-weight: 700" data-i18n="spBadge">ପ୍ରାୟୋଜିତ</span>
+                <span style="color: #4a6f5d">·</span>
+                <strong style="color: #f7f2e8">Odia Bhasa App</strong>
+              </div>
+              <p class="gh-sponsor-desc" data-i18n="spDesc">
+                ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ — Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍
+              </p>
+            </div>
+          </div>
+          <a
+            class="gh-sponsor-btn"
+            href="https://play.google.com/store/apps/details?id=in.sandeep.odiabhasa"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="spCta"
+          >
+            ଡାଉନଲୋଡ୍ କରନ୍ତୁ
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var COPY = {"en":{"navLabel":"Odia Quoridor","title":"Desi Quoridor Odia — Play Odia Strategy Board Game Free Online","description":"Play Desi Quoridor completely in Odia (ଓଡ଼ିଆ)! Full Odia UI, Odia numbers (୨P–୪P, ୯×୧୩, ୧୦×୧୦), Odisha-inspired arenas like Mahanadi Crown & Konark Corners, and live SB rooms.","keywords":"Odia board game, Odia Quoridor, ଓଡ଼ିଆ ବୋର୍ଡ ଗେମ୍, Odisha strategy game, Konark Corners, Mahanadi Crown","kicker":"CRAFTED IN ODISHA • FULL ODIA SCRIPT & NUMERALS","h1":"Desi Quoridor in Odia (ଓଡ଼ିଆ) — Odisha’s Strategy Board Game","summary":"Enjoy corridor tactics in pure Odia script with Odia digits (୧–୨୨, ୯×୧୩, ୧୦×୧୦) and courts inspired by Odisha heritage — Konark Corners, Mahanadi Crown, and Kalinga Diagonal!","playBtn":"Play in Odia Now","secondaryBtn":"Open Odia SB Room","boardCaption":"Mahanadi Crown 9×13 — Odisha-themed 4-corner arena with Odia interface and numerals.","rulesHeading":"Why Players Love Odia Quoridor","rulesSubtitle":"Built natively for Odisha players on mobile and desktop.","steps":[{"num":"01","title":"Pure Odia UI & Odia Numerals","body":"Every label, board badge, stick counter, and turn readout renders cleanly in Odia script (୨P, ୪P, ୯×୧୩, ୧୦×୧୦)."},{"num":"02","title":"Konark, Mahanadi & Kalinga Courts","body":"Battle across Konark Corners, Mahanadi Crown 9×13, and Kalinga Diagonal with symmetric C4 layouts."},{"num":"03","title":"One-Line Mobile Odia Header","body":"Tuned typography ensures \"ଦେଶୀ କ୍ୱୋରିଡୋର\" fits crisply on a single line even on compact phones."},{"num":"04","title":"Share & Play with Friends","body":"Host an SBXXXX room, share WhatsApp invites in Odia, and vote for Round 2 arenas together."}],"highlightsHeading":"Odisha Heritage Arenas & Features","highlightsSubtitle":"Switch anytime between Odia (ଓଡ଼ିଆ) and English (EN) in one tap.","highlights":[{"tag":"L7 · L12 · L20","title":"Konark, Mahanadi & Kalinga Courts","body":"Dedicated Odisha-themed courts spanning Corner Only 9×9, Center Crown 9×13, and 4-Corner Diagonal sprints.","cta":"Play Odisha Arenas"},{"tag":"Odia Learning","title":"Made by Sandeep Biswal G","body":"Created in Odisha alongside Desi Games (Bagha Chheli, Chhaki Suna, DesiBingo) and Odia Bhasa App.","cta":"Start Odia Match"},{"tag":"Custom JSON","title":"Create Boards in Odia","body":"Design your own 10×10 or 9×13 courts with Odia controls and export verified JSON files.","cta":"Open Odia Designer"}],"faqHeading":"Odia Quoridor FAQ","faqs":[{"q":"Is the entire game translated into Odia?","a":"Yes! Menus, rules, level names, player badges, numbers, and live room messages are all available in Odia."},{"q":"Can I switch between Odia and English mid-game?","a":"Yes, tap EN / ଓଡ଼ିଆ in the top header at any moment — even during a live match."},{"q":"Does it work smoothly on budget Android phones in Odisha?","a":"Yes! Lightweight pure web rendering works fast over 4G without installing heavy apps."},{"q":"What other Odia/Desi games are available?","a":"Check out Bagha Chheli, Chhaki Suna, and DesiBingo via the Desi Games portal."}],"brandName":"Desi Quoridor","desiGames":"Desi Games","navRules":"Rules","navArenas":"Modes","navFaq":"FAQ","playNav":"Play","onlineRoom":"Open Odia SB Room","moreModesLabel":"More Ways to Play & Game Editions","popularLabel":"Other Popular Desi Games","footerNote":"Crafted in Odisha, India by Sandeep Biswal G • Desi Games Collection","spBadge":"Sponsored","spDesc":"Learn & Read Odia effortlessly — Free Android App by Sandeep Biswal G","spCta":"Download Now","allHomeLabel":"All 22 Boards Home"},"odia":{"navLabel":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର","title":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର (Desi Quoridor Odia) — ୨P–୪P ଓଡ଼ିଆ ରଣନୀତି ବୋର୍ଡ ଖେଳ","description":"ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ଅଙ୍କରେ ଦେଶୀ କ୍ୱୋରିଡୋର ଖେଳନ୍ତୁ । ମହାନଦୀ ମୁକୁଟ, କୋଣାର୍କ କୋଣ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ବୋର୍ଡରେ ଅନଲାଇନ୍ ଓ ବଟ୍ ସହ ଖେଳନ୍ତୁ ।","keywords":"ଓଡ଼ିଆ ବୋର୍ଡ ଗେମ୍, ଓଡ଼ିଆ କ୍ୱୋରିଡୋର, Odia board game, ଦେଶୀ ଗେମ୍ସ, କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ","kicker":"ଓଡ଼ିଶାରେ ନିର୍ମିତ • ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଭାଷା ଓ ଅଙ୍କ","h1":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର — ଓଡ଼ିଆ ରଣନୀତି ଓ ରାଜମୁକୁଟ ବୋର୍ଡ ଖେଳ","summary":"ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆ ଲେଖା ଓ ଓଡ଼ିଆ ସଂଖ୍ୟା (୨P–୪P, ୯×୧୩, ୧୦×୧୦) ସହିତ କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ ଓ କଳିଙ୍ଗ କୋଣାକୋଣି ଭଳି ୨୨ଟି ବୋର୍ଡରେ ଖେଳନ୍ତୁ ।","playBtn":"ଓଡ଼ିଆରେ ଖେଳନ୍ତୁ","secondaryBtn":"ଅନଲାଇନ୍ SB ରୁମ୍","boardCaption":"ମହାନଦୀ ମୁକୁଟ ୯×୧୩ — ଓଡ଼ିଆ ଇଣ୍ଟରଫେସ୍ ଓ ୪-କୋଣ ସୁନା ରାଜମୁକୁଟ ପଡ଼ିଆ ।","rulesHeading":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋରର ବିଶେଷତ୍ୱ","rulesSubtitle":"ମୋବାଇଲ୍ ଓ କମ୍ପ୍ୟୁଟର୍‌ରେ ସହଜ ଓଡ଼ିଆ ଅନୁଭବ ।","steps":[{"num":"୦୧","title":"ଓଡ଼ିଆ ଭାଷା ଓ ଓଡ଼ିଆ ସଂଖ୍ୟା","body":"ସମସ୍ତ ନିୟମ, କାଠି ସଂଖ୍ୟା, ପାଳି ଓ ବୋର୍ଡ ସୂଚନା ଶୁଦ୍ଧ ଓଡ଼ିଆ ଅଙ୍କ (୧–୨୨) ରେ ଦେଖାଯାଏ ।"},{"num":"୦୨","title":"କୋଣାର୍କ, ମହାନଦୀ ଓ କଳିଙ୍ଗ ବୋର୍ଡ","body":"ଓଡ଼ିଶାର ଐତିହ୍ୟ ନାମରେ ନିର୍ମିତ କୋଣାର୍କ କୋଣ, ମହାନଦୀ ମୁକୁଟ ୯×୧୩ ଓ କଳିଙ୍ଗ କୋଣାକୋଣିରେ ଖେଳନ୍ତୁ ।"},{"num":"୦୩","title":"ମୋବାଇଲ୍‌ରେ ଏକ-ଧାଡ଼ି ଶୀର୍ଷକ","body":"ଛୋଟ ଫୋନ୍‌ରେ ମଧ୍ୟ \"ଦେଶୀ କ୍ୱୋରିଡୋର\" ଗୋଟିଏ ସୁନ୍ଦର ଧାଡ଼ିରେ ସ୍ପଷ୍ଟ ଦେଖାଯାଏ ।"},{"num":"୦୪","title":"WhatsApp ରେ ଓଡ଼ିଆ ରୁମ୍ ସେୟାର୍","body":"SBXXXX ରୁମ୍ ବନାଇ ଓଡ଼ିଆ ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ପଠାନ୍ତୁ ଓ ୨ୟ ରାଉଣ୍ଡ ପାଇଁ ଭୋଟ୍ ଦିଅନ୍ତୁ ।"}],"highlightsHeading":"ଓଡ଼ିଆ ବୋର୍ଡ ଓ ସୁବିଧାଗୁଡ଼ିକ","highlightsSubtitle":"ଗୋଟିଏ କ୍ଲିକ୍‌ରେ ଓଡ଼ିଆ (ଓଡ଼ିଆ) ଓ ଇଂରାଜୀ (EN) ବଦଳାନ୍ତୁ ।","highlights":[{"tag":"L୭ · L୧୨ · L୨୦","title":"କୋଣାର୍କ, ମହାନଦୀ ଓ କଳିଙ୍ଗ ଅଖାଡ଼ା","body":"୯×୯ କେବଳ କୋଣ, ୯×୧୩ ରାଜମୁକୁଟ ଓ ୪-କୋଣ କୋଣାକୋଣି ରେସ୍‌ର ମଜା ନିଅନ୍ତୁ ।","cta":"ଓଡ଼ିଆ ଅଖାଡ଼ା ଖୋଲନ୍ତୁ"},{"tag":"ଦେଶୀ ଗେମ୍ସ","title":"Sandeep Biswal G ଙ୍କ ଉପହାର","body":"ବାଘ ଛେଳି, ଛକି ସୁନା, DesiBingo ଓ Odia Bhasa App ପରିବାରର ନୂଆ ରଣନୀତି ଖେଳ ।","cta":"ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ"},{"tag":"ନିଜସ୍ୱ JSON","title":"ଓଡ଼ିଆରେ ନିଜସ୍ୱ ବୋର୍ଡ ଗଢ଼ନ୍ତୁ","body":"୧୦×୧୦ କିମ୍ବା ୯×୧୩ ବୋର୍ଡ ବନାଇ ଡିଭାଇସ୍‌ରେ ସେଭ୍ କରନ୍ତୁ ଓ ସାଙ୍ଗଙ୍କୁ ପଠାନ୍ତୁ ।","cta":"ବୋର୍ଡ ଡିଜାଇନର୍ ଖୋଲନ୍ତୁ"}],"faqHeading":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର ପ୍ରଶ୍ନୋତ୍ତର","faqs":[{"q":"ଏହି ଖେଳଟି ସମ୍ପୂର୍ଣ୍ଣ ଓଡ଼ିଆରେ ଉପଲବ୍ଧ କି?","a":"ହଁ, ମେନୁ, ନିୟମ, ବୋର୍ଡ ନାମ, ସଂଖ୍ୟା ଓ ଅନଲାଇନ୍ ରୁମ୍ ସବୁକିଛି ଓଡ଼ିଆରେ ଅଛି ।"},{"q":"ଖେଳ ମଝିରେ ଇଂରାଜୀକୁ ବଦଳାଇ ପାରିବି କି?","a":"ହଁ, ଉପରେ ଥିବା EN / ଓଡ଼ିଆ ବଟନ୍ ଦବାଇ ଯେକୌଣସି ସମୟରେ ଭାଷା ବଦଳାଇ ପାରିବେ ।"},{"q":"ଏହା ସାଧାରଣ ଆଣ୍ଡ୍ରଏଡ୍ ଫୋନ୍‌ରେ ଭଲ ଚାଲିବ କି?","a":"ହଁ, କମ୍ ଇଣ୍ଟରନେଟ୍‌ରେ ମଧ୍ୟ ବିନା ଡାଉନଲୋଡ୍‌ରେ ବ୍ରାଉଜର୍‌ରେ ଦ୍ରୁତ ଚାଲେ ।"},{"q":"ଅନ୍ୟ ଓଡ଼ିଆ ଦେଶୀ ଗେମ୍ସ କ’ଣ ଅଛି?","a":"ବାଘ ଛେଳି (Bagha Chheli), ଛକି ସୁନା (Chhaki Suna) ଓ DesiBingo ମଧ୍ୟ ଖେଳିପାରିବେ ।"}],"brandName":"ଦେଶୀ କ୍ୱୋରିଡୋର","desiGames":"ଦେଶୀ ଗେମ୍ସ","navRules":"ନିୟମ","navArenas":"ମୋଡ୍","navFaq":"ପ୍ରଶ୍ନୋତ୍ତର","playNav":"ଖେଳନ୍ତୁ","onlineRoom":"ଅନଲାଇନ୍ SB ରୁମ୍","moreModesLabel":"ଅନ୍ୟାନ୍ୟ ଗେମ୍ ମୋଡ୍ ଓ ପୃଷ୍ଠା","popularLabel":"ଅନ୍ୟାନ୍ୟ ଲୋକପ୍ରିୟ ଦେଶୀ ଗେମ୍ସ","footerNote":"ଓଡ଼ିଶା, ଭାରତରୁ Sandeep Biswal G ଙ୍କ ଦ୍ୱାରା ନିର୍ମିତ • ଦେଶୀ ଗେମ୍ସ","spBadge":"ପ୍ରାୟୋଜିତ","spDesc":"ସହଜରେ ଓଡ଼ିଆ ଶିଖନ୍ତୁ ଓ ପଢ଼ନ୍ତୁ — Sandeep Biswal G ଙ୍କ ମାଗଣା ଆଣ୍ଡ୍ରଏଡ୍ ଆପ୍","spCta":"ଡାଉନଲୋଡ୍ କରନ୍ତୁ","allHomeLabel":"ସବୁ ୨୨ ବୋର୍ଡ ହୋମ୍"}};
+        var MODE_LABELS = {"en":{"wall-rush":"Wall Rush","quoridor-online":"Quoridor Online","quoridor-game":"Quoridor Game","corridor-game":"Corridor Game","wall-chess":"Wall Chess","4-player-quoridor":"4-Player Quoridor","center-crown":"Center Crown","odia-quoridor":"Odia Quoridor"},"odia":{"wall-rush":"ୱାଲ୍‌ରସ୍","quoridor-online":"କ୍ୱୋରିଡୋର ଅନଲାଇନ୍","quoridor-game":"କ୍ୱୋରିଡୋର ଗେମ୍","corridor-game":"ଗଳି ରଣନୀତି","wall-chess":"ୱାଲ୍ ଚେସ୍","4-player-quoridor":"୪-ଖେଳାଳି କ୍ୱୋରିଡୋର","center-crown":"ମଝି ରାଜମୁକୁଟ","odia-quoridor":"ଓଡ଼ିଆ କ୍ୱୋରିଡୋର"}};
+        var PLAY_URLS = {
+          en: "https://desiquoridor.netlify.app/",
+          odia: "https://desiquoridor.netlify.app/odia"
+        };
+
+        function flattenDict(lang) {
+          var src = COPY[lang] || COPY.en;
+          var flat = {
+            brandName: src.brandName,
+            desiGames: src.desiGames,
+            navRules: src.navRules,
+            navArenas: src.navArenas,
+            navFaq: src.navFaq,
+            playNav: src.playNav,
+            kicker: src.kicker,
+            h1: src.h1,
+            summary: src.summary,
+            playBtn: src.playBtn,
+            secondaryBtn: src.secondaryBtn,
+            boardCaption: src.boardCaption,
+            rulesHeading: src.rulesHeading,
+            rulesSubtitle: src.rulesSubtitle,
+            highlightsHeading: src.highlightsHeading,
+            highlightsSubtitle: src.highlightsSubtitle,
+            faqHeading: src.faqHeading,
+            moreModesLabel: src.moreModesLabel,
+            popularLabel: src.popularLabel,
+            footerNote: src.footerNote,
+            spBadge: src.spBadge,
+            spDesc: src.spDesc,
+            spCta: src.spCta,
+            allHomeLabel: src.allHomeLabel
+          };
+          src.steps.forEach(function (st, idx) {
+            flat['step' + idx + 'Num'] = st.num;
+            flat['step' + idx + 'Title'] = st.title;
+            flat['step' + idx + 'Body'] = st.body;
+          });
+          src.highlights.forEach(function (hl, idx) {
+            flat['hl' + idx + 'Tag'] = hl.tag;
+            flat['hl' + idx + 'Title'] = hl.title;
+            flat['hl' + idx + 'Body'] = hl.body;
+            flat['hl' + idx + 'Cta'] = hl.cta;
+          });
+          src.faqs.forEach(function (fq, idx) {
+            flat['faq' + idx + 'Q'] = fq.q;
+            flat['faq' + idx + 'A'] = fq.a;
+          });
+          return { title: src.title, flat: flat };
+        }
+
+        function applyLang(lang) {
+          var res = flattenDict(lang);
+          document.documentElement.lang = lang === 'odia' ? 'or' : 'en';
+          document.title = res.title;
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-i18n');
+            if (res.flat[key]) nodes[i].textContent = res.flat[key];
+          }
+          var modeLabels = MODE_LABELS[lang] || MODE_LABELS.en;
+          var pills = document.querySelectorAll('[data-mode-slug]');
+          for (var m = 0; m < pills.length; m++) {
+            var slug = pills[m].getAttribute('data-mode-slug');
+            if (modeLabels[slug]) pills[m].textContent = modeLabels[slug];
+          }
+          var playHref = PLAY_URLS[lang] || PLAY_URLS.en;
+          var links = document.querySelectorAll('[data-play-link]');
+          for (var l = 0; l < links.length; l++) {
+            links[l].setAttribute('href', playHref);
+          }
+          var btns = document.querySelectorAll('[data-gh-lang]');
+          for (var b = 0; b < btns.length; b++) {
+            btns[b].classList.toggle('is-active', btns[b].getAttribute('data-gh-lang') === lang);
+          }
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').toLowerCase();
+        if (qLang === 'or' || qLang === 'od' || qLang === 'odia') {
+          applyLang('odia');
+        } else if (qLang === 'en' || qLang === 'english') {
+          applyLang('en');
+        }
+
+        var btns = document.querySelectorAll('[data-gh-lang]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var next = this.getAttribute('data-gh-lang');
+            applyLang(next);
+            try {
+              var url = new URL(window.location.href);
+              if (next === 'odia') url.searchParams.set('lang', 'or');
+              else url.searchParams.delete('lang');
+              window.history.replaceState(null, '', url.toString());
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

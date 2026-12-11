@@ -1,6 +1,7 @@
 import { isCustomSelectionId } from './customBoards';
 import { getLevelById } from './levels';
 import {
+  BoardDimensions,
   Coord,
   CustomBoardConfig,
   GameAction,
@@ -12,6 +13,7 @@ import {
   PlayerSide,
   PlayerState,
   SeatSetup,
+  SpawnMode,
   StartingSideSetting,
   StickLimitSetting,
   Wall,
@@ -19,92 +21,226 @@ import {
 
 export const UNLIMITED_STICKS_VALUE = 999;
 
+export type BoardSpec =
+  | number
+  | BoardDimensions
+  | { boardSize: number; boardRows?: number; boardCols?: number };
+
+export function getBoardDimensions(spec: BoardSpec): BoardDimensions {
+  if (typeof spec === 'number') {
+    return { rows: spec, cols: spec };
+  }
+  if ('rows' in spec && 'cols' in spec) {
+    return { rows: spec.rows, cols: spec.cols };
+  }
+  return {
+    rows: spec.boardRows ?? spec.boardSize,
+    cols: spec.boardCols ?? spec.boardSize,
+  };
+}
+
 export function getActiveSides(playerCount: PlayerCount): PlayerSide[] {
   if (playerCount === 2) return ['south', 'north'];
   if (playerCount === 3) return ['south', 'west', 'north'];
   return ['south', 'west', 'north', 'east'];
 }
 
-export function getStartCoord(side: PlayerSide, boardSize: number): Coord {
-  if (boardSize % 2 === 0) {
-    // Strictly C4 rotationally symmetric spawns on even-sized boards (e.g. 10x10):
-    // (9,5) -> (5,0) -> (0,4) -> (4,9) under 90-degree clockwise rotation
-    const hi = boardSize / 2;
+function getBottomToTopCols(cols: number, count: PlayerCount): number[] {
+  if (count === 2) {
+    const left = Math.max(1, Math.floor(cols / 4));
+    const right = Math.min(cols - 2, cols - 1 - left);
+    return [left, right];
+  }
+  if (count === 3) {
+    const mid = Math.floor(cols / 2);
+    return [1, mid, cols - 2];
+  }
+  if (cols <= 7) {
+    return [0, 2, cols - 3, cols - 1];
+  }
+  if (cols % 2 === 0) {
+    const midLeft = cols / 2 - 2;
+    const midRight = cols / 2 + 1;
+    return [1, midLeft, midRight, cols - 2];
+  }
+  const mid = Math.floor(cols / 2);
+  return [1, mid - 1, mid + 1, cols - 2];
+}
+
+export function getStartCoord(
+  side: PlayerSide,
+  boardSpec: BoardSpec,
+  goalMode: GoalMode = 'opposite',
+  playerCount: PlayerCount = 4,
+  spawnMode: SpawnMode = 'edges'
+): Coord {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  if (goalMode === 'bottom_to_top') {
+    const activeSides = getActiveSides(playerCount);
+    const idx = activeSides.indexOf(side);
+    const spawnCols = getBottomToTopCols(cols, playerCount);
+    const c = spawnCols[idx >= 0 ? idx : 0] ?? Math.floor(cols / 2);
+    return { r: rows - 1, c };
+  }
+  if (spawnMode === 'corners') {
+    switch (side) {
+      case 'south':
+        return { r: rows - 1, c: 0 };
+      case 'west':
+        return { r: 0, c: 0 };
+      case 'north':
+        return { r: 0, c: cols - 1 };
+      case 'east':
+        return { r: rows - 1, c: cols - 1 };
+    }
+  }
+  if (rows === cols && rows % 2 === 0) {
+    // Strictly C4 rotationally symmetric spawns on even-sized square boards (e.g. 10x10)
+    const hi = rows / 2;
     const lo = hi - 1;
     switch (side) {
       case 'south':
-        return { r: boardSize - 1, c: hi };
+        return { r: rows - 1, c: hi };
       case 'west':
         return { r: hi, c: 0 };
       case 'north':
         return { r: 0, c: lo };
       case 'east':
-        return { r: lo, c: boardSize - 1 };
+        return { r: lo, c: cols - 1 };
     }
   }
-  const mid = Math.floor(boardSize / 2);
+  const midR = Math.floor(rows / 2);
+  const midC = Math.floor(cols / 2);
   switch (side) {
     case 'south':
-      return { r: boardSize - 1, c: mid };
+      return { r: rows - 1, c: midC };
     case 'north':
-      return { r: 0, c: mid };
+      return { r: 0, c: midC };
     case 'west':
-      return { r: mid, c: 0 };
+      return { r: midR, c: 0 };
     case 'east':
-      return { r: mid, c: boardSize - 1 };
+      return { r: midR, c: cols - 1 };
   }
 }
 
 /**
  * Returns all Center Crown sanctum coordinates:
- * - Single center square on odd boards (7x7, 9x9)
- * - Symmetric 2x2 central sanctum on even boards (10x10)
+ * - Single center square on odd-by-odd boards (7x7, 9x9, 9x13)
+ * - Symmetric 2x2 / 2x1 / 1x2 central sanctum when either dimension is even
  */
-export function getCenterCoords(boardSize: number): Coord[] {
-  if (boardSize % 2 === 0) {
-    const hi = boardSize / 2;
-    const lo = hi - 1;
-    return [
-      { r: lo, c: lo },
-      { r: lo, c: hi },
-      { r: hi, c: lo },
-      { r: hi, c: hi },
-    ];
+export function getCenterCoords(boardSpec: BoardSpec): Coord[] {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  const rowList = rows % 2 === 0 ? [rows / 2 - 1, rows / 2] : [Math.floor(rows / 2)];
+  const colList = cols % 2 === 0 ? [cols / 2 - 1, cols / 2] : [Math.floor(cols / 2)];
+  const coords: Coord[] = [];
+  for (const r of rowList) {
+    for (const c of colList) {
+      coords.push({ r, c });
+    }
   }
-  const mid = Math.floor(boardSize / 2);
-  return [{ r: mid, c: mid }];
+  return coords;
 }
 
-export function getCenterCoord(boardSize: number): Coord {
-  if (boardSize % 2 === 0) {
-    const lo = boardSize / 2 - 1;
-    return { r: lo, c: lo };
-  }
-  const mid = Math.floor(boardSize / 2);
-  return { r: mid, c: mid };
+export function getCenterCoord(boardSpec: BoardSpec): Coord {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  const r = rows % 2 === 0 ? rows / 2 - 1 : Math.floor(rows / 2);
+  const c = cols % 2 === 0 ? cols / 2 - 1 : Math.floor(cols / 2);
+  return { r, c };
 }
 
-export function isCenterCrownCoord(pos: Coord, boardSize: number): boolean {
-  if (boardSize % 2 === 0) {
-    const hi = boardSize / 2;
-    const lo = hi - 1;
-    return pos.r >= lo && pos.r <= hi && pos.c >= lo && pos.c <= hi;
-  }
-  const mid = Math.floor(boardSize / 2);
-  return pos.r === mid && pos.c === mid;
+export function isCenterCrownCoord(pos: Coord, boardSpec: BoardSpec): boolean {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  const inRow =
+    rows % 2 === 0
+      ? pos.r >= rows / 2 - 1 && pos.r <= rows / 2
+      : pos.r === Math.floor(rows / 2);
+  const inCol =
+    cols % 2 === 0
+      ? pos.c >= cols / 2 - 1 && pos.c <= cols / 2
+      : pos.c === Math.floor(cols / 2);
+  return inRow && inCol;
 }
 
-export function isOnOppositeEdge(side: PlayerSide, pos: Coord, boardSize: number): boolean {
+export function isOnOppositeEdge(side: PlayerSide, pos: Coord, boardSpec: BoardSpec): boolean {
+  const { rows, cols } = getBoardDimensions(boardSpec);
   switch (side) {
     case 'south':
       return pos.r === 0;
     case 'north':
-      return pos.r === boardSize - 1;
+      return pos.r === rows - 1;
     case 'west':
-      return pos.c === boardSize - 1;
+      return pos.c === cols - 1;
     case 'east':
       return pos.c === 0;
   }
+}
+
+export function isOnTargetCorner(side: PlayerSide, pos: Coord, boardSpec: BoardSpec): boolean {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  switch (side) {
+    case 'south':
+      return pos.r === 0 && (pos.c === 0 || pos.c === cols - 1);
+    case 'north':
+      return pos.r === rows - 1 && (pos.c === 0 || pos.c === cols - 1);
+    case 'west':
+      return pos.c === cols - 1 && (pos.r === 0 || pos.r === rows - 1);
+    case 'east':
+      return pos.c === 0 && (pos.r === 0 || pos.r === rows - 1);
+  }
+}
+
+export function isOnOppositeCorner(side: PlayerSide, pos: Coord, boardSpec: BoardSpec): boolean {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  switch (side) {
+    case 'south':
+      return pos.r === 0 && pos.c === cols - 1;
+    case 'west':
+      return pos.r === rows - 1 && pos.c === cols - 1;
+    case 'north':
+      return pos.r === rows - 1 && pos.c === 0;
+    case 'east':
+      return pos.r === 0 && pos.c === 0;
+  }
+}
+
+export function isOnTopFinishEdge(pos: Coord): boolean {
+  return pos.r === 0;
+}
+
+export function isPlayerEscapeGoalCell(
+  side: PlayerSide,
+  pos: Coord,
+  boardSpec: BoardSpec,
+  spawnMode: SpawnMode = 'edges'
+): boolean {
+  if (spawnMode === 'corners') {
+    return isOnOppositeCorner(side, pos, boardSpec);
+  }
+  return isOnOppositeEdge(side, pos, boardSpec);
+}
+
+export function isPlayerGoalCell(
+  side: PlayerSide,
+  pos: Coord,
+  boardSpec: BoardSpec,
+  goalMode: GoalMode,
+  spawnMode: SpawnMode = 'edges'
+): boolean {
+  if (goalMode === 'bottom_to_top') {
+    return isOnTopFinishEdge(pos);
+  }
+  if (goalMode === 'corner') {
+    return spawnMode === 'corners'
+      ? isOnOppositeCorner(side, pos, boardSpec)
+      : isOnTargetCorner(side, pos, boardSpec);
+  }
+  if (goalMode === 'crown') {
+    return isCenterCrownCoord(pos, boardSpec);
+  }
+  if (goalMode === 'crown_then_opposite' && spawnMode === 'corners') {
+    return isOnOppositeCorner(side, pos, boardSpec);
+  }
+  return isOnOppositeEdge(side, pos, boardSpec);
 }
 
 export function coordsEqual(a: Coord, b: Coord): boolean {
@@ -112,31 +248,110 @@ export function coordsEqual(a: Coord, b: Coord): boolean {
 }
 
 /**
- * Computes the tile background color or 2-color diagonal split gradient for corner goal intersections.
+ * Computes the tile background color or 2-color diagonal split gradient for goal edges & corners.
  */
 export function getTileGoalVisual(
   r: number,
   c: number,
-  boardSize: number,
+  boardSpec: BoardSpec,
   goalMode: GoalMode,
-  activeSidesSet: Set<PlayerSide>
-): { background: string; isGoalEdge: boolean; isCenterSanctum: boolean } {
-  const isCenter = isCenterCrownCoord({ r, c }, boardSize);
+  activeSidesSet: Set<PlayerSide>,
+  spawnMode: SpawnMode = 'edges'
+): {
+  background: string;
+  isGoalEdge: boolean;
+  isCenterSanctum: boolean;
+  isCornerTarget: boolean;
+  isFinishRow: boolean;
+} {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  const isCenter = isCenterCrownCoord({ r, c }, { rows, cols });
   if ((goalMode === 'crown' || goalMode === 'crown_then_opposite') && isCenter) {
-    return { background: '#f6e4b4', isGoalEdge: true, isCenterSanctum: true };
+    return {
+      background: '#f6e4b4',
+      isGoalEdge: true,
+      isCenterSanctum: true,
+      isCornerTarget: false,
+      isFinishRow: false,
+    };
   }
 
-  if (goalMode === 'opposite' || goalMode === 'crown_then_opposite') {
+  if (goalMode === 'bottom_to_top') {
+    if (r === 0) {
+      return {
+        background: 'linear-gradient(180deg, #b8e4cb 0%, #dcf2e5 100%)',
+        isGoalEdge: true,
+        isCenterSanctum: false,
+        isCornerTarget: false,
+        isFinishRow: true,
+      };
+    }
+    return {
+      background: '#faf6ef',
+      isGoalEdge: false,
+      isCenterSanctum: false,
+      isCornerTarget: false,
+      isFinishRow: false,
+    };
+  }
+
+  const isBoardCorner = (r === 0 || r === rows - 1) && (c === 0 || c === cols - 1);
+
+  if (spawnMode === 'corners' && (goalMode === 'corner' || goalMode === 'crown_then_opposite')) {
+    if (isBoardCorner) {
+      const targetSide: PlayerSide | null =
+        r === 0 && c === cols - 1 && activeSidesSet.has('south')
+          ? 'south'
+          : r === rows - 1 && c === cols - 1 && activeSidesSet.has('west')
+          ? 'west'
+          : r === rows - 1 && c === 0 && activeSidesSet.has('north')
+          ? 'north'
+          : r === 0 && c === 0 && activeSidesSet.has('east')
+          ? 'east'
+          : null;
+      if (targetSide) {
+        return {
+          background: PLAYER_PALETTES[targetSide].goalBg,
+          isGoalEdge: true,
+          isCenterSanctum: false,
+          isCornerTarget: true,
+          isFinishRow: false,
+        };
+      }
+    }
+    return {
+      background: '#faf6ef',
+      isGoalEdge: false,
+      isCenterSanctum: false,
+      isCornerTarget: false,
+      isFinishRow: false,
+    };
+  }
+
+  if (goalMode === 'opposite' || goalMode === 'crown_then_opposite' || goalMode === 'corner') {
+    if (goalMode === 'corner' && !isBoardCorner) {
+      return {
+        background: '#faf6ef',
+        isGoalEdge: false,
+        isCenterSanctum: false,
+        isCornerTarget: false,
+        isFinishRow: false,
+      };
+    }
+
     const topBlue = r === 0 && activeSidesSet.has('south');
-    const bottomRed = r === boardSize - 1 && activeSidesSet.has('north');
-    const rightGreen = c === boardSize - 1 && activeSidesSet.has('west');
+    const bottomRed = r === rows - 1 && activeSidesSet.has('north');
+    const rightGreen = c === cols - 1 && activeSidesSet.has('west');
     const leftOrange = c === 0 && activeSidesSet.has('east');
+    const cornerMark = goalMode === 'corner' && isBoardCorner;
 
     if (topBlue && leftOrange) {
       return {
         background: `linear-gradient(45deg, ${PLAYER_PALETTES.east.goalBg} 0% 50%, ${PLAYER_PALETTES.south.goalBg} 50% 100%)`,
         isGoalEdge: true,
         isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
       };
     }
     if (topBlue && rightGreen) {
@@ -144,6 +359,8 @@ export function getTileGoalVisual(
         background: `linear-gradient(135deg, ${PLAYER_PALETTES.south.goalBg} 0% 50%, ${PLAYER_PALETTES.west.goalBg} 50% 100%)`,
         isGoalEdge: true,
         isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
       };
     }
     if (bottomRed && leftOrange) {
@@ -151,6 +368,8 @@ export function getTileGoalVisual(
         background: `linear-gradient(135deg, ${PLAYER_PALETTES.east.goalBg} 0% 50%, ${PLAYER_PALETTES.north.goalBg} 50% 100%)`,
         isGoalEdge: true,
         isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
       };
     }
     if (bottomRed && rightGreen) {
@@ -158,26 +377,68 @@ export function getTileGoalVisual(
         background: `linear-gradient(45deg, ${PLAYER_PALETTES.north.goalBg} 0% 50%, ${PLAYER_PALETTES.west.goalBg} 50% 100%)`,
         isGoalEdge: true,
         isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
       };
     }
 
-    if (topBlue) return { background: PLAYER_PALETTES.south.goalBg, isGoalEdge: true, isCenterSanctum: false };
-    if (bottomRed) return { background: PLAYER_PALETTES.north.goalBg, isGoalEdge: true, isCenterSanctum: false };
-    if (rightGreen) return { background: PLAYER_PALETTES.west.goalBg, isGoalEdge: true, isCenterSanctum: false };
-    if (leftOrange) return { background: PLAYER_PALETTES.east.goalBg, isGoalEdge: true, isCenterSanctum: false };
+    if (topBlue) {
+      return {
+        background: PLAYER_PALETTES.south.goalBg,
+        isGoalEdge: true,
+        isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
+      };
+    }
+    if (bottomRed) {
+      return {
+        background: PLAYER_PALETTES.north.goalBg,
+        isGoalEdge: true,
+        isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
+      };
+    }
+    if (rightGreen) {
+      return {
+        background: PLAYER_PALETTES.west.goalBg,
+        isGoalEdge: true,
+        isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
+      };
+    }
+    if (leftOrange) {
+      return {
+        background: PLAYER_PALETTES.east.goalBg,
+        isGoalEdge: true,
+        isCenterSanctum: false,
+        isCornerTarget: cornerMark,
+        isFinishRow: false,
+      };
+    }
   }
 
-  return { background: '#faf6ef', isGoalEdge: false, isCenterSanctum: false };
+  return {
+    background: '#faf6ef',
+    isGoalEdge: false,
+    isCenterSanctum: false,
+    isCornerTarget: false,
+    isFinishRow: false,
+  };
 }
 
 export function getDefaultWallsForBoard(
-  boardSize: number,
+  boardSpec: BoardSpec,
   playerCount: PlayerCount
 ): number {
-  if (boardSize <= 7) {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  const area = rows * cols;
+  if (rows <= 7 && cols <= 7) {
     return playerCount === 2 ? 6 : playerCount === 3 ? 4 : 3;
   }
-  if (boardSize >= 10) {
+  if (area >= 100) {
     return playerCount === 2 ? 10 : playerCount === 3 ? 7 : 6;
   }
   return playerCount === 2 ? 8 : playerCount === 3 ? 6 : 5;
@@ -210,12 +471,23 @@ export function createMatchState(
   const isCustom = isCustomSelectionId(levelId) && !!customBoard;
   const level = getLevelById(levelId);
   const boardSize = isCustom ? customBoard.boardSize : level.boardSize;
+  const boardCols = isCustom
+    ? customBoard.boardCols ?? customBoard.boardSize
+    : level.boardCols ?? level.boardSize;
+  const boardRows = isCustom
+    ? customBoard.boardRows ?? customBoard.boardSize
+    : level.boardRows ?? level.boardSize;
+  const dims: BoardDimensions = { rows: boardRows, cols: boardCols };
+
   const goalMode = isCustom ? customBoard.goalMode : level.goalMode;
+  const rawSpawnMode = isCustom ? customBoard.spawnMode : level.spawnMode;
+  const spawnMode: SpawnMode =
+    goalMode === 'bottom_to_top' ? 'edges' : rawSpawnMode === 'corners' ? 'corners' : 'edges';
   const presetWalls = isCustom ? customBoard.presetWalls : level.presetWalls;
 
   const sides = getActiveSides(playerCount);
   const defaultBudget = isCustom
-    ? getDefaultWallsForBoard(boardSize, playerCount)
+    ? getDefaultWallsForBoard(dims, playerCount)
     : level.wallsPerPlayer[playerCount];
 
   const unlimitedSticks = stickLimit === 'unlimited';
@@ -235,7 +507,7 @@ export function createMatchState(
       color: palette.fill,
       darkColor: palette.dark,
       goalTint: palette.goalBg,
-      pos: getStartCoord(side, boardSize),
+      pos: getStartCoord(side, dims, goalMode, playerCount, spawnMode),
       wallsLeft: wallBudget,
       control: override?.control ?? defaultControl,
       hasCrown: false,
@@ -258,7 +530,10 @@ export function createMatchState(
     customBoardId: isCustom ? customBoard.id ?? null : null,
     customBoardName: isCustom ? customBoard.name.trim() || 'Custom Arena' : null,
     boardSize,
+    boardRows,
+    boardCols,
     goalMode,
+    spawnMode,
     players,
     walls: presetWalls.map((w) => ({ ...w })),
     currentTurnIndex: startingTurnIndex,
@@ -266,7 +541,7 @@ export function createMatchState(
     turnCount: 0,
     stickLimit,
     unlimitedSticks,
-    crownPos: hasCrown ? getCenterCoord(boardSize) : null,
+    crownPos: hasCrown ? getCenterCoord(dims) : null,
     crownHolderId: null,
     rankings: [],
     winnerId: null,
@@ -313,8 +588,9 @@ export function isBlockedByWall(from: Coord, to: Coord, walls: Wall[]): boolean 
   );
 }
 
-export function inBounds(pos: Coord, boardSize: number): boolean {
-  return pos.r >= 0 && pos.r < boardSize && pos.c >= 0 && pos.c < boardSize;
+export function inBounds(pos: Coord, boardSpec: BoardSpec): boolean {
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  return pos.r >= 0 && pos.r < rows && pos.c >= 0 && pos.c < cols;
 }
 
 /**
@@ -325,6 +601,7 @@ export function inBounds(pos: Coord, boardSize: number): boolean {
 export function getValidPawnMoves(state: MatchState, playerId: PlayerSide): Coord[] {
   const player = state.players.find((p) => p.id === playerId);
   if (!player || player.finished) return [];
+  const dims = getBoardDimensions(state);
 
   const occupied = new Set(
     state.players
@@ -353,7 +630,7 @@ export function getValidPawnMoves(state: MatchState, playerId: PlayerSide): Coor
 
   for (const d of dirs) {
     const next: Coord = { r: player.pos.r + d.r, c: player.pos.c + d.c };
-    if (!inBounds(next, state.boardSize)) continue;
+    if (!inBounds(next, dims)) continue;
     if (isBlockedByWall(player.pos, next, state.walls)) continue;
 
     if (!isOccupied(next)) {
@@ -363,7 +640,7 @@ export function getValidPawnMoves(state: MatchState, playerId: PlayerSide): Coor
 
     const jump: Coord = { r: next.r + d.r, c: next.c + d.c };
     const canStraightJump =
-      inBounds(jump, state.boardSize) &&
+      inBounds(jump, dims) &&
       !isBlockedByWall(next, jump, state.walls) &&
       !isOccupied(jump);
 
@@ -376,7 +653,7 @@ export function getValidPawnMoves(state: MatchState, playerId: PlayerSide): Coor
       ];
       for (const s of sides) {
         if (
-          inBounds(s, state.boardSize) &&
+          inBounds(s, dims) &&
           !isBlockedByWall(next, s, state.walls) &&
           !isOccupied(s)
         ) {
@@ -396,7 +673,7 @@ export function getValidPawnMoves(state: MatchState, playerId: PlayerSide): Coor
       const cur = queue.shift()!;
       for (const d of dirs) {
         const next: Coord = { r: cur.r + d.r, c: cur.c + d.c };
-        if (!inBounds(next, state.boardSize)) continue;
+        if (!inBounds(next, dims)) continue;
         if (isBlockedByWall(cur, next, state.walls)) continue;
         const key = `${next.r},${next.c}`;
         if (visited.has(key)) continue;
@@ -420,20 +697,22 @@ export function getValidPawnMoves(state: MatchState, playerId: PlayerSide): Coor
 export function getShortestPathDistance(
   start: Coord,
   isGoal: (c: Coord) => boolean,
-  boardSize: number,
+  boardSpec: BoardSpec,
   walls: Wall[]
 ): number {
   if (isGoal(start)) return 0;
+  const { rows, cols } = getBoardDimensions(boardSpec);
+  const total = rows * cols;
 
-  const visited = new Uint8Array(boardSize * boardSize);
-  const queueR = new Int16Array(boardSize * boardSize);
-  const queueC = new Int16Array(boardSize * boardSize);
-  const queueD = new Int16Array(boardSize * boardSize);
+  const visited = new Uint8Array(total);
+  const queueR = new Int16Array(total);
+  const queueC = new Int16Array(total);
+  const queueD = new Int16Array(total);
 
   let head = 0;
   let tail = 0;
 
-  visited[start.r * boardSize + start.c] = 1;
+  visited[start.r * cols + start.c] = 1;
   queueR[tail] = start.r;
   queueC[tail] = start.c;
   queueD[tail] = 0;
@@ -455,8 +734,8 @@ export function getShortestPathDistance(
     for (let i = 0; i < 4; i++) {
       const nr = r + dirs[i][0];
       const nc = c + dirs[i][1];
-      if (nr < 0 || nr >= boardSize || nc < 0 || nc >= boardSize) continue;
-      const idx = nr * boardSize + nc;
+      if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
+      const idx = nr * cols + nc;
       if (visited[idx]) continue;
       if (isBlockedByWall({ r, c }, { r: nr, c: nc }, walls)) continue;
 
@@ -481,49 +760,70 @@ export function getShortestPathDistance(
 export function getPlayerObjectiveDistance(
   player: PlayerState,
   goalMode: GoalMode,
-  boardSize: number,
+  boardSpec: BoardSpec,
   walls: Wall[],
-  crownHolderId: PlayerSide | null
+  crownHolderId: PlayerSide | null,
+  spawnMode: SpawnMode = 'edges'
 ): number {
   if (player.finished) return 0;
+  const dims = getBoardDimensions(boardSpec);
   if (goalMode === 'opposite') {
     return getShortestPathDistance(
       player.pos,
-      (c) => isOnOppositeEdge(player.id, c, boardSize),
-      boardSize,
+      (c) => isOnOppositeEdge(player.id, c, dims),
+      dims,
+      walls
+    );
+  }
+  if (goalMode === 'bottom_to_top') {
+    return getShortestPathDistance(
+      player.pos,
+      (c) => isOnTopFinishEdge(c),
+      dims,
+      walls
+    );
+  }
+  if (goalMode === 'corner') {
+    return getShortestPathDistance(
+      player.pos,
+      (c) =>
+        spawnMode === 'corners'
+          ? isOnOppositeCorner(player.id, c, dims)
+          : isOnTargetCorner(player.id, c, dims),
+      dims,
       walls
     );
   }
   if (goalMode === 'crown') {
     return getShortestPathDistance(
       player.pos,
-      (c) => isCenterCrownCoord(c, boardSize),
-      boardSize,
+      (c) => isCenterCrownCoord(c, dims),
+      dims,
       walls
     );
   }
   if (player.hasCrown) {
     return getShortestPathDistance(
       player.pos,
-      (c) => isOnOppositeEdge(player.id, c, boardSize),
-      boardSize,
+      (c) => isPlayerEscapeGoalCell(player.id, c, dims, spawnMode),
+      dims,
       walls
     );
   }
   if (crownHolderId === null) {
     const toCrown = getShortestPathDistance(
       player.pos,
-      (c) => isCenterCrownCoord(c, boardSize),
-      boardSize,
+      (c) => isCenterCrownCoord(c, dims),
+      dims,
       walls
     );
-    const centerCoords = getCenterCoords(boardSize);
+    const centerCoords = getCenterCoords(dims);
     const crownToEdge = Math.min(
       ...centerCoords.map((cc) =>
         getShortestPathDistance(
           cc,
-          (c) => isOnOppositeEdge(player.id, c, boardSize),
-          boardSize,
+          (c) => isPlayerEscapeGoalCell(player.id, c, dims, spawnMode),
+          dims,
           walls
         )
       )
@@ -532,8 +832,8 @@ export function getPlayerObjectiveDistance(
   }
   return getShortestPathDistance(
     player.pos,
-    (c) => isOnOppositeEdge(player.id, c, boardSize),
-    boardSize,
+    (c) => isPlayerEscapeGoalCell(player.id, c, dims, spawnMode),
+    dims,
     walls
   );
 }
@@ -559,16 +859,18 @@ export function wallsConflict(
 
 /**
  * Validates that a custom designed board's stone walls have no conflicts and keep
- * open paths for all 4 sides (both to their opposite edge and to the Center Crown).
+ * open paths for all 4 sides to their objective.
  */
 export function validateCustomBoardWalls(
-  boardSize: number,
+  boardSpec: BoardSpec,
   goalMode: GoalMode,
-  walls: Wall[]
+  walls: Wall[],
+  spawnMode: SpawnMode = 'edges'
 ): WallValidationResult {
+  const dims = getBoardDimensions(boardSpec);
   for (let i = 0; i < walls.length; i++) {
     const w = walls[i];
-    if (w.r < 0 || w.r >= boardSize - 1 || w.c < 0 || w.c >= boardSize - 1) {
+    if (w.r < 0 || w.r >= dims.rows - 1 || w.c < 0 || w.c >= dims.cols - 1) {
       return { valid: false, reason: 'Stick out of bounds.' };
     }
     for (let j = i + 1; j < walls.length; j++) {
@@ -578,13 +880,45 @@ export function validateCustomBoardWalls(
     }
   }
 
+  const resolvedSpawn: SpawnMode = goalMode === 'bottom_to_top' ? 'edges' : spawnMode;
   const sides: PlayerSide[] = ['south', 'west', 'north', 'east'];
   for (const side of sides) {
-    const start = getStartCoord(side, boardSize);
+    const start = getStartCoord(side, dims, goalMode, 4, resolvedSpawn);
+    if (goalMode === 'bottom_to_top') {
+      const topDist = getShortestPathDistance(
+        start,
+        (c) => isOnTopFinishEdge(c),
+        dims,
+        walls
+      );
+      if (!Number.isFinite(topDist)) {
+        return { valid: false, reason: 'All 4 bottom spawns must keep an open path to the top finish row.' };
+      }
+      continue;
+    }
+    if (goalMode === 'corner') {
+      const cornerDist = getShortestPathDistance(
+        start,
+        (c) =>
+          resolvedSpawn === 'corners'
+            ? isOnOppositeCorner(side, c, dims)
+            : isOnTargetCorner(side, c, dims),
+        dims,
+        walls
+      );
+      if (!Number.isFinite(cornerDist)) {
+        return { valid: false, reason: 'All 4 sides must keep an open path to a target corner.' };
+      }
+      continue;
+    }
+
     const edgeDist = getShortestPathDistance(
       start,
-      (c) => isOnOppositeEdge(side, c, boardSize),
-      boardSize,
+      (c) =>
+        goalMode === 'crown_then_opposite'
+          ? isPlayerEscapeGoalCell(side, c, dims, resolvedSpawn)
+          : isOnOppositeEdge(side, c, dims),
+      dims,
       walls
     );
     if (!Number.isFinite(edgeDist)) {
@@ -593,8 +927,8 @@ export function validateCustomBoardWalls(
     if (goalMode === 'crown' || goalMode === 'crown_then_opposite') {
       const crownDist = getShortestPathDistance(
         start,
-        (c) => isCenterCrownCoord(c, boardSize),
-        boardSize,
+        (c) => isCenterCrownCoord(c, dims),
+        dims,
         walls
       );
       if (!Number.isFinite(crownDist)) {
@@ -618,11 +952,12 @@ export function validateWallPlacement(
     return { valid: false, reason: 'No sticks remaining.' };
   }
 
+  const dims = getBoardDimensions(state);
   if (
     wall.r < 0 ||
-    wall.r >= state.boardSize - 1 ||
+    wall.r >= dims.rows - 1 ||
     wall.c < 0 ||
-    wall.c >= state.boardSize - 1
+    wall.c >= dims.cols - 1
   ) {
     return { valid: false, reason: 'Stick out of bounds.' };
   }
@@ -640,18 +975,41 @@ export function validateWallPlacement(
     if (state.goalMode === 'opposite') {
       const dist = getShortestPathDistance(
         p.pos,
-        (c) => isOnOppositeEdge(p.id, c, state.boardSize),
-        state.boardSize,
+        (c) => isOnOppositeEdge(p.id, c, dims),
+        dims,
         candidateWalls
       );
       if (!Number.isFinite(dist)) {
         return { valid: false, reason: `Cannot seal off ${p.name}'s path to the opposite side.` };
       }
+    } else if (state.goalMode === 'bottom_to_top') {
+      const dist = getShortestPathDistance(
+        p.pos,
+        (c) => isOnTopFinishEdge(c),
+        dims,
+        candidateWalls
+      );
+      if (!Number.isFinite(dist)) {
+        return { valid: false, reason: `Cannot seal off ${p.name}'s path to the top finish line.` };
+      }
+    } else if (state.goalMode === 'corner') {
+      const dist = getShortestPathDistance(
+        p.pos,
+        (c) =>
+          state.spawnMode === 'corners'
+            ? isOnOppositeCorner(p.id, c, dims)
+            : isOnTargetCorner(p.id, c, dims),
+        dims,
+        candidateWalls
+      );
+      if (!Number.isFinite(dist)) {
+        return { valid: false, reason: `Cannot seal off ${p.name}'s path to a target corner.` };
+      }
     } else if (state.goalMode === 'crown') {
       const dist = getShortestPathDistance(
         p.pos,
-        (c) => isCenterCrownCoord(c, state.boardSize),
-        state.boardSize,
+        (c) => isCenterCrownCoord(c, dims),
+        dims,
         candidateWalls
       );
       if (!Number.isFinite(dist)) {
@@ -660,23 +1018,21 @@ export function validateWallPlacement(
     } else {
       const edgeDist = getShortestPathDistance(
         p.pos,
-        (c) => isOnOppositeEdge(p.id, c, state.boardSize),
-        state.boardSize,
+        (c) => isPlayerEscapeGoalCell(p.id, c, dims, state.spawnMode ?? 'edges'),
+        dims,
         candidateWalls
       );
       if (!Number.isFinite(edgeDist)) {
         return { valid: false, reason: `Cannot block ${p.name}'s escape route.` };
       }
-      // Keep Center Crown reachable whenever it is unclaimed OR when 3+ players remain
-      // (so if the carrier finishes, the respawned Center Crown is still reachable).
       if (
         (state.crownHolderId === null || activePlayers.length > 2) &&
         state.crownHolderId !== p.id
       ) {
         const crownDist = getShortestPathDistance(
           p.pos,
-          (c) => isCenterCrownCoord(c, state.boardSize),
-          state.boardSize,
+          (c) => isCenterCrownCoord(c, dims),
+          dims,
           candidateWalls
         );
         if (!Number.isFinite(crownDist)) {
@@ -689,7 +1045,7 @@ export function validateWallPlacement(
           const chaseDist = getShortestPathDistance(
             p.pos,
             (c) => coordsEqual(c, holder.pos),
-            state.boardSize,
+            dims,
             candidateWalls
           );
           if (!Number.isFinite(chaseDist)) {
@@ -736,7 +1092,8 @@ export function applyGameAction(state: MatchState, action: GameAction): MatchSta
 
     const from = active.pos;
     const to = action.to;
-    const center = getCenterCoord(state.boardSize);
+    const dims = getBoardDimensions(state);
+    const center = getCenterCoord(dims);
 
     let crownHolderId = state.crownHolderId;
     let crownPos = state.crownPos;
@@ -761,7 +1118,7 @@ export function applyGameAction(state: MatchState, action: GameAction): MatchSta
     if (
       (state.goalMode === 'crown' || state.goalMode === 'crown_then_opposite') &&
       crownHolderId === null &&
-      isCenterCrownCoord(to, state.boardSize)
+      isCenterCrownCoord(to, dims)
     ) {
       crownHolderId = active.id;
       crownPos = null;
@@ -772,17 +1129,34 @@ export function applyGameAction(state: MatchState, action: GameAction): MatchSta
     let reachedGoal = false;
     let goalReason: string | null = null;
     if (state.goalMode === 'opposite') {
-      if (isOnOppositeEdge(active.id, to, state.boardSize)) {
+      if (isOnOppositeEdge(active.id, to, dims)) {
         reachedGoal = true;
         goalReason = 'Reached the opposite side';
       }
+    } else if (state.goalMode === 'bottom_to_top') {
+      if (isOnTopFinishEdge(to)) {
+        reachedGoal = true;
+        goalReason = 'Reached the top finish line';
+      }
+    } else if (state.goalMode === 'corner') {
+      const cornerReached =
+        state.spawnMode === 'corners'
+          ? isOnOppositeCorner(active.id, to, dims)
+          : isOnTargetCorner(active.id, to, dims);
+      if (cornerReached) {
+        reachedGoal = true;
+        goalReason = 'Reached a target corner square';
+      }
     } else if (state.goalMode === 'crown') {
-      if (isCenterCrownCoord(to, state.boardSize)) {
+      if (isCenterCrownCoord(to, dims)) {
         reachedGoal = true;
         goalReason = 'Claimed the Center Crown';
       }
     } else if (state.goalMode === 'crown_then_opposite') {
-      if (crownHolderId === active.id && isOnOppositeEdge(active.id, to, state.boardSize)) {
+      if (
+        crownHolderId === active.id &&
+        isPlayerEscapeGoalCell(active.id, to, dims, state.spawnMode ?? 'edges')
+      ) {
         reachedGoal = true;
         goalReason = 'Escaped to opposite side with the Crown';
       }

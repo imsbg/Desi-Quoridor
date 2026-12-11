@@ -1,11 +1,12 @@
 import React from 'react';
-import { X, RotateCcw, ArrowRight, Home, Play, Trophy, Vote, Sparkles, Crown } from 'lucide-react';
+import { X, RotateCcw, ArrowRight, Home, Play, Trophy, Vote, Sparkles, Crown, AlertTriangle } from 'lucide-react';
 import { MatchState, PLAYER_PALETTES } from '../game/types';
 import { isCustomSelectionId, makeCustomSelectionId, SavedCustomBoard } from '../game/customBoards';
 import { LEVELS, getLevelById } from '../game/levels';
 import { NetworkRole, RoomLobbySnapshot, computeMostVotedBoardId } from '../game/webrtc';
 import { useI18n } from '../i18n';
 import { formatNum } from '../i18n/digits';
+import { getBoardDimensions } from '../game/engine';
 import { CrownIcon, PawnToken } from './Icons';
 
 export function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -203,20 +204,24 @@ export function VictoryModal({
       : [];
 
   const votableBoards = [
-    ...LEVELS.map((l) => ({
-      id: l.id,
-      name: t.levels[l.id]?.name ?? l.name,
-      size: l.boardSize,
-      hasCrown: l.goalMode !== 'opposite',
-      isCustom: false,
-    })),
-    ...roomCustomList.map((cb) => ({
-      id: cb.id ? makeCustomSelectionId(cb.id) : 'custom-board',
-      name: cb.name,
-      size: cb.boardSize,
-      hasCrown: cb.goalMode !== 'opposite',
-      isCustom: true,
-    })),
+    ...LEVELS.map((l) => {
+      const dims = getBoardDimensions(l);
+      return {
+        id: l.id,
+        name: `${t.levels[l.id]?.name ?? l.name} (${formatNum(`${dims.cols}×${dims.rows}`, lang)})`,
+        hasCrown: l.goalMode === 'crown' || l.goalMode === 'crown_then_opposite',
+        isCustom: false,
+      };
+    }),
+    ...roomCustomList.map((cb) => {
+      const dims = getBoardDimensions(cb);
+      return {
+        id: cb.id ? makeCustomSelectionId(cb.id) : 'custom-board',
+        name: `${cb.name} (${formatNum(`${dims.cols}×${dims.rows}`, lang)})`,
+        hasCrown: cb.goalMode === 'crown' || cb.goalMode === 'crown_then_opposite',
+        isCustom: true,
+      };
+    }),
   ];
 
   const boardVotesMap = lobby?.boardVotes ?? {};
@@ -442,6 +447,68 @@ export function VictoryModal({
               </button>
             </>
           )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function LeaveConfirmModal({
+  open,
+  isOnlineRoom,
+  onStay,
+  onConfirmLeave,
+}: {
+  open: boolean;
+  isOnlineRoom: boolean;
+  onStay: () => void;
+  onConfirmLeave: () => void;
+}) {
+  const { t } = useI18n();
+  if (!open) return null;
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="leave-confirm-title"
+      data-testid="leave-confirm-modal"
+    >
+      <div className="w-full max-w-[390px] rounded-xl bg-[#11281e] border border-[#315d49] text-[#f4efe6] p-5 sm:p-6 shadow-2xl space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-lg bg-[#e33429]/15 border border-[#e33429]/40 flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-5 h-5 text-[#fca5a5]" aria-hidden="true" />
+          </div>
+          <div>
+            <h2
+              id="leave-confirm-title"
+              className="font-display text-lg font-bold tracking-tight text-white"
+            >
+              {t.modals.leaveConfirmTitle}
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-[#c2d7cb] leading-relaxed">
+              {isOnlineRoom ? t.modals.leaveConfirmOnlineBody : t.modals.leaveConfirmLocalBody}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 pt-1">
+          <button
+            type="button"
+            data-testid="stay-in-match-btn"
+            onClick={onStay}
+            className="flex-1 py-2.5 px-3 rounded-lg bg-[#f3ede2] hover:bg-[#e5dccb] text-[#11261c] font-display font-bold text-sm cursor-pointer whitespace-nowrap"
+          >
+            {t.modals.stayInMatchBtn}
+          </button>
+          <button
+            type="button"
+            data-testid="confirm-leave-match-btn"
+            onClick={onConfirmLeave}
+            className="flex-1 py-2.5 px-3 rounded-lg bg-[#e33429] hover:bg-[#cc2b21] text-white font-display font-bold text-sm cursor-pointer whitespace-nowrap"
+          >
+            {t.modals.leaveMatchBtn}
+          </button>
         </div>
       </div>
     </div>

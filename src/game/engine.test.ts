@@ -4,6 +4,7 @@ import {
   applyGameAction,
   coordsEqual,
   createMatchState,
+  getBoardDimensions,
   getCenterCoord,
   getPlayerObjectiveDistance,
   getValidPawnMoves,
@@ -14,14 +15,16 @@ import { LEVELS } from './levels';
 import { chooseBotAction } from './bot';
 import { PlayerCount } from './types';
 
-test('all 6 levels have non-conflicting preset walls and valid open paths for 2P, 3P, and 4P', () => {
+test('all 22 levels have non-conflicting preset walls and valid open paths for 2P, 3P, and 4P', () => {
+  assert.ok(LEVELS.length >= 22, `Expected at least 22 boards, got ${LEVELS.length}`);
   const counts: PlayerCount[] = [2, 3, 4];
   for (const level of LEVELS) {
+    const dims = getBoardDimensions(level);
     // Verify preset walls do not conflict with each other
     for (let i = 0; i < level.presetWalls.length; i++) {
       const a = level.presetWalls[i];
-      assert.ok(a.r >= 0 && a.r < level.boardSize - 1, `${level.id} wall ${i} r out of bounds`);
-      assert.ok(a.c >= 0 && a.c < level.boardSize - 1, `${level.id} wall ${i} c out of bounds`);
+      assert.ok(a.r >= 0 && a.r < dims.rows - 1, `${level.id} wall ${i} r=${a.r} out of bounds (${dims.rows})`);
+      assert.ok(a.c >= 0 && a.c < dims.cols - 1, `${level.id} wall ${i} c=${a.c} out of bounds (${dims.cols})`);
       for (let j = i + 1; j < level.presetWalls.length; j++) {
         assert.equal(
           wallsConflict(a, level.presetWalls[j]),
@@ -38,7 +41,7 @@ test('all 6 levels have non-conflicting preset walls and valid open paths for 2P
         const dist = getPlayerObjectiveDistance(
           p,
           state.goalMode,
-          state.boardSize,
+          state,
           state.walls,
           state.crownHolderId
         );
@@ -291,40 +294,96 @@ test('SBXXXX room code generator always creates valid SB + 4 alphanumeric codes'
   assert.equal(isValidRoomCode('SB1A2B'), true);
 });
 
-test('all 6 levels are strictly C4 90-degree rotationally symmetric and give identical starting distances in 2P, 3P, and 4P', () => {
+test('all 22 levels preserve proper symmetry and fair equal starting distances', () => {
   const counts: PlayerCount[] = [2, 3, 4];
 
   for (const level of LEVELS) {
+    const dims = getBoardDimensions(level);
     const wallKeys = new Set(level.presetWalls.map((w) => `${w.orientation}-${w.r}-${w.c}`));
-    for (const w of level.presetWalls) {
-      const rotR = w.c;
-      const rotC = level.boardSize - 2 - w.r;
-      const rotO = w.orientation === 'H' ? 'V' : 'H';
-      assert.ok(
-        wallKeys.has(`${rotO}-${rotR}-${rotC}`),
-        `${level.id} wall ${w.orientation}(${w.r},${w.c}) is missing its 90-degree rotated twin ${rotO}(${rotR},${rotC})`
-      );
+    if (level.goalMode === 'bottom_to_top') {
+      for (const w of level.presetWalls) {
+        const mirC = dims.cols - 2 - w.c;
+        assert.ok(
+          wallKeys.has(`${w.orientation}-${w.r}-${mirC}`),
+          `${level.id} wall ${w.orientation}(${w.r},${w.c}) is missing its left-right mirror ${w.orientation}(${w.r},${mirC})`
+        );
+      }
+    } else if (dims.rows === dims.cols) {
+      for (const w of level.presetWalls) {
+        const rotR = w.c;
+        const rotC = dims.rows - 2 - w.r;
+        const rotO = w.orientation === 'H' ? 'V' : 'H';
+        assert.ok(
+          wallKeys.has(`${rotO}-${rotR}-${rotC}`),
+          `${level.id} wall ${w.orientation}(${w.r},${w.c}) is missing its 90-degree rotated twin ${rotO}(${rotR},${rotC})`
+        );
+      }
+    } else if (level.spawnMode === 'corners') {
+      for (const w of level.presetWalls) {
+        const mirR = dims.rows - 2 - w.r;
+        const mirC = dims.cols - 2 - w.c;
+        assert.ok(
+          wallKeys.has(`${w.orientation}-${mirR}-${w.c}`),
+          `${level.id} corner-fair wall ${w.orientation}(${w.r},${w.c}) missing vertical mirror`
+        );
+        assert.ok(
+          wallKeys.has(`${w.orientation}-${w.r}-${mirC}`),
+          `${level.id} corner-fair wall ${w.orientation}(${w.r},${w.c}) missing horizontal mirror`
+        );
+      }
+    } else {
+      for (const w of level.presetWalls) {
+        const rotR = dims.rows - 2 - w.r;
+        const rotC = dims.cols - 2 - w.c;
+        assert.ok(
+          wallKeys.has(`${w.orientation}-${rotR}-${rotC}`),
+          `${level.id} wall ${w.orientation}(${w.r},${w.c}) is missing its 180-degree twin ${w.orientation}(${rotR},${rotC})`
+        );
+      }
     }
 
     for (const count of counts) {
       const state = createMatchState(level.id, count);
-      const distances = state.players.map((p) => ({
-        side: p.id,
-        dist: getPlayerObjectiveDistance(
-          p,
-          state.goalMode,
-          state.boardSize,
-          state.walls,
-          state.crownHolderId
-        ),
-      }));
-      const firstDist = distances[0].dist;
-      for (const d of distances) {
-        assert.equal(
-          d.dist,
-          firstDist,
-          `${level.id} (${count}P) is unfair: ${d.side} has distance ${d.dist} vs ${distances[0].side} distance ${firstDist}`
+      const distBySide = new Map<string, number>();
+      for (const p of state.players) {
+        distBySide.set(
+          p.id,
+          getPlayerObjectiveDistance(
+            p,
+            state.goalMode,
+            state,
+            state.walls,
+            state.crownHolderId,
+            state.spawnMode ?? 'edges'
+          )
         );
+      }
+      if (
+        dims.rows === dims.cols ||
+        level.goalMode === 'bottom_to_top' ||
+        level.spawnMode === 'corners'
+      ) {
+        const firstDist = distBySide.get(state.players[0].id)!;
+        for (const [side, dist] of distBySide.entries()) {
+          assert.equal(
+            dist,
+            firstDist,
+            `${level.id} (${count}P) is unfair: ${side} has distance ${dist} vs ${firstDist}`
+          );
+        }
+      } else {
+        assert.equal(
+          distBySide.get('south'),
+          distBySide.get('north'),
+          `${level.id} (${count}P) North vs South distance mismatch`
+        );
+        if (distBySide.has('east') && distBySide.has('west')) {
+          assert.equal(
+            distBySide.get('west'),
+            distBySide.get('east'),
+            `${level.id} (${count}P) West vs East distance mismatch`
+          );
+        }
       }
     }
   }
@@ -845,4 +904,284 @@ test('Netlify defaults directly to main game screen while GitHub Pages defaults 
   );
 });
 
+test('Corner Only 9x9 mode highlights only corner tiles and wins strictly on target opposite corners', async () => {
+  const { getTileGoalVisual } = await import('./engine');
+  const activeSides = new Set<'south' | 'north' | 'west' | 'east'>(['south', 'north']);
 
+  const topMiddle = getTileGoalVisual(0, 4, 9, 'corner', activeSides);
+  assert.equal(topMiddle.isGoalEdge, false);
+  assert.equal(topMiddle.isCornerTarget, false);
+
+  const topCorner = getTileGoalVisual(0, 0, 9, 'corner', activeSides);
+  assert.equal(topCorner.isGoalEdge, true);
+  assert.equal(topCorner.isCornerTarget, true);
+
+  const s = createMatchState('konark-corner', 2, undefined, 'default', null, 'south');
+  // Stepping on top non-corner (0,3) must NOT win in corner mode
+  s.players[0].pos = { r: 1, c: 3 };
+  const afterMid = applyGameAction(s, { type: 'move', playerId: 'south', to: { r: 0, c: 3 } });
+  assert.ok(afterMid !== null);
+  assert.equal(afterMid.winnerId, null);
+
+  // Stepping on top-left corner (0,0) MUST win for South
+  afterMid.currentTurnIndex = 0;
+  afterMid.players[0].pos = { r: 0, c: 1 };
+  const afterCorner = applyGameAction(afterMid, {
+    type: 'move',
+    playerId: 'south',
+    to: { r: 0, c: 0 },
+  });
+  assert.ok(afterCorner !== null);
+  assert.equal(afterCorner.winnerId, 'south');
+});
+
+test('9x13 rectangular board supports proper spawns, center crown, wall bounds, bots, and JSON export/import', async () => {
+  const { exportCustomBoardToJson, parseAndValidateCustomBoardJson } = await import('./customBoards');
+
+  const s = createMatchState('mahanadi-crown-13', 2, undefined, 'default', null, 'south');
+  assert.deepEqual(getBoardDimensions(s), { rows: 13, cols: 9 });
+  assert.deepEqual(s.players[0].pos, { r: 12, c: 0 });
+  assert.deepEqual(s.players[1].pos, { r: 0, c: 8 });
+  assert.deepEqual(s.crownPos, { r: 6, c: 4 });
+
+  // Vertical wall near row 11 is valid on 9x13, row 12 is out of bounds
+  assert.equal(validateWallPlacement(s, 'south', { r: 11, c: 7, orientation: 'H' }).valid, true);
+  assert.equal(validateWallPlacement(s, 'south', { r: 12, c: 0, orientation: 'H' }).valid, false);
+  assert.equal(validateWallPlacement(s, 'south', { r: 0, c: 8, orientation: 'V' }).valid, false);
+
+  let sim = createMatchState('wallrush-court', 2);
+  for (let i = 0; i < 16 && sim.winnerId === null; i++) {
+    const act = chooseBotAction(sim, 'smart', () => 0.2);
+    assert.ok(act !== null);
+    const next = applyGameAction(sim, act);
+    assert.ok(next !== null);
+    sim = next;
+  }
+  assert.ok(sim.turnCount > 0);
+
+  const json = exportCustomBoardToJson({
+    name: 'WallRush Tall Custom',
+    boardSize: 9,
+    boardCols: 9,
+    boardRows: 13,
+    goalMode: 'corner',
+    presetWalls: [{ r: 10, c: 6, orientation: 'H', owner: 'stone' }],
+  });
+  const parsed = parseAndValidateCustomBoardJson(json);
+  assert.equal(parsed.valid, true);
+  if (parsed.valid) {
+    assert.equal(parsed.board.boardCols, 9);
+    assert.equal(parsed.board.boardRows, 13);
+    assert.equal(parsed.board.goalMode, 'corner');
+  }
+});
+
+test('Bottom-to-Top WallRush spawns all players at bottom row, highlights top finish row, and wins on row 0', async () => {
+  const { getTileGoalVisual, isPlayerGoalCell } = await import('./engine');
+  const { exportCustomBoardToJson, parseAndValidateCustomBoardJson } = await import('./customBoards');
+
+  const s2 = createMatchState('wallrush-sprint-13', 2, undefined, 'default', null, 'south');
+  assert.deepEqual(getBoardDimensions(s2), { rows: 13, cols: 9 });
+  assert.equal(s2.players[0].pos.r, 12);
+  assert.equal(s2.players[1].pos.r, 12);
+  assert.notEqual(s2.players[0].pos.c, s2.players[1].pos.c);
+
+  const s4 = createMatchState('wallrush-sprint-13', 4);
+  assert.equal(s4.players.every((p) => p.pos.r === 12), true);
+  assert.equal(new Set(s4.players.map((p) => p.pos.c)).size, 4);
+
+  const activeSides = new Set<'south' | 'north' | 'west' | 'east'>(['south', 'north']);
+  const finishTile = getTileGoalVisual(0, 4, { rows: 13, cols: 9 }, 'bottom_to_top', activeSides);
+  assert.equal(finishTile.isFinishRow, true);
+  assert.equal(finishTile.isGoalEdge, true);
+  const bottomTile = getTileGoalVisual(12, 4, { rows: 13, cols: 9 }, 'bottom_to_top', activeSides);
+  assert.equal(bottomTile.isFinishRow, false);
+
+  assert.equal(isPlayerGoalCell('north', { r: 0, c: 2 }, { rows: 13, cols: 9 }, 'bottom_to_top'), true);
+  assert.equal(isPlayerGoalCell('north', { r: 12, c: 4 }, { rows: 13, cols: 9 }, 'bottom_to_top'), false);
+
+  // Move north from row 1 to row 0 to win bottom_to_top race
+  s2.currentTurnIndex = 1;
+  s2.players[1].pos = { r: 1, c: 5 };
+  const afterWin = applyGameAction(s2, { type: 'move', playerId: 'north', to: { r: 0, c: 5 } });
+  assert.ok(afterWin !== null);
+  assert.equal(afterWin.winnerId, 'north');
+
+  // JSON round-trip preserves bottom_to_top
+  const json = exportCustomBoardToJson({
+    name: 'Custom WallRush',
+    boardSize: 9,
+    boardCols: 9,
+    boardRows: 13,
+    goalMode: 'bottom_to_top',
+    presetWalls: [],
+  });
+  const parsed = parseAndValidateCustomBoardJson(json);
+  assert.equal(parsed.valid, true);
+  if (parsed.valid) {
+    assert.equal(parsed.board.goalMode, 'bottom_to_top');
+  }
+});
+
+test('Master bot proactively uses multiple sticks in 2P matches and avoids infinite loops', () => {
+  for (const levelId of ['classic-bazaar', 'wallrush-sprint-13'] as const) {
+    let state = createMatchState(levelId, 2, undefined, 'default', null, 'south');
+    let sticksPlaced = 0;
+    const t0 = Date.now();
+    for (let turn = 0; turn < 70 && state.winnerId === null; turn++) {
+      const action = chooseBotAction(state, 'master', () => 0.15);
+      assert.ok(action !== null, `Master bot returned null on ${levelId} turn ${turn}`);
+      if (action.type === 'wall') sticksPlaced++;
+      const next = applyGameAction(state, action);
+      assert.ok(next !== null, `Master bot proposed illegal action on ${levelId} turn ${turn}`);
+      state = next;
+    }
+    const elapsed = Date.now() - t0;
+    assert.ok(
+      sticksPlaced >= 3,
+      `Expected Master bot self-play on ${levelId} to place >= 3 sticks, got ${sticksPlaced}`
+    );
+    assert.ok(elapsed < 4000, `Master bot self-play took too long (${elapsed}ms)`);
+  }
+});
+
+test('4-corner fair spawn places all 4 pawns in corners with equal distances, diagonal opposite targets, and JSON preservation', async () => {
+  const { isPlayerGoalCell, getTileGoalVisual } = await import('./engine');
+  const { exportCustomBoardToJson, parseAndValidateCustomBoardJson } = await import('./customBoards');
+
+  // 1. L12 Mahanadi Crown 9x13 in 4P: all 4 pawns start at the 4 corners, equidistant (10 steps) to Center Crown
+  const mahanadi4P = createMatchState('mahanadi-crown-13', 4);
+  assert.equal(mahanadi4P.spawnMode, 'corners');
+  assert.deepEqual(
+    mahanadi4P.players.map((p) => p.pos),
+    [
+      { r: 12, c: 0 }, // south -> bottom-left
+      { r: 0, c: 0 }, // west -> top-left
+      { r: 0, c: 8 }, // north -> top-right
+      { r: 12, c: 8 }, // east -> bottom-right
+    ]
+  );
+  const mahanadiDists = mahanadi4P.players.map((p) =>
+    getPlayerObjectiveDistance(p, mahanadi4P.goalMode, mahanadi4P, mahanadi4P.walls, mahanadi4P.crownHolderId, 'corners')
+  );
+  assert.deepEqual(mahanadiDists, [10, 10, 10, 10]);
+
+  // 2. L14 Corner Rush 9x13 in 4P: each corner targets ONLY its diagonally opposite corner (20 steps each)
+  const cornerRush = createMatchState('corner-rush-13', 4);
+  const dims9x13 = { rows: 13, cols: 9 };
+  assert.equal(isPlayerGoalCell('south', { r: 0, c: 8 }, dims9x13, 'corner', 'corners'), true);
+  assert.equal(isPlayerGoalCell('south', { r: 0, c: 0 }, dims9x13, 'corner', 'corners'), false);
+  assert.equal(isPlayerGoalCell('west', { r: 12, c: 8 }, dims9x13, 'corner', 'corners'), true);
+  assert.equal(isPlayerGoalCell('north', { r: 12, c: 0 }, dims9x13, 'corner', 'corners'), true);
+  assert.equal(isPlayerGoalCell('east', { r: 0, c: 0 }, dims9x13, 'corner', 'corners'), true);
+  const rushDists = cornerRush.players.map((p) =>
+    getPlayerObjectiveDistance(p, cornerRush.goalMode, cornerRush, cornerRush.walls, cornerRush.crownHolderId, 'corners')
+  );
+  assert.deepEqual(rushDists, [20, 20, 20, 20]);
+
+  const activeFour = new Set<'south' | 'west' | 'north' | 'east'>(['south', 'west', 'north', 'east']);
+  assert.equal(getTileGoalVisual(0, 8, dims9x13, 'corner', activeFour, 'corners').isCornerTarget, true);
+  assert.equal(getTileGoalVisual(6, 4, dims9x13, 'corner', activeFour, 'corners').isCornerTarget, false);
+
+  // 3. L13 Diamond Vault 9x13 in 4P: crown + diagonal opposite corner escape
+  const vault = createMatchState('diamond-vault-13', 4);
+  const vaultDists = vault.players.map((p) =>
+    getPlayerObjectiveDistance(p, vault.goalMode, vault, vault.walls, vault.crownHolderId, 'corners')
+  );
+  assert.deepEqual(vaultDists, [vaultDists[0], vaultDists[0], vaultDists[0], vaultDists[0]]);
+
+  // 4. L21 Samrat Sanctum 10x10 and bots play legal moves on 4-corner boards
+  let samrat = createMatchState('samrat-sanctum-10', 4);
+  for (let i = 0; i < 8 && samrat.winnerId === null; i++) {
+    const act = chooseBotAction(samrat, 'smart', () => 0.1);
+    assert.ok(act !== null);
+    const next = applyGameAction(samrat, act);
+    assert.ok(next !== null);
+    samrat = next;
+  }
+  assert.equal(samrat.turnCount, 8);
+
+  // 5. Custom JSON export/import preserves spawnMode: 'corners'
+  const json = exportCustomBoardToJson({
+    name: '4-Corner Custom 10x10',
+    boardSize: 10,
+    goalMode: 'crown_then_opposite',
+    spawnMode: 'corners',
+    presetWalls: [],
+  });
+  const parsed = parseAndValidateCustomBoardJson(json);
+  assert.equal(parsed.valid, true);
+  if (parsed.valid) {
+    assert.equal(parsed.board.spawnMode, 'corners');
+  }
+});
+
+test('Master bot consistently defeats Smart bot as both P1 and P2 across board types', () => {
+  const playMasterVsSmart = (levelId: string, masterSeat: 0 | 1) => {
+    let state = createMatchState(levelId, 2, undefined, 'default', null, 'south');
+    for (let turn = 0; turn < 140 && state.winnerId === null; turn++) {
+      const seat = state.currentTurnIndex;
+      const diff = seat === masterSeat ? 'master' : 'smart';
+      const action = chooseBotAction(state, diff, () => 0.5);
+      assert.ok(action !== null, `Bot returned null on ${levelId} turn ${turn}`);
+      const next = applyGameAction(state, action);
+      assert.ok(next !== null, `Bot proposed illegal action on ${levelId} turn ${turn}`);
+      state = next;
+    }
+    const winnerSeat = state.players.findIndex((p) => p.id === state.winnerId);
+    assert.equal(
+      winnerSeat,
+      masterSeat,
+      `Expected Master (seat ${masterSeat}) to beat Smart on ${levelId}, got winner seat ${winnerSeat}`
+    );
+  };
+
+  for (const levelId of ['classic-bazaar', 'wallrush-sprint-13', 'mahanadi-crown-13'] as const) {
+    playMasterVsSmart(levelId, 0);
+    playMasterVsSmart(levelId, 1);
+  }
+});
+
+test('all 8 SEO GitHub Pages landing pages exist, point Play buttons to Netlify, list in sitemap, and exclude schema data', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const expectedSlugs = [
+    'wall-rush',
+    'quoridor-online',
+    'quoridor-game',
+    'corridor-game',
+    'wall-chess',
+    '4-player-quoridor',
+    'center-crown',
+    'odia-quoridor',
+  ];
+
+  const sitemap = fs.readFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), 'utf8');
+  assert.ok(sitemap.includes('https://imsbg.github.io/Desi-Quoridor/</loc>'));
+  assert.ok(sitemap.includes('https://imsbg.github.io/Desi-Quoridor/odia</loc>'));
+
+  for (const slug of expectedSlugs) {
+    const filePath = path.join(process.cwd(), 'public', slug, 'index.html');
+    assert.equal(fs.existsSync(filePath), true, `Missing static SEO page: ${filePath}`);
+    const html = fs.readFileSync(filePath, 'utf8');
+
+    assert.ok(
+      html.includes(`<link rel="canonical" href="https://imsbg.github.io/Desi-Quoridor/${slug}/" />`),
+      `Missing canonical URL on ${slug}`
+    );
+    assert.ok(
+      html.includes('href="https://desiquoridor.netlify.app'),
+      `Missing Netlify Play redirect on ${slug}`
+    );
+    assert.equal(
+      /application\/ld\+json|schema\.org|itemscope|itemtype/i.test(html),
+      false,
+      `Found forbidden schema data on ${slug}`
+    );
+    assert.equal(/\bfair\b/i.test(html), false, `Found confusing 'fair' wording on ${slug}`);
+    assert.ok(
+      sitemap.includes(`https://imsbg.github.io/Desi-Quoridor/${slug}/</loc>`),
+      `Missing sitemap entry for ${slug}`
+    );
+  }
+});
